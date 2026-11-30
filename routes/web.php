@@ -244,6 +244,7 @@ Route::group(['prefix'=>'admin', 'middleware'=>['auth']], function(){
     Route::get('/program/implementasi', [ProgramImplementasiController::class, 'index']);
     Route::get('/program/implementasi/table', [ProgramImplementasiController::class, 'table']);
     Route::get('/program/implementasi/add', [ProgramImplementasiController::class, 'form']);
+    Route::get('/program/implementasi/{id}/kelola', [ProgramImplementasiController::class, 'manage']);
     Route::get('/program/implementasi/{id}/edit', [ProgramImplementasiController::class, 'form']);
     Route::get('/program/implementasi/{id}/delete', [ProgramImplementasiController::class, 'delete']);
     Route::post('/program/implementasi/add', [ProgramImplementasiController::class, 'store']);

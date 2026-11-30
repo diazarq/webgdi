@@ -161,6 +161,12 @@ class WebsiteController extends Controller
                         break;
                 }
             }else{
+                $implProgram = ProgramImplementasi::where('slug', $slug)
+                    ->orWhere('url_program', '/' . $slug)
+                    ->first();
+                if ($implProgram) {
+                    return $this->index_pilar($implProgram->slug ?: $slug);
+                }
                 return view('404');
                 /* return 404 */
             }
@@ -592,10 +598,13 @@ class WebsiteController extends Controller
     protected function index_pilar($slug)
     {
         $configs = $this->pilarConfig();
+        $impl = null;
         if (isset($configs[$slug])) {
             $config = $configs[$slug];
         } else {
-            $impl = ProgramImplementasi::where('slug', $slug)->first();
+            $impl = ProgramImplementasi::where('slug', $slug)
+                ->orWhere('url_program', '/' . $slug)
+                ->first();
             if (!$impl) {
                 abort(404);
             }
@@ -612,8 +621,11 @@ class WebsiteController extends Controller
             ];
         }
 
-        /* hero landing dari database (dikelola di menu admin: Program > Hero Landing) */
-        $landing = ProgramLanding::where('slug', $slug)->where('status', 'A')->first();
+        /* hero landing dari database (dikelola di menu admin: Program > Program Implementasi) */
+        $landing = ProgramLanding::where('slug', $slug)->first();
+        if (!$landing && $impl) {
+            $landing = ProgramLanding::where('program_implementasi_id', $impl->id)->first();
+        }
 
         /* statistik, manfaat, dan FAQ khusus program ini (data level program) */
         $statistik = ProgramStatistik::where('program', $slug)
@@ -624,7 +636,7 @@ class WebsiteController extends Controller
             ->whereNull('program_dokumentasi_id')
             ->orderBy('urutan')->orderBy('id')->get()
             ->map(function ($m) {
-                return ['title' => $m->judul, 'desc' => $m->deskripsi];
+                return ['title' => $m->judul, 'desc' => $m->deskripsi, 'icon' => $m->icon];
             })->all();
 
         $faq = ProgramFaq::where('program', $slug)

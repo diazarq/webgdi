@@ -132,6 +132,10 @@ class ProgramFaqController extends Controller
             ProgramFaq::create($dataInput);
         }
 
+        if ($req->filled('return_to') && strpos($req->return_to, '/admin/') === 0) {
+            return redirect($req->return_to)->with('success', 'FAQ berhasil disimpan.');
+        }
+
         $redirect = '/admin/program/faq?program=' . urlencode($programSlug);
         if ($dokumentasi) {
             $redirect .= '&dokumentasi=' . $dokumentasi->id;

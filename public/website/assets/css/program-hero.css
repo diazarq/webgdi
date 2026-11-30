@@ -241,6 +241,8 @@
     position: absolute;
     inset: 0;
     padding: 26px;
+    border-radius: 50%;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -262,6 +264,8 @@
     position: absolute;
     inset: 0;
     padding: 24px;
+    border-radius: 50%;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -276,6 +280,25 @@
     display: block;
     user-select: none;
     -webkit-user-drag: none;
+}
+
+/* Untuk foto non-transparan (JPG/JPEG): isi penuh bingkai bulat dengan object-fit: cover */
+.program-hero__tilt--photo .program-hero__logo-shadow {
+    display: none;
+}
+
+.program-hero__tilt--photo .program-hero__logo-layer {
+    padding: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    transform: translateZ(16px);
+}
+
+.program-hero__tilt--photo .program-hero__logo-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 /* Permukaan efek cahaya (shine kursor + light sweep periodik) */
@@ -440,6 +463,10 @@
     .program-hero__logo-shadow {
         padding: 19px;
     }
+
+    .program-hero__tilt--photo .program-hero__logo-layer {
+        padding: 0;
+    }
 }
 
 @media (max-width: 575.98px) {
@@ -475,6 +502,10 @@
     .program-hero__logo-layer,
     .program-hero__logo-shadow {
         padding: 16px;
+    }
+
+    .program-hero__tilt--photo .program-hero__logo-layer {
+        padding: 0;
     }
 }
 

@@ -139,7 +139,7 @@ class ProgramDokumentasiController extends Controller
             'program'        => ['required', 'in:' . implode(',', array_keys(self::programs()))],
             'kategori_badge' => ['nullable', 'string', 'max:100'],
             'judul_kegiatan' => ['required', 'string', 'max:255'],
-            'link_detail'    => ['nullable', 'string', 'url', 'max:255'],
+            'link_detail'    => ['nullable', 'string', 'max:255'],
             'youtube_url'    => ['nullable', 'string', 'url', 'max:255'],
             'deskripsi_video'=> ['nullable', 'string'],
             'tujuan'         => ['nullable', 'string'],
@@ -174,6 +174,10 @@ class ProgramDokumentasiController extends Controller
             ProgramDokumentasi::where('id', $req->id)->update($dataInput);
         } else {
             ProgramDokumentasi::create($dataInput);
+        }
+
+        if ($req->filled('return_to') && strpos($req->return_to, '/admin/') === 0) {
+            return redirect($req->return_to)->with('success', 'Dokumentasi berhasil disimpan.');
         }
 
         return redirect('/admin/program/dokumentasi?program=' . urlencode($req->program));

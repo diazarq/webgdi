@@ -42,7 +42,7 @@
                     <label class="col-sm-3 col-form-label">Tampil di Homepage</label>
                     <div class="col-sm-5">
                         @php $curStatus = old('status', @$detail->status ?? 'A'); @endphp
-                        <select class="form-control" name="status">
+                        <select class="form-select" name="status">
                             <option value="A" {{ $curStatus === 'A' ? 'selected' : '' }}>Tampil di Homepage (Aktif)</option>
                             <option value="N" {{ $curStatus === 'N' ? 'selected' : '' }}>Sembunyikan (Nonaktif)</option>
                         </select>
@@ -71,7 +71,7 @@
                 </div>
 
                 <hr class="my-4"/>
-                <h6 class="text-muted mb-3">Pengaturan Hero Halaman Program <span class="fw-normal">(Opsional — tampil di banner atas halaman program)</span></h6>
+                <h6 class="text-muted mb-3">Pengaturan Hero Halaman Program</h6>
 
                 <div class="mb-3 row">
                     <label class="col-sm-3 col-form-label">Teks Kecil (Badge)</label>

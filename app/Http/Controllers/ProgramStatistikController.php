@@ -66,6 +66,9 @@ class ProgramStatistikController extends Controller
                     }
                     return '<span class="text-muted">file tidak ditemukan</span>';
                 }
+                if ($icon !== '' && strpos($icon, ':') !== false) {
+                    return '<iconify-icon icon="' . e($icon) . '" style="font-size:26px;color:#00875A;"></iconify-icon>';
+                }
                 return '<span style="font-size:28px;line-height:1;">' . e($icon) . '</span>';
             })
             ->addColumn('kegiatan', function (ProgramStatistik $row) {
@@ -146,7 +149,7 @@ class ProgramStatistikController extends Controller
             $file->move($dir, $filename);
             $dataInput['icon'] = 'images/program-statistik/' . $filename;
         } else {
-            $dataInput['icon'] = trim($req->icon) ?: '⭐';
+            $dataInput['icon'] = trim($req->icon) ?: 'lucide:sparkles';
         }
 
         if ($req->id) {
@@ -159,6 +162,10 @@ class ProgramStatistikController extends Controller
             $detail->update($dataInput);
         } else {
             ProgramStatistik::create($dataInput);
+        }
+
+        if ($req->filled('return_to') && strpos($req->return_to, '/admin/') === 0) {
+            return redirect($req->return_to)->with('success', 'Statistik berhasil disimpan.');
         }
 
         $redirect = '/admin/program/statistik?program=' . urlencode($programSlug);

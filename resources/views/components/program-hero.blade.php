@@ -27,11 +27,14 @@
 
     /* Hilangkan baris baru paksa agar paragraf mengalir natural tanpa <br> */
     $cleanDescription = preg_replace('/\s+/u', ' ', trim((string) $description));
+
+    $logoExt = strtolower(pathinfo((string) parse_url((string) $logo, PHP_URL_PATH), PATHINFO_EXTENSION));
+    $isPhotoLogo = in_array($logoExt, ['jpg', 'jpeg'], true);
 @endphp
 
 @once
     @push('style')
-        <link rel="stylesheet" href="{{ asset('website/assets/css/program-hero.css') }}?v=1.2.3" />
+        <link rel="stylesheet" href="{{ asset('website/assets/css/program-hero.css') }}?v=1.2.4" />
     @endpush
     @push('script')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -70,7 +73,7 @@
             <div class="program-hero__stage">
                 {{-- Floating idle pelan --}}
                 <div class="program-hero__float">
-                    <div class="program-hero__tilt" data-ph-tilt>
+                    <div class="program-hero__tilt {{ $isPhotoLogo ? 'program-hero__tilt--photo' : '' }}" data-ph-tilt>
                         <div class="program-hero__cast-shadow" aria-hidden="true"></div>
                         <div class="program-hero__disc" aria-hidden="true"></div>
 

@@ -11,7 +11,7 @@ class ProgramManfaat extends Model
 
     protected $table = 'program_manfaat';
 
-    protected $fillable = ['program', 'program_implementasi_id', 'program_dokumentasi_id', 'judul', 'deskripsi', 'youtube_url', 'urutan'];
+    protected $fillable = ['program', 'program_implementasi_id', 'program_dokumentasi_id', 'judul', 'icon', 'deskripsi', 'youtube_url', 'urutan'];
 
     /* kegiatan/dokumentasi pemilik data ini (null = level program) */
     public function dokumentasi()

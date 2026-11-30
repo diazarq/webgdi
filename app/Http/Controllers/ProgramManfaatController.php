@@ -119,6 +119,7 @@ class ProgramManfaatController extends Controller
 
         $req->validate([
             'judul'       => ['required', 'string', 'max:255'],
+            'icon'        => ['nullable', 'string', 'max:150'],
             'deskripsi'   => ['required', 'string'],
             'youtube_url' => ['nullable', 'string', 'url', 'max:255'],
             'urutan'      => ['nullable', 'integer', 'min:0'],
@@ -129,6 +130,7 @@ class ProgramManfaatController extends Controller
             'program_implementasi_id' => ProgramImplementasi::idForProgram($programSlug),
             'program_dokumentasi_id'  => $dokumentasi ? $dokumentasi->id : null,
             'judul'                  => trim($req->judul),
+            'icon'                   => $req->icon ? trim($req->icon) : null,
             'deskripsi'              => trim($req->deskripsi),
             'youtube_url'            => $req->youtube_url ? trim($req->youtube_url) : null,
             'urutan'                 => (int) $req->urutan,
@@ -138,6 +140,10 @@ class ProgramManfaatController extends Controller
             ProgramManfaat::where('id', $req->id)->update($dataInput);
         } else {
             ProgramManfaat::create($dataInput);
+        }
+
+        if ($req->filled('return_to') && strpos($req->return_to, '/admin/') === 0) {
+            return redirect($req->return_to)->with('success', 'Manfaat berhasil disimpan.');
         }
 
         $redirect = '/admin/program/manfaat?program=' . urlencode($programSlug);

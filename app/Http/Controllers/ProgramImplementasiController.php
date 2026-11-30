@@ -3,8 +3,12 @@
 namespace App\Http\Controllers;
 
 use DataTables;
+use App\Models\ProgramDokumentasi;
+use App\Models\ProgramFaq;
 use App\Models\ProgramImplementasi;
 use App\Models\ProgramLanding;
+use App\Models\ProgramManfaat;
+use App\Models\ProgramStatistik;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -21,6 +25,10 @@ class ProgramImplementasiController extends Controller
 
     public function table()
     {
+        $landings = ProgramLanding::all();
+        $landingByImpl = $landings->whereNotNull('program_implementasi_id')->keyBy('program_implementasi_id');
+        $landingBySlug = $landings->whereNotNull('slug')->keyBy('slug');
+
         return DataTables::eloquent(ProgramImplementasi::query()->orderBy('id'))
             ->addIndexColumn()
             ->addColumn('logo', function (ProgramImplementasi $row) {
@@ -29,25 +37,78 @@ class ProgramImplementasiController extends Controller
                 }
                 return '<img src="' . asset('admin/assets/img/setting/_img.jpg') . '" width="60"/>';
             })
+            ->addColumn('deskripsi', function (ProgramImplementasi $row) use ($landingByImpl, $landingBySlug) {
+                $slug    = $row->slug ?: Str::slug($row->nama_program);
+                $landing = $landingByImpl->get($row->id) ?: $landingBySlug->get($slug);
+                $text    = trim((string) ($landing ? ($landing->description ?: $landing->tagline) : ''));
+
+                return $text !== ''
+                    ? '<small class="text-muted">' . e(Str::limit($text, 110)) . '</small>'
+                    : '<span class="text-muted">-</span>';
+            })
             ->addColumn('status_badge', function (ProgramImplementasi $row) {
                 return ($row->status ?? 'A') === 'A'
                     ? '<span class="badge bg-success">Tampil di Homepage</span>'
                     : '<span class="badge bg-secondary">Disembunyikan</span>';
             })
-            ->addColumn('dokumentasi', function (ProgramImplementasi $row) {
-                $slug   = $row->slug ?: Str::slug($row->nama_program);
-                $docUrl = url('/admin/program/dokumentasi') . '?program=' . urlencode($slug);
-
-                return '<a href="' . $docUrl . '" class="btn btn-sm btn-outline-success btn-docs" title="Kelola Dokumentasi"><i class="bi-list-ul"></i> Dokumentasi</a>';
-            })
             ->addColumn('action', function (ProgramImplementasi $row) {
+                $slug      = $row->slug ?: Str::slug($row->nama_program);
+                $publicUrl = url($row->url_program ?: ('/' . $slug));
+
                 return '<div class="d-inline-flex gap-1">'
-                    . '<a href="/admin/program/implementasi/' . $row->id . '/edit" class="btn btn-sm btn-primary" title="Edit Program & Hero"><i class="bi-pencil-square"></i></a>'
+                    . '<a href="/admin/program/implementasi/' . $row->id . '/kelola" class="btn btn-sm btn-primary btn-manage" title="Kelola Program"><i class="bi-sliders"></i> Kelola</a>'
                     . '<button type="button" class="btn btn-sm btn-danger btn-del" data-id="' . $row->id . '" title="Hapus"><i class="bi-trash"></i></button>'
                     . '</div>';
             })
-            ->rawColumns(['logo', 'status_badge', 'dokumentasi', 'action'])
+            ->rawColumns(['logo', 'deskripsi', 'status_badge', 'action'])
             ->make();
+    }
+
+    public function manage(Request $req, $id)
+    {
+        $detail = ProgramImplementasi::findOrFail($id);
+        $slug   = $detail->slug ?: Str::slug($detail->nama_program);
+
+        $landing = ProgramLanding::where('program_implementasi_id', $detail->id)
+            ->orWhere('slug', $slug)
+            ->first();
+
+        $dokumentasi = ProgramDokumentasi::where(function ($q) use ($slug) {
+            $q->where('program', $slug);
+            if ($slug === 'budaya') {
+                $q->orWhereNull('program');
+            }
+        })->orderBy('urutan')->orderBy('id')->get();
+
+        $statistik = ProgramStatistik::where('program', $slug)
+            ->whereNull('program_dokumentasi_id')
+            ->orderBy('urutan')->orderBy('id')->get();
+
+        $manfaat = ProgramManfaat::where('program', $slug)
+            ->whereNull('program_dokumentasi_id')
+            ->orderBy('urutan')->orderBy('id')->get();
+
+        $faq = ProgramFaq::where('program', $slug)
+            ->whereNull('program_dokumentasi_id')
+            ->orderBy('urutan')->orderBy('id')->get();
+
+        $activeTab = $req->get('tab', 'info');
+        if (!in_array($activeTab, ['info', 'dokumentasi', 'statistik', 'manfaat', 'faq'], true)) {
+            $activeTab = 'info';
+        }
+
+        return view('program_implementasi.manage', [
+            'pageTitle'   => 'Kelola Program: ' . $detail->nama_program,
+            'active'      => ['ProgActive' => 'active', 'ProgImplActive' => 'active'],
+            'detail'      => $detail,
+            'slug'        => $slug,
+            'landing'     => $landing,
+            'dokumentasi' => $dokumentasi,
+            'statistik'   => $statistik,
+            'manfaat'     => $manfaat,
+            'faq'         => $faq,
+            'activeTab'   => $activeTab,
+        ]);
     }
 
     public function form($id = null)
@@ -111,6 +172,7 @@ class ProgramImplementasiController extends Controller
             if (!$impl->slug) {
                 $dataInput['slug'] = $slug;
             }
+            $dataInput['url_program'] = $dataInput['url_program'] ?: ('/' . $slug);
             $dataInput['update_user'] = $user ? $user->name : null;
             $dataInput['update_date'] = now();
             $impl->update($dataInput);
@@ -168,6 +230,15 @@ class ProgramImplementasiController extends Controller
             $landingData['create_user'] = $user ? $user->name : null;
             $landingData['create_date'] = now();
             ProgramLanding::create($landingData);
+        }
+
+        if ($req->filled('return_to') && strpos($req->return_to, '/admin/') === 0) {
+            return redirect($req->return_to)->with('success', 'Info & Hero program berhasil disimpan.');
+        }
+
+        if (!$req->id) {
+            return redirect('/admin/program/implementasi/' . $implId . '/kelola?tab=dokumentasi')
+                ->with('success', 'Program berhasil dibuat! Silakan lanjutkan mengisi Dokumentasi, Statistik, Manfaat, atau FAQ.');
         }
 
         return redirect('/admin/program/implementasi');

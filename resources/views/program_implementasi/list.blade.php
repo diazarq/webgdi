@@ -12,7 +12,7 @@
 @section('content')
 <div class="container">
     <h5>Daftar Program Implementasi</h5>
-    <p class="text-muted">Klik baris atau ikon daftar pada kolom <strong>Dokumentasi</strong> untuk mengelola dokumentasi kegiatan program yang bersangkutan.</p>
+    <p class="text-muted">Klik baris atau tombol <strong>Kelola</strong> untuk mengatur Info &amp; Hero, Dokumentasi, Statistik, Manfaat, dan FAQ dalam satu halaman.</p>
     <div class="d-flex flex-wrap gap-2 mb-3">
         <a href="/admin/program/implementasi/add" class="btn btn-primary"><i class="bi-plus-square"></i> Tambah Program Implementasi</a>
     </div>
@@ -23,11 +23,11 @@
             <tr>
                 <th width="5%">No.</th>
                 <th width="12%">Logo</th>
-                <th>Nama Program</th>
-                <th width="16%">Status Homepage</th>
-                <th width="14%">Dibuat Oleh</th>
-                <th width="14%">Dokumentasi</th>
-                <th width="12%">Aksi</th>
+                <th width="16%">Nama Program</th>
+                <th>Deskripsi</th>
+                <th width="15%">Status Homepage</th>
+                <th width="12%">Dibuat Oleh</th>
+                <th width="16%">Aksi</th>
             </tr>
         </thead>
         <tbody></tbody>
@@ -46,23 +46,23 @@
                     { data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false },
                     { data: 'logo', name: 'logo_image', orderable: false, searchable: false },
                     { data: 'nama_program', name: 'nama_program' },
+                    { data: 'deskripsi', name: 'deskripsi', orderable: false, searchable: false },
                     { data: 'status_badge', name: 'status', orderable: false, searchable: false },
                     { data: 'create_user', name: 'create_user' },
-                    { data: 'dokumentasi', name: 'dokumentasi', orderable: false, searchable: false },
                     { data: 'action', name: 'action', orderable: false, searchable: false },
                 ],
                 columnDefs: [
                     { className: 'align-middle', targets: '_all' },
-                    { className: 'text-center', targets: [3, 5, 6] },
+                    { className: 'text-center', targets: [4, 6] },
                 ]
             });
 
-            /* klik baris untuk langsung membuka kelola dokumentasi program */
+            /* klik baris untuk langsung membuka halaman kelola program */
             $('#datatable tbody').on('click', 'tr', function(e){
                 if ($(e.target).closest('a, button').length) {
                     return;
                 }
-                var href = $(this).find('.btn-docs').attr('href');
+                var href = $(this).find('.btn-manage').attr('href');
                 if (href) {
                     window.location.href = href;
                 }

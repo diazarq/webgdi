@@ -103,7 +103,7 @@
         background: white;
         padding: 76px 0 84px;
         border-radius: 28px 28px 0 0;
-        box-shadow: 0 -24px 60px rgba(4, 35, 26, 0.25);
+        box-shadow: 0 -20px 28px -20px rgba(4, 35, 26, 0.30);
         overflow: hidden;
         user-select: none;
     }
@@ -297,6 +297,27 @@
         pointer-events: none;
     }
 
+    .dok-carousel-viewport::before,
+    .dok-carousel-viewport::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: clamp(32px, 6vw, 96px);
+        z-index: 4;
+        pointer-events: none;
+    }
+
+    .dok-carousel-viewport::before {
+        left: 0;
+        background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .dok-carousel-viewport::after {
+        right: 0;
+        background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+    }
+
     .dok-carousel-viewport[hidden] {
         display: none !important;
     }
@@ -305,6 +326,7 @@
         display: flex;
         align-items: flex-end;
         gap: var(--dok-gap);
+        height: var(--dok-center-h);
         will-change: transform;
         pointer-events: auto;
         cursor: grab;
@@ -318,10 +340,14 @@
         flex: 0 0 auto;
         display: flex;
         flex-direction: column;
-        cursor: pointer;
+        cursor: grab;
         text-decoration: none !important;
         color: inherit !important;
         -webkit-tap-highlight-color: transparent;
+    }
+
+    .dok-item.is-center {
+        cursor: pointer;
     }
 
     .dok-item__media {
@@ -330,12 +356,20 @@
         height: var(--dok-side-h);
         overflow: hidden;
         background: #dcd7cf;
+        transition: filter 0.55s ease, opacity 0.55s ease;
+    }
+
+    .dok-item:not(.is-center) .dok-item__media {
+        filter: blur(5px) brightness(0.58) saturate(0.85);
+        opacity: 0.95;
     }
 
     .dok-item.is-center .dok-item__media {
         width: var(--dok-center-w);
         height: var(--dok-center-h);
-        box-shadow: 0 24px 60px rgba(32, 30, 26, 0.16);
+        box-shadow: none;
+        filter: blur(0) brightness(1);
+        opacity: 1;
     }
 
     .dok-item__media::after {
@@ -359,7 +393,7 @@
         transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
     }
 
-    .dok-item:hover .dok-item__media img,
+    .dok-item.is-center:hover .dok-item__media img,
     .dok-grid-card:hover .dok-grid-card__media img {
         transform: scale(1.06);
     }
@@ -477,20 +511,20 @@
         transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Efek Saat Di-hover: Teks Menghilang -> Icon Buka Detail Muncul */
-    .dok-item:hover .dok-item__overlay-text,
+    /* Efek Saat Di-hover: Hanya untuk kartu tengah (highlight) & grid card */
+    .dok-item.is-center:hover .dok-item__overlay-text,
     .dok-grid-card:hover .dok-item__overlay-text {
         opacity: 0;
         transform: translateY(10px);
     }
 
-    .dok-item:hover .dok-item__hover-detail,
+    .dok-item.is-center:hover .dok-item__hover-detail,
     .dok-grid-card:hover .dok-item__hover-detail {
         opacity: 1;
         pointer-events: auto;
     }
 
-    .dok-item:hover .dok-item__open-btn,
+    .dok-item.is-center:hover .dok-item__open-btn,
     .dok-grid-card:hover .dok-item__open-btn {
         transform: scale(1);
     }
@@ -499,9 +533,70 @@
         background: rgba(255, 255, 255, 0.32);
     }
 
-    .dok-item:hover .dok-item__open-label,
+    .dok-item.is-center:hover .dok-item__open-label,
     .dok-grid-card:hover .dok-item__open-label {
         transform: translateY(0);
+    }
+
+    /* Navigasi Carousel (Prev / Dots / Next) */
+    .dok-controls {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 28px;
+    }
+
+    .dok-nav-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid #d1e7dd;
+        background: #ffffff;
+        color: #06301f;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(6, 48, 31, 0.06);
+        transition: all 0.25s ease;
+    }
+
+    .dok-nav-btn:hover {
+        background: #00875A;
+        border-color: #00875A;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 135, 90, 0.22);
+    }
+
+    .dok-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .dok-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        border: none;
+        padding: 0;
+        background: #cbd5e1;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dok-dot:hover {
+        background: #6ee7b7;
+    }
+
+    .dok-dot.is-active {
+        width: 28px;
+        background: linear-gradient(90deg, #06301f, #00875A);
     }
 
     /* Cards Grid Mode */
@@ -776,6 +871,8 @@
 
     .stat-card {
         position: relative;
+        overflow: hidden;
+        min-height: 168px;
         background: #ffffff;
         border: 1px solid rgba(14, 60, 41, 0.09);
         border-radius: 22px;
@@ -785,7 +882,7 @@
             0 2px 6px rgba(10, 48, 32, 0.03);
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        justify-content: flex-end;
         transition:
             transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
             box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -800,47 +897,45 @@
             0 4px 12px rgba(10, 58, 38, 0.05);
     }
 
-    .stat-card__top {
+    /* Watermark Icon di Kanan Bawah (gaya sama dengan Jelajahi Kategori KabarLAZ) */
+    .stat-card__bg-icon {
+        position: absolute;
+        right: -12px;
+        bottom: -18px;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        margin-bottom: 26px;
-    }
-
-    .stat-card__icon-wrap {
-        width: 52px;
-        height: 52px;
-        border-radius: 15px;
-        background: linear-gradient(135deg, rgba(13, 122, 78, 0.12) 0%, rgba(13, 122, 78, 0.04) 100%);
-        border: 1px solid rgba(13, 122, 78, 0.15);
-        color: #0d7a4e;
-        display: inline-flex;
-        align-items: center;
         justify-content: center;
-        transition:
-            background 0.32s ease,
-            color 0.32s ease,
-            transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 0.32s ease;
+        color: #00875A;
+        font-size: 136px;
+        line-height: 1;
+        opacity: 0.10;
+        pointer-events: none;
+        z-index: 1;
+        transform: rotate(-20deg);
+        transition: all 0.35s ease;
     }
 
-    .stat-card:hover .stat-card__icon-wrap {
-        background: linear-gradient(135deg, #0a5c3a 0%, #0d7a4e 100%);
-        border-color: #0a5c3a;
-        color: #ffffff;
-        transform: scale(1.06);
+    .stat-card__bg-icon iconify-icon,
+    .stat-card__bg-icon svg {
+        display: block;
+        width: 1em;
+        height: 1em;
     }
 
-    .stat-card__icon-wrap svg {
-        width: 25px;
-        height: 25px;
-        stroke: currentColor;
-    }
-
-    .stat-card__icon-wrap img {
-        width: 26px;
-        height: 26px;
+    .stat-card__bg-icon img {
+        width: 110px;
+        height: 110px;
         object-fit: contain;
+    }
+
+    .stat-card:hover .stat-card__bg-icon {
+        opacity: 0.18;
+        transform: rotate(-6deg) scale(1.18);
+    }
+
+    .stat-card__body {
+        position: relative;
+        z-index: 2;
     }
 
     .stat-card__index {
@@ -912,8 +1007,9 @@
 
     .stat-card__label {
         display: block;
+        margin-top: 5px;
         font-family: 'Manrope', sans-serif;
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -921,54 +1017,118 @@
         line-height: 1.45;
     }
 
-    /* ================= Manfaat ================= */
-    .budaya-manfaat {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 0 15px;
-    }
-
-    .budaya-manfaat__card {
+    /* ================= Manfaat (Editorial Showcase) ================= */
+    .manfaat-showcase {
+        position: relative;
+        z-index: 10;
         background: #ffffff;
-        border: 1px solid #e6efe9;
-        border-radius: 16px;
-        box-shadow: 0 10px 28px rgba(20, 58, 44, 0.08);
-        height: 100%;
-        padding: 28px 24px;
+        padding: 96px 0;
     }
 
-    .budaya-manfaat__icon {
-        align-items: center;
-        background: rgba(26, 139, 76, 0.1);
-        border-radius: 12px;
-        color: #1a8b4c;
-        display: inline-flex;
-        height: 46px;
-        justify-content: center;
-        margin-bottom: 16px;
-        width: 46px;
+    .manfaat-showcase__head {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 56px;
+        padding: 0 24px;
     }
 
-    .budaya-manfaat__icon svg {
-        height: 24px;
-        width: 24px;
-    }
-
-    .budaya-manfaat__title {
-        color: #143a2c;
-        font-size: 17px;
-        font-weight: 800;
-        margin-bottom: 8px;
-    }
-
-    .budaya-manfaat__desc {
-        color: #5b6b66;
-        font-size: 14.5px;
-        line-height: 1.7;
+    .manfaat-showcase__title {
         margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(28px, 3.2vw, 40px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: #0b2b1e;
+    }
+
+    .manfaat-showcase__title-accent {
+        font-family: 'Handflair', Georgia, serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: 80px;
+        margin-left: -24px;
+        color: #fd7f4b;
+    }
+
+    .manfaat-showcase__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 320px) minmax(0, 1fr);
+        align-items: center;
+        gap: 36px 44px;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .manfaat-showcase__col {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 44px;
+    }
+
+    .manfaat-item {
+        text-align: center;
+    }
+
+    .manfaat-item__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: #00875A;
+        margin-bottom: 12px;
+        line-height: 1;
+    }
+
+    .manfaat-item__title {
+        font-family: 'Manrope', sans-serif;
+        font-size: 16.5px;
+        font-weight: 700;
+        color: #0b2b1e;
+        margin: 0 0 8px;
+    }
+
+    .manfaat-item__desc {
+        font-family: 'Manrope', sans-serif;
+        font-size: 14px;
+        line-height: 1.65;
+        color: #52635b;
+        max-width: 310px;
+        margin: 0 auto;
+    }
+
+    .manfaat-showcase__center {
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .manfaat-showcase__center img {
+        width: 100%;
+        height: auto;
+        display: block;
+        mix-blend-mode: multiply;
+    }
+
+    @media (max-width: 991px) {
+        .manfaat-showcase {
+            padding: 72px 0;
+        }
+
+        .manfaat-showcase__grid {
+            grid-template-columns: 1fr;
+            gap: 36px;
+        }
+
+        .manfaat-showcase__center {
+            order: -1;
+            max-width: 240px;
+        }
+
+        .manfaat-showcase__col {
+            gap: 32px;
+        }
     }
 
     /* ================= FAQ ================= */
@@ -1110,48 +1270,54 @@
         </h2>
     </div>
 
-    <!-- Mode 1: Full-Bleed Center-Spotlight Carousel -->
-    <div class="dok-carousel-viewport" id="dokCarouselViewport">
-        <div class="dok-carousel-track" id="dokCarouselTrack"></div>
-    </div>
+    @if(count($dokItems))
+        <!-- Mode 1: Full-Bleed Center-Spotlight Carousel -->
+        <div class="dok-carousel-viewport" id="dokCarouselViewport">
+            <div class="dok-carousel-track" id="dokCarouselTrack"></div>
+        </div>
 
-    <!-- Mode 2: Editorial Cards Grid -->
-    <div class="dok-cards-grid" id="dokCardsGrid" hidden>
-        @foreach($dokItems as $idx => $g)
-            @if($g['url'] !== '')
-                <a class="dok-grid-card" href="{{ $g['url'] }}" data-dok-card-tag="{{ $g['tag'] }}" data-dok-card-title="{{ $g['caption'] }}">
-            @else
-                <div class="dok-grid-card" tabindex="0" role="button"
-                     data-dok-lightbox-src="{{ $g['src'] }}"
-                     data-dok-lightbox-title="{{ $g['caption'] }}"
-                     data-dok-lightbox-tag="{{ $g['tag'] }}"
-                     data-dok-card-tag="{{ $g['tag'] }}"
-                     data-dok-card-title="{{ $g['caption'] }}">
-            @endif
-                <div class="dok-grid-card__media">
-                    <img src="{{ $g['src'] }}" alt="{{ $g['alt'] }}" loading="lazy"/>
-                    <div class="dok-item__overlay-text">
-                        <span class="dok-item__tag">{{ $g['tag'] }}</span>
-                        <span class="dok-item__caption">{{ $g['caption'] }}</span>
+        <!-- Mode 2: Editorial Cards Grid -->
+        <div class="dok-cards-grid" id="dokCardsGrid" hidden>
+            @foreach($dokItems as $idx => $g)
+                @if($g['url'] !== '')
+                    <a class="dok-grid-card" href="{{ $g['url'] }}" data-dok-card-tag="{{ $g['tag'] }}" data-dok-card-title="{{ $g['caption'] }}">
+                @else
+                    <div class="dok-grid-card" tabindex="0" role="button"
+                         data-dok-lightbox-src="{{ $g['src'] }}"
+                         data-dok-lightbox-title="{{ $g['caption'] }}"
+                         data-dok-lightbox-tag="{{ $g['tag'] }}"
+                         data-dok-card-tag="{{ $g['tag'] }}"
+                         data-dok-card-title="{{ $g['caption'] }}">
+                @endif
+                    <div class="dok-grid-card__media">
+                        <img src="{{ $g['src'] }}" alt="{{ $g['alt'] }}" loading="lazy"/>
+                        <div class="dok-item__overlay-text">
+                            <span class="dok-item__tag">{{ $g['tag'] }}</span>
+                            <span class="dok-item__caption">{{ $g['caption'] }}</span>
+                        </div>
+                        <div class="dok-item__hover-detail" aria-hidden="true">
+                            <span class="dok-item__open-btn">
+                                @if($g['url'] !== '')
+                                    <iconify-icon icon="proicons:open"></iconify-icon>
+                                @else
+                                    <iconify-icon icon="material-symbols:open-in-full-rounded"></iconify-icon>
+                                @endif
+                            </span>
+                            <span class="dok-item__open-label">Lihat Detail</span>
+                        </div>
                     </div>
-                    <div class="dok-item__hover-detail" aria-hidden="true">
-                        <span class="dok-item__open-btn">
-                            @if($g['url'] !== '')
-                                <iconify-icon icon="proicons:open"></iconify-icon>
-                            @else
-                                <iconify-icon icon="material-symbols:open-in-full-rounded"></iconify-icon>
-                            @endif
-                        </span>
-                        <span class="dok-item__open-label">Lihat Detail</span>
+                @if($g['url'] !== '')
+                    </a>
+                @else
                     </div>
-                </div>
-            @if($g['url'] !== '')
-                </a>
-            @else
-                </div>
-            @endif
-        @endforeach
-    </div>
+                @endif
+            @endforeach
+        </div>
+    @else
+        <p style="text-align:center; color:#6b7280; margin: 24px 0 0; font-size:15px;">
+            Belum ada dokumentasi kegiatan untuk program ini.
+        </p>
+    @endif
 
     <!-- Lightbox Modal for Photos without Separate Page URL -->
     <div class="dok-lightbox" id="dokLightbox" aria-hidden="true">
@@ -1182,15 +1348,12 @@
         'infinity'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>',
     ];
  
+    
 @endphp
 <section class="stat-showcase" id="statistik">
     <div class="stat-showcase__container">
         <div class="stat-showcase__header">
             <div class="stat-showcase__header-left">
-                <span class="stat-showcase__eyebrow">
-                    <span class="stat-showcase__eyebrow-dot" aria-hidden="true"></span>
-                    Dampak &amp; Capaian
-                </span>
                 <h2 class="stat-showcase__title">Statistik Program {{ $pilar['title'] }}</h2>
             </div>
             <p class="stat-showcase__subtitle">
@@ -1201,9 +1364,10 @@
         <div class="stat-showcase__grid">
             @foreach($statistik as $idx => $stat)
                 @php
-                    $iconVal     = trim($stat->icon ?? '');
-                    $isImageIcon = $iconVal !== '' && strpos($iconVal, '/') !== false;
-                    $isHtmlIcon  = strpos($iconVal, '<') !== false;
+                    $iconVal       = trim($stat->icon ?? '');
+                    $isImageIcon   = $iconVal !== '' && strpos($iconVal, '/') !== false;
+                    $isHtmlIcon    = strpos($iconVal, '<') !== false;
+                    $isIconifyIcon = $iconVal !== '' && strpos($iconVal, ':') !== false && !$isHtmlIcon;
 
                     $resolvedKey = $emojiToKey[$iconVal] ?? null;
                     if (!$resolvedKey) {
@@ -1236,20 +1400,19 @@
                     $isInfinity = !$hasNumber && ($rawValue === '∞' || stripos($rawValue, 'tak terhingga') !== false);
                 @endphp
                 <div class="stat-card" data-stat-card>
-                    <div class="stat-card__top">
-                        <span class="stat-card__icon-wrap" aria-hidden="true">
-                            @if($isImageIcon)
-                                <img src="{{ asset($iconVal) }}" alt="{{ $stat->label_judul }}"/>
-                            @elseif($isHtmlIcon)
-                                {!! $iconVal !!}
-                            @else
-                                {!! $statSvgMap[$resolvedKey] !!}
-                            @endif
-                        </span>
-                        <span class="stat-card__index">{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                    <div class="stat-card__bg-icon" aria-hidden="true">
+                        @if($isImageIcon)
+                            <img src="{{ asset($iconVal) }}" alt="{{ $stat->label_judul }}"/>
+                        @elseif($isIconifyIcon)
+                            <iconify-icon icon="{{ $iconVal }}"></iconify-icon>
+                        @elseif($isHtmlIcon)
+                            {!! $iconVal !!}
+                        @else
+                            {!! $statSvgMap[$resolvedKey] !!}
+                        @endif
                     </div>
 
-                    <div>
+                    <div class="stat-card__body">
                         <div class="stat-card__value" aria-label="{{ $rawValue }}">
                             @if($hasNumber && $targetInt > 0)
                                 @if($prefix !== '')<span>{{ $prefix }}</span>@endif<span
@@ -1263,7 +1426,6 @@
                                 <span>{{ $rawValue }}</span>
                             @endif
                         </div>
-                        <div class="stat-card__divider" aria-hidden="true"></div>
                         <span class="stat-card__label">{{ $stat->label_judul }}</span>
                     </div>
                 </div>
@@ -1275,32 +1437,56 @@
 
 <!-- ====== Manfaat Program ====== -->
 @if(count($manfaat))
-<section class="budaya-section budaya-section--alt" id="manfaat">
-    <div class="budaya-section__head">
-        <span class="budaya-section__tagline">Manfaat</span>
-        <h2 class="budaya-section__title">Manfaat Program {{ $pilar['title'] }}</h2>
+@php
+    $manfaatIcons = [
+        'lucide:heart-handshake',
+        'lucide:book-open',
+        'lucide:sparkles',
+        'lucide:shield-check',
+        'lucide:sprout',
+        'lucide:users',
+    ];
+    $halfCount    = (int) ceil(count($manfaat) / 2);
+    $leftManfaat  = array_slice($manfaat, 0, $halfCount);
+    $rightManfaat = array_slice($manfaat, $halfCount);
+@endphp
+<section class="manfaat-showcase" id="manfaat">
+    <div class="manfaat-showcase__head">
+        <h2 class="manfaat-showcase__title">
+            Manfaat Program <span class="manfaat-showcase__title-accent">{{ $pilar['title'] }}</span>
+        </h2>
     </div>
 
-    <div class="budaya-manfaat">
-        @php
-            $manfaatIcons = [
-                '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
-                '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
-                '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
-            ];
-        @endphp
-        @foreach($manfaat as $i => $m)
-            <div class="budaya-manfaat__card">
-                <span class="budaya-manfaat__icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        {!! $manfaatIcons[$i % count($manfaatIcons)] !!}
-                    </svg>
-                </span>
-                <h3 class="budaya-manfaat__title">{{ $m['title'] }}</h3>
-                <p class="budaya-manfaat__desc">{{ $m['desc'] }}</p>
-            </div>
-        @endforeach
+    <div class="manfaat-showcase__grid">
+        <div class="manfaat-showcase__col">
+            @foreach($leftManfaat as $i => $m)
+                <div class="manfaat-item">
+                    <span class="manfaat-item__icon" aria-hidden="true">
+                        <iconify-icon icon="{{ !empty($m['icon']) ? $m['icon'] : $manfaatIcons[$i % count($manfaatIcons)] }}"></iconify-icon>
+                    </span>
+                    <h3 class="manfaat-item__title">{{ $m['title'] }}</h3>
+                    <p class="manfaat-item__desc">{{ $m['desc'] }}</p>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="manfaat-showcase__center">
+            <img src="{{ asset('website/assets/images/custom/manfaat-illustration.png') }}"
+                 alt="Ilustrasi Manfaat Program {{ $pilar['title'] }}"
+                 loading="lazy"/>
+        </div>
+
+        <div class="manfaat-showcase__col">
+            @foreach($rightManfaat as $j => $m)
+                <div class="manfaat-item">
+                    <span class="manfaat-item__icon" aria-hidden="true">
+                        <iconify-icon icon="{{ !empty($m['icon']) ? $m['icon'] : $manfaatIcons[($halfCount + $j) % count($manfaatIcons)] }}"></iconify-icon>
+                    </span>
+                    <h3 class="manfaat-item__title">{{ $m['title'] }}</h3>
+                    <p class="manfaat-item__desc">{{ $m['desc'] }}</p>
+                </div>
+            @endforeach
+        </div>
     </div>
 </section>
 @endif
@@ -1407,6 +1593,10 @@
 
     var viewport = document.getElementById('dokCarouselViewport');
     var track = document.getElementById('dokCarouselTrack');
+    var controlsEl = document.getElementById('dokControls');
+    var prevBtn = document.getElementById('dokPrevBtn');
+    var nextBtn = document.getElementById('dokNextBtn');
+    var dotsEl = document.getElementById('dokDots');
     var lightbox = document.getElementById('dokLightbox');
     var lightboxImg = document.getElementById('dokLightboxImg');
     var lightboxTitle = document.getElementById('dokLightboxTitle');
@@ -1471,12 +1661,36 @@
     }
     track.innerHTML = html;
 
+    if (dotsEl) {
+        var dotsHtml = '';
+        for (var d = 0; d < n; d++) {
+            dotsHtml += '<button type="button" class="dok-dot" data-dok-dot="' + d + '" aria-label="Slide ' + (d + 1) + '"></button>';
+        }
+        dotsEl.innerHTML = dotsHtml;
+        dotsEl.addEventListener('click', function (e) {
+            var dot = e.target.closest('[data-dok-dot]');
+            if (!dot) return;
+            var targetMod = parseInt(dot.getAttribute('data-dok-dot'), 10);
+            var curMod = ((activeIndex % n) + n) % n;
+            goTo(activeIndex + (targetMod - curMod), false);
+            scheduleAuto();
+        });
+    }
+
     function goTo(newIdx, instant) {
         var nodes = track.children;
         activeIndex = Math.max(0, Math.min(nodes.length - 1, newIdx));
         currentX = targetX(activeIndex);
         var m = metrics();
         var dur = instant ? 0 : 0.7;
+
+        if (dotsEl) {
+            var activeMod = ((activeIndex % n) + n) % n;
+            var dotBtns = dotsEl.children;
+            for (var di = 0; di < dotBtns.length; di++) {
+                dotBtns[di].classList.toggle('is-active', di === activeMod);
+            }
+        }
 
         gsap.killTweensOf(track);
         gsap.to(track, {
@@ -1556,17 +1770,24 @@
             isDragging = false;
         } else if (clickedCard) {
             var idx = parseInt(clickedCard.getAttribute('data-dok-idx'), 10);
-            if (idx === activeIndex || clickedOpenBtn) openItem(idx);
-            else goTo(idx, false);
+            if (idx === activeIndex) openItem(idx);
         }
         clickedCard = clickedOpenBtn = null;
     });
 
-    /* Hover Pause hanya di atas foto */
-    track.addEventListener('mouseover', function (e) { if (e.target.closest('.dok-item__media')) isHovered = true; });
+    /* Tombol Prev & Next */
+    if (prevBtn) prevBtn.addEventListener('click', function () { goTo(activeIndex - 1, false); scheduleAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goTo(activeIndex + 1, false); scheduleAuto(); });
+
+    /* Hover Pause hanya di atas kartu tengah atau kontrol navigasi */
+    track.addEventListener('mouseover', function (e) { if (e.target.closest('.dok-item.is-center .dok-item__media')) isHovered = true; });
     track.addEventListener('mouseout', function (e) {
-        if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.dok-item__media')) isHovered = false;
+        if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.dok-item.is-center .dok-item__media')) isHovered = false;
     });
+    if (controlsEl) {
+        controlsEl.addEventListener('mouseenter', function () { isHovered = true; });
+        controlsEl.addEventListener('mouseleave', function () { isHovered = false; });
+    }
 
     /* Lightbox & Resize */
     if (lightboxClose) lightboxClose.addEventListener('click', function () { lightbox.classList.remove('is-open'); });
