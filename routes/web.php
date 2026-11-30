@@ -57,10 +57,22 @@ Route::get('/blog/category/{kategori}', [BlogFrontController::class, 'index'])->
 Route::get('/blog/jenis/{jenis}', [BlogFrontController::class, 'byJenis'])->name('website.blog.jenis');
 Route::get('/blog/{slug}', [BlogFrontController::class, 'show'])->name('website.blog.detail');
 
+Route::get('/program', [WebsiteController::class, 'index_program_hub'])->name('website.program_hub');
 Route::get('/budaya', [WebsiteController::class, 'index_budaya']);
 Route::get('/cinta', [WebsiteController::class, 'index_cinta']);
 Route::get('/senyum', [WebsiteController::class, 'index_senyum']);
 Route::get('/wakaf-hibah', [WebsiteController::class, 'index_wakaf_hibah']);
+Route::get('/peace-qurban', [WebsiteController::class, 'index_peace_qurban']);
+Route::get('/hadiah-guru-ngaji', [WebsiteController::class, 'index_hadiah_guru_ngaji']);
+Route::get('/sedekah-alquran', [WebsiteController::class, 'index_sedekah_alquran']);
+Route::get('/bandung-berdzikir', [WebsiteController::class, 'index_bandung_berdzikir']);
+Route::get('/cinta-bersama', [WebsiteController::class, 'index_cinta_bersama']);
+Route::get('/cinta-bersatu', [WebsiteController::class, 'index_cinta_bersatu']);
+Route::get('/cinta-bergerak', [WebsiteController::class, 'index_cinta_bergerak']);
+Route::get('/insan-kreatif', [WebsiteController::class, 'index_insan_kreatif']);
+Route::get('/senyum-bahagia', [WebsiteController::class, 'index_senyum_bahagia']);
+Route::get('/senyum-taqwa', [WebsiteController::class, 'index_senyum_taqwa']);
+Route::get('/jumat-berbagi', [WebsiteController::class, 'index_jumat_berbagi']);
 Route::get('/kalkulator-zakat', [WebsiteController::class, 'index_kalkulator_zakat'])->name('website.kalkulator_zakat');
 Route::get('/tentang-zakat', [WebsiteController::class, 'index_about_zakat'])->name('website.tentang_zakat');
 Route::get('/lazgdi', [WebsiteController::class, 'index_lazgdi'])->name('website.lazgdi');

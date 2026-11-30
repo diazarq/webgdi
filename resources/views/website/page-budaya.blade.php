@@ -1181,25 +1181,7 @@
         'sparkles'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>',
         'infinity'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>',
     ];
-
-    $emojiToKey = [
-        '🤲' => 'hand-heart',
-        '🙏' => 'hand-heart',
-        '🕌' => 'mosque',
-        '🕋' => 'mosque',
-        '🏫' => 'mosque',
-        '🎁' => 'gift',
-        '🌱' => 'sprout',
-        '❤️' => 'heart',
-        '❤'  => 'heart',
-        '💚' => 'heart',
-        '📚' => 'book',
-        '💰' => 'coins',
-        '🤝' => 'users',
-        '✨' => 'sparkles',
-        '⭐' => 'sparkles',
-        '∞'  => 'infinity',
-    ];
+ 
 @endphp
 <section class="stat-showcase" id="statistik">
     <div class="stat-showcase__container">
