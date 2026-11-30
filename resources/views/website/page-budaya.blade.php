@@ -1131,45 +1131,156 @@
         }
     }
 
-    /* ================= FAQ ================= */
-    .budaya-faq {
-        margin: 0 auto;
-        max-width: 820px;
-        padding: 0 15px;
+    /* ================= FAQ (Interactive Folder + Sliding Paper) ================= */
+    .faq-folder-section {
+        position: relative;
+        z-index: 10;
+        padding: 80px 24px 92px;
     }
 
-    .budaya-faq .accordion-item {
+    .faq-folder-frame {
+        max-width: 1120px;
+        margin: 0 auto;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 22px;
+        padding: 64px 56px;
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 56px;
+        align-items: start;
+    }
+
+    .faq-folder-heading {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(30px, 3.2vw, 40px);
+        font-weight: 800;
+        line-height: 1.18;
+        color: black;
+        letter-spacing: -0.025em;
+    }
+
+    .faq-folder-heading__muted {
+        display: block;
+        color: black;
+    }
+
+    .faq-folder-heading__bright {
+        display: block;
+        font-family: 'Handflair';
+        color: #fd7f4b;
+        margin-top: 20px;
+        font-size: 76px;
+        font-weight: 500;
+    }
+
+    .faq-folder-list {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .faq-folder__tab {
+        width: 86px;
+        height: 14px;
+        background: #00875A;
+        border: 1.5px solid #04231a;
+        border-bottom: none;
+        border-radius: 10px 10px 0 0;
+        margin-left: 1px;
+    }
+
+    .faq-folder__shell {
+        position: relative;
+        background: #00875A;
+        border: 1.5px solid #04231a;
+        border-radius: 0 14px 14px 14px;
+        padding: 10px 0 0;
+    }
+
+    .faq-folder__paper-wrap {
+        margin: 0 14px -10px;
+        display: grid;
+        grid-template-rows: 0fr;
+        transition:
+            grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.28s ease;
+    }
+
+    .faq-folder:not(.is-open):hover .faq-folder__paper-wrap {
+        transform: translateY(-7px);
+    }
+
+    .faq-folder.is-open .faq-folder__paper-wrap {
+        grid-template-rows: 1fr;
+        transform: translateY(0);
+    }
+
+    .faq-folder__paper {
         background: #ffffff;
-        border: 1px solid #e6efe9;
-        border-radius: 12px;
-        margin-bottom: 12px;
+        border: 1.5px solid #04231a;
+        border-bottom: none;
+        border-radius: 10px 10px 0 0;
+        min-height: 12px;
         overflow: hidden;
     }
 
-    .budaya-faq .accordion-button {
-        background: #ffffff;
-        color: #143a2c;
-        box-shadow: none;
-        font-size: 15px;
+    .faq-folder__answer {
+        padding: 24px 26px 30px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        color: #0b2b1e;
+        font-weight: 500;
+    }
+
+    .faq-folder__front {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 24px;
+        background: #00875A;
+        border: none;
+        border-top: 1.5px solid #04231a;
+        border-radius: 12px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 15.5px;
         font-weight: 700;
-        padding: 18px 20px;
+        color: white;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.22s ease;
     }
 
-    .budaya-faq .accordion-button:not(.collapsed) {
-        background: #eef8f1;
-        color: #0a4a2e;
+    .faq-folder__front:hover {
+        background: #1a8b4c;
     }
 
-    .budaya-faq .accordion-button:focus {
-        border-color: #cfe6d7;
-        box-shadow: none;
+    .faq-folder__plus {
+        flex-shrink: 0;
+        font-size: 20px;
+        line-height: 1;
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .budaya-faq .accordion-body {
-        color: #5b6b66;
-        font-size: 14.5px;
-        line-height: 1.75;
-        padding: 0 20px 20px;
+    .faq-folder.is-open .faq-folder__plus {
+        transform: rotate(-180deg);
+    }
+
+    @media (max-width: 991px) {
+        .faq-folder-section {
+            padding: 56px 16px 68px;
+        }
+
+        .faq-folder-frame {
+            grid-template-columns: 1fr;
+            padding: 36px 22px;
+            gap: 32px;
+        }
     }
 
     @media (max-width: 991px) {
@@ -1493,28 +1604,32 @@
 
 <!-- ====== FAQ Program ====== -->
 @if(count($faq))
-<section class="budaya-section" id="faq">
-    <div class="budaya-section__head">
-        <span class="budaya-section__tagline">Tanya Jawab</span>
-        <h2 class="budaya-section__title">FAQ Program {{ $pilar['title'] }}</h2>
-    </div>
+<section class="faq-folder-section" id="faq">
+    <div class="faq-folder-frame">
+        <h2 class="faq-folder-heading">
+            <span class="faq-folder-heading__muted">Pertanyaan</span>
+            <span class="faq-folder-heading__muted">Seputar</span>
+            <span class="faq-folder-heading__bright">{{ $pilar['title'] }}.</span>
+        </h2>
 
-    <div class="accordion budaya-faq" id="budayaFaqAccordion">
-        @foreach($faq as $i => $q)
-            <div class="accordion-item">
-                <h3 class="accordion-header" id="budayaFaqHeading{{ $i }}">
-                    <button class="accordion-button {{ $i === 0 ? '' : 'collapsed' }}" type="button"
-                            data-bs-toggle="collapse" data-bs-target="#budayaFaqCollapse{{ $i }}"
-                            aria-expanded="{{ $i === 0 ? 'true' : 'false' }}" aria-controls="budayaFaqCollapse{{ $i }}">
-                        {{ $q['question'] }}
-                    </button>
-                </h3>
-                <div id="budayaFaqCollapse{{ $i }}" class="accordion-collapse collapse {{ $i === 0 ? 'show' : '' }}"
-                     aria-labelledby="budayaFaqHeading{{ $i }}" data-bs-parent="#budayaFaqAccordion">
-                    <div class="accordion-body">{{ $q['answer'] }}</div>
+        <div class="faq-folder-list" id="budayaFaqList">
+            @foreach($faq as $i => $q)
+                <div class="faq-folder">
+                    <div class="faq-folder__tab" aria-hidden="true"></div>
+                    <div class="faq-folder__shell">
+                        <div class="faq-folder__paper-wrap">
+                            <div class="faq-folder__paper">
+                                <div class="faq-folder__answer">{{ $q['answer'] }}</div>
+                            </div>
+                        </div>
+                        <button type="button" class="faq-folder__front" aria-expanded="false">
+                            <span>{{ $q['question'] }}</span>
+                            <iconify-icon icon="material-symbols:top-panel-open" class="faq-folder__plus"></iconify-icon>
+                        </button>
+                    </div>
                 </div>
-            </div>
-        @endforeach
+            @endforeach
+        </div>
     </div>
 </section>
 @endif
@@ -1522,6 +1637,28 @@
 @endsection
 
 @push('script')
+<script>
+(function () {
+    var faqList = document.getElementById('budayaFaqList');
+    if (faqList) {
+        faqList.addEventListener('click', function (e) {
+            var btn = e.target.closest('.faq-folder__front');
+            if (!btn) return;
+            var folder = btn.closest('.faq-folder');
+            var willOpen = !folder.classList.contains('is-open');
+            faqList.querySelectorAll('.faq-folder.is-open').forEach(function (item) {
+                item.classList.remove('is-open');
+                var b = item.querySelector('.faq-folder__front');
+                if (b) b.setAttribute('aria-expanded', 'false');
+            });
+            if (willOpen) {
+                folder.classList.add('is-open');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
+    }
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>

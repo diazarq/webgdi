@@ -526,12 +526,21 @@ class WebsiteController extends Controller
                 return $d['caption'];
             }, $pilarDocs), 0, 3);
 
+            $cover = !empty($pilarDocs[0]['src']) ? $pilarDocs[0]['src'] : null;
+            if (!$cover && $landing && !empty($landing->background_image) && file_exists(public_path($landing->background_image))) {
+                $cover = asset($landing->background_image);
+            }
+            if (!$cover) {
+                $cover = asset($logoPath);
+            }
+
             $pilars[] = [
                 'slug'        => $slug,
                 'title'       => $title,
                 'tagline'     => $tagline,
                 'description' => $description,
                 'logo'        => asset($logoPath),
+                'cover'       => $cover,
                 'url'         => $url,
                 'accent'      => $accent,
                 'highlights'  => $highlights,

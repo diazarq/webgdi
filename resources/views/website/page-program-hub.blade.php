@@ -100,157 +100,197 @@
         color: #5a6b63;
     }
 
-    .phub-pilars-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 24px;
+    #pilar-program {
+        background: #ffffff;
+        overflow-x: hidden;
     }
 
-    .phub-pilar-card {
-        position: relative;
+    .phub-deck-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        align-items: center;
+        gap: 48px;
+        margin-top: 12px;
+    }
+
+    .phub-deck-layout .phub-cat-list {
+        opacity: 0;
+        transform: translate3d(56px, 0, 0);
+        transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .phub-deck-layout.is-revealed .phub-cat-list {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .phub-cat-list {
         display: flex;
         flex-direction: column;
-        background: #ffffff;
-        border: 1px solid #e4ede8;
-        border-radius: 24px;
-        padding: 32px 28px 28px;
-        box-shadow: 0 14px 36px -18px rgba(10, 48, 32, 0.10);
-        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-        overflow: hidden;
+        gap: 8px;
     }
 
-    .phub-pilar-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background: var(--pilar-accent, #00875A);
-    }
-
-    .phub-pilar-card:hover {
-        transform: translateY(-7px);
-        border-color: rgba(0, 135, 90, 0.25);
-        box-shadow: 0 28px 54px -20px rgba(10, 48, 32, 0.18);
-    }
-
-    .phub-pilar-card__top {
+    .phub-cat-item {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 22px;
+        gap: 14px;
+        padding: 10px 0;
+        text-decoration: none !important;
+        color: #1c2b24;
+        opacity: 0.42;
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(28px, 3.6vw, 46px);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        transition: color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.4s ease,
+                    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
     }
 
-    .phub-pilar-card__logo {
-        width: 82px;
-        height: 82px;
-        border-radius: 50%;
-        background: #f8fbf9;
-        border: 1px solid #e6efe9;
-        padding: 11px;
+    .phub-cat-item__num {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #9ab0a5;
+        font-variant-numeric: tabular-nums;
+        transition: color 0.4s ease;
+    }
+
+    .phub-cat-item__arrow {
+        width: 24px;
+        height: 24px;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        flex-shrink: 0;
+    }
+
+    .phub-cat-item:hover,
+    .phub-cat-item:focus-visible,
+    .phub-cat-item.is-active {
+        color: #00875A;
+        opacity: 1;
+        transform: translateX(14px);
+        outline: none;
+    }
+
+    .phub-cat-item:hover .phub-cat-item__num,
+    .phub-cat-item:focus-visible .phub-cat-item__num,
+    .phub-cat-item.is-active .phub-cat-item__num {
+        color: #00875A;
+    }
+
+    .phub-cat-item:hover .phub-cat-item__arrow,
+    .phub-cat-item:focus-visible .phub-cat-item__arrow,
+    .phub-cat-item.is-active .phub-cat-item__arrow {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .phub-photo-deck {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: center;
-        flex-shrink: 0;
-        box-shadow: 0 10px 24px -12px rgba(10, 48, 32, 0.16);
+        opacity: 0;
+        transform: translate3d(120px, 0, 0);
+        transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+                    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
     }
 
-    .phub-pilar-card__logo img {
+    .phub-deck-layout.is-revealed .phub-photo-deck {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .phub-deck-card {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+        text-decoration: none !important;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(80px, 0, 0) scale(0.96);
+        transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform, opacity;
+    }
+
+    .phub-deck-card.is-active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .phub-deck-card.is-exiting {
+        opacity: 0;
+        pointer-events: none;
+        transform: translate3d(-80px, 0, 0) scale(0.96);
+    }
+
+    .phub-deck-card.no-transition {
+        transition: none !important;
+    }
+
+    .phub-deck-card img {
         width: 100%;
         height: 100%;
+        max-width: 340px;
+        max-height: 340px;
         object-fit: contain;
         display: block;
+        filter: drop-shadow(0 20px 32px rgba(10, 48, 32, 0.14));
+        transition: filter 0.45s ease;
     }
 
-    .phub-pilar-card__num {
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        color: #b7c8bf;
-        font-variant-numeric: tabular-nums;
+    @keyframes phubLogoFloat {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
     }
 
-    .phub-pilar-card__title {
-        margin: 0 0 6px;
-        font-size: 26px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: #0b2419;
+    .phub-deck-card.is-active img {
+        animation: phubLogoFloat 4.8s ease-in-out infinite;
     }
 
-    .phub-pilar-card__tagline {
-        margin: 0 0 14px;
-        font-size: 14px;
-        font-weight: 700;
-        color: var(--pilar-accent, #00875A);
-        line-height: 1.45;
+    .phub-deck-card.is-active:hover img {
+        filter: drop-shadow(0 26px 40px rgba(0, 135, 90, 0.22));
     }
 
-    .phub-pilar-card__desc {
-        margin: 0 0 22px;
-        font-size: 14.5px;
-        line-height: 1.72;
-        color: #53655d;
-    }
-
-    .phub-pilar-card__list {
-        list-style: none;
-        padding: 18px 0 0;
-        margin: 0 0 26px;
-        border-top: 1px solid #edf3ef;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-    }
-
-    .phub-pilar-card__list li {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: #2c4037;
-    }
-
-    .phub-pilar-card__list svg {
-        width: 16px;
-        height: 16px;
-        flex-shrink: 0;
-        color: var(--pilar-accent, #00875A);
-    }
-
-    .phub-pilar-card__cta {
-        margin-top: auto;
-        display: inline-flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        width: 100%;
-        padding: 13px 18px;
-        border-radius: 14px;
-        background: #f4f9f6;
-        color: #0d3b29 !important;
-        font-size: 14px;
-        font-weight: 800;
-        text-decoration: none !important;
-        transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .phub-pilar-card__cta svg {
-        width: 18px;
-        height: 18px;
-        transition: transform 0.25s ease;
-    }
-
-    .phub-pilar-card:hover .phub-pilar-card__cta {
-        background: #00875A;
-        color: #ffffff !important;
-    }
-
-    .phub-pilar-card:hover .phub-pilar-card__cta svg {
-        transform: translateX(4px);
+    @media (prefers-reduced-motion: reduce) {
+        .phub-deck-layout .phub-cat-list,
+        .phub-deck-layout .phub-photo-deck {
+            opacity: 1;
+            transform: none;
+            transition: none !important;
+        }
+        .phub-cat-item,
+        .phub-cat-item__arrow,
+        .phub-deck-card {
+            transition-duration: 0.01ms !important;
+        }
+        .phub-photo-deck,
+        .phub-deck-card.is-active img {
+            animation: none !important;
+        }
     }
 
     /* ==========================================================================
@@ -685,8 +725,13 @@
             margin-bottom: 32px;
         }
 
-        .phub-pilars-grid {
+        .phub-deck-layout {
             grid-template-columns: 1fr;
+            gap: 36px;
+        }
+
+        .phub-photo-deck {
+            max-width: 300px;
         }
 
         .phub-stats-grid {
@@ -752,7 +797,6 @@
         subtitle="Menebar Manfaat Nyata Melalui Pilar Kebaikan"
         description="LAZ Graha Dhuafa Indonesia menyalurkan zakat, infak, sedekah, dan wakaf secara terarah melalui program pemberdayaan peradaban, pembinaan generasi Qur'ani, serta kepedulian sosial kemanusiaan."
         accent="#eab308"
-        scroll-target="#pilar-program"
     />
 
     <!-- 2. SHOWCASE 3 PILAR UTAMA (BUDAYA, CINTA, SENYUM) -->
@@ -765,43 +809,38 @@
                 </p>
             </div>
 
-            <div class="phub-pilars-grid">
-                @foreach($pilars as $pIdx => $p)
-                    <article class="phub-pilar-card" style="--pilar-accent: {{ $p['accent'] }};">
-                        <div class="phub-pilar-card__top">
-                            <span class="phub-pilar-card__logo">
-                                <img src="{{ $p['logo'] }}" alt="Logo {{ $p['title'] }}"/>
-                            </span>
-                            <span class="phub-pilar-card__num">{{ str_pad($pIdx + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                        </div>
-
-                        <h3 class="phub-pilar-card__title">{{ $p['title'] }}</h3>
-                        <p class="phub-pilar-card__tagline">{{ $p['tagline'] }}</p>
-                        <p class="phub-pilar-card__desc">{{ $p['description'] }}</p>
-
-                        @if(!empty($p['highlights']))
-                            <ul class="phub-pilar-card__list">
-                                @foreach($p['highlights'] as $hl)
-                                    <li>
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <polyline points="20 6 9 17 4 12"/>
-                                        </svg>
-                                        <span>{{ $hl }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @endif
-
-                        <a href="{{ $p['url'] }}" class="phub-pilar-card__cta">
-                            <span>Jelajahi Program {{ $p['title'] }}</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="phub-deck-layout" id="phubDeckSection">
+                <div class="phub-cat-list" role="list">
+                    @foreach($pilars as $pIdx => $p)
+                        <a href="{{ $p['url'] }}"
+                           class="phub-cat-item {{ $pIdx === 0 ? 'is-active' : '' }}"
+                           data-deck-index="{{ $pIdx }}"
+                           role="listitem">
+                            <span class="phub-cat-item__num">{{ str_pad($pIdx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                            <span>{{ $p['title'] }}</span>
+                            <svg class="phub-cat-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M5 12h14M13 6l6 6-6 6"/>
                             </svg>
                         </a>
-                    </article>
-                @endforeach
+                    @endforeach
+                </div>
+
+                <div class="phub-photo-deck" aria-label="Galeri Pilar Program">
+                    @php
+                        $totalPilars = count($pilars);
+                    @endphp
+                    @foreach($pilars as $pIdx => $p)
+                        @php
+                            $zIdx = $pIdx === 0 ? ($totalPilars + 1) : ($totalPilars - $pIdx);
+                        @endphp
+                        <a href="{{ $p['url'] }}"
+                           class="phub-deck-card {{ $pIdx === 0 ? 'is-active' : '' }}"
+                           data-deck-card="{{ $pIdx }}"
+                           style="z-index: {{ $zIdx }};">
+                            <img src="{{ $p['logo'] }}" alt="Logo {{ $p['title'] }}" loading="lazy"/>
+                        </a>
+                    @endforeach
+                </div>
             </div>
         </div>
     </section>
@@ -1175,6 +1214,89 @@
 
         renderTrack('all');
         window.requestAnimationFrame(tick);
+    }
+
+    var deckSection = document.getElementById('phubDeckSection');
+    if (deckSection) {
+        var catItems = deckSection.querySelectorAll('.phub-cat-item');
+        var deckCards = deckSection.querySelectorAll('.phub-deck-card');
+        var topZ = deckCards.length + 2;
+        var activeCard = deckSection.querySelector('.phub-deck-card.is-active');
+        var currentIdx = activeCard ? activeCard.getAttribute('data-deck-card') : '0';
+        var exitTimers = {};
+        var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function revealDeck() {
+            window.requestAnimationFrame(function () {
+                window.requestAnimationFrame(function () {
+                    deckSection.classList.add('is-revealed');
+                });
+            });
+        }
+
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+            deckSection.classList.add('is-revealed');
+        } else {
+            var deckObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        revealDeck();
+                        deckObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.12 });
+            deckObserver.observe(deckSection);
+        }
+
+        function activateDeck(idx) {
+            if (idx === currentIdx) {
+                return;
+            }
+            var prevIdx = currentIdx;
+            currentIdx = idx;
+
+            catItems.forEach(function (el) {
+                el.classList.toggle('is-active', el.getAttribute('data-deck-index') === idx);
+            });
+
+            deckCards.forEach(function (card) {
+                var cardIdx = card.getAttribute('data-deck-card');
+
+                if (cardIdx === prevIdx) {
+                    if (exitTimers[cardIdx]) {
+                        clearTimeout(exitTimers[cardIdx]);
+                    }
+                    card.classList.remove('is-active');
+                    card.classList.add('is-exiting');
+                    exitTimers[cardIdx] = setTimeout(function () {
+                        card.classList.add('no-transition');
+                        card.classList.remove('is-exiting');
+                        void card.offsetWidth;
+                        card.classList.remove('no-transition');
+                    }, 560);
+                } else if (cardIdx === idx) {
+                    if (exitTimers[cardIdx]) {
+                        clearTimeout(exitTimers[cardIdx]);
+                    }
+                    if (card.classList.contains('is-exiting')) {
+                        card.classList.add('no-transition');
+                        card.classList.remove('is-exiting');
+                        void card.offsetWidth;
+                        card.classList.remove('no-transition');
+                    }
+                    topZ += 1;
+                    card.style.zIndex = String(topZ);
+                    card.classList.add('is-active');
+                    activeCard = card;
+                }
+            });
+        }
+
+        catItems.forEach(function (item) {
+            var idx = item.getAttribute('data-deck-index');
+            item.addEventListener('mouseenter', function () { activateDeck(idx); });
+            item.addEventListener('focus', function () { activateDeck(idx); });
+        });
     }
 })();
 </script>
