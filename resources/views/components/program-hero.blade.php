@@ -100,11 +100,4 @@
         </div>
     </div>
 
-    {{-- Panah gulir halus tanpa titik dan tanpa garis --}}
-    <a href="{{ $scrollTarget }}" class="program-hero__scroll" data-ph-scroll aria-label="Gulir ke konten program">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-    </a>
 </section>

@@ -11,6 +11,7 @@
     .page-wrapper {
         overflow-x: clip !important;
         overflow-y: visible !important;
+        background-color: #faf8f1;
     }
 
     .custom-cursor__cursor,
@@ -78,7 +79,10 @@
         position: relative;
         z-index: 1;
         overflow: hidden;
-        padding: 80px 0 92px;
+        min-height: calc(100vh - 96px);
+        display: flex;
+        align-items: center;
+        padding: 64px 0 80px;
         background-color: #faf8f1;
         color: #1f2a24;
     }
@@ -96,7 +100,8 @@
     .kb-hero__inner {
         position: relative;
         z-index: 2;
-        max-width: 1180px;
+        width: 100%;
+        max-width: 1240px;
         margin: 0 auto;
         padding: 0 40px;
         display: flex;
@@ -105,16 +110,16 @@
     }
 
     .kb-hero__content {
-        flex: 1 1 55%;
+        flex: 1 1 50%;
         min-width: 0;
     }
 
     .kb-hero__visual {
-        flex: 1 1 45%;
+        flex: 1 1 50%;
         position: relative;
         display: flex;
         justify-content: center;
-        padding: 26px 0 10px;
+        padding: 20px 0 10px;
     }
 
     .kb-hero__brand {
@@ -250,7 +255,7 @@
 
     .kb-hero__showcase {
         position: relative;
-        width: min(440px, 100%);
+        width: min(580px, 100%);
     }
 
     .kb-hero__photo-card {
@@ -499,7 +504,7 @@
     /* Ilustrasi Frameless Guru Mengajar Mengaji */
     .gn-scene {
         position: relative;
-        width: min(490px, 100%);
+        width: min(580px, 100%);
         margin: 0 auto;
         will-change: transform;
         animation: kbPhotoFloat 4.6s ease-in-out infinite alternate;
@@ -1180,11 +1185,6 @@
     <div class="kb-hero__inner">
         <div class="kb-hero__content">
             <div class="kb-hero__brand">{{ $item['brand'] }}</div>
-            <br/>
-            <span class="kb-hero__tagline">
-                {!! $kbSvg[$item['tagline_icon']] ?? $kbSvg['award'] !!}
-                {{ $item['tagline'] }}
-            </span>
 
             <h1 class="kb-hero__title">
                 {{ $item['title_main'] }}
@@ -1198,22 +1198,6 @@
             </h1>
 
             <p class="kb-hero__desc">{{ $item['description'] }}</p>
-
-            <div class="kb-hero__chips">
-                @foreach($item['chips'] as $chip)
-                    <span class="kb-chip">{!! $kbSvg[$chip['icon']] ?? $kbSvg['shield'] !!} {{ $chip['label'] }}</span>
-                @endforeach
-            </div>
-
-            <div class="kb-hero__cta">
-                <a href="#tahapan" class="kb-btn kb-btn--green">
-                    {{ $item['cta_label'] }}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6"/>
-                    </svg>
-                </a>
-            </div>
         </div>
 
         <div class="kb-hero__visual">
@@ -2167,7 +2151,6 @@
 <!-- 3. TAHAPAN / RANGKAIAN KEGIATAN -->
 <section class="kb-section" id="tahapan" style="--kb-brand-bg: {{ $brandBg }};">
     <div class="kb-section__head">
-        <span class="kb-section__tagline">{{ $item['steps_tag'] }}</span>
         <h2 class="kb-section__title">{{ $item['steps_title'] }}</h2>
     </div>
 
@@ -2189,7 +2172,6 @@
 @if(!empty($galeri))
 <section class="kb-section kb-section--alt kb-gallery-section" id="galeri">
     <div class="kb-section__head">
-        <span class="kb-section__tagline">Galeri</span>
         <h2 class="kb-section__title">{{ $item['gallery_title'] }}</h2>
     </div>
 

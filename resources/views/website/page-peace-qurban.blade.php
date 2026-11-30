@@ -12,6 +12,7 @@
     .page-wrapper {
         overflow-x: clip !important;
         overflow-y: visible !important;
+        background-color: #faf8f1;
     }
 
     /* Sembunyikan lingkaran custom-cursor bawaan template */
@@ -81,7 +82,10 @@
         position: relative;
         z-index: 1;
         overflow: hidden;
-        padding: 80px 0 92px;
+        min-height: calc(100vh - 96px);
+        display: flex;
+        align-items: center;
+        padding: 64px 0 80px;
         background-color: #faf8f1;
         color: #1f2a24;
     }
@@ -99,7 +103,8 @@
     .pq-hero__inner {
         position: relative;
         z-index: 2;
-        max-width: 1180px;
+        width: 100%;
+        max-width: 1240px;
         margin: 0 auto;
         padding: 0 40px;
         display: flex;
@@ -108,16 +113,16 @@
     }
 
     .pq-hero__content {
-        flex: 1 1 55%;
+        flex: 1 1 50%;
         min-width: 0;
     }
 
     .pq-hero__visual {
-        flex: 1 1 45%;
+        flex: 1 1 50%;
         position: relative;
         display: flex;
         justify-content: center;
-        padding: 26px 0 10px;
+        padding: 20px 0 10px;
     }
 
     .pq-hero__brand {
@@ -258,7 +263,7 @@
     /* Visual Kanan: Ilustrasi Animasi Sapi & Domba Tanpa Bingkai (Mengambang Natural) */
     .pq-hero__showcase {
         position: relative;
-        width: min(490px, 100%);
+        width: min(580px, 100%);
     }
 
     .pq-qurban-scene {
@@ -971,11 +976,6 @@
     <div class="pq-hero__inner">
         <div class="pq-hero__content">
             <div class="pq-hero__brand">Peace Qurban</div>
-            <br/>
-            <span class="pq-hero__tagline">
-                {!! $pqSvg['utensils'] !!}
-                {{ $heroTagline }}
-            </span>
 
             <h1 class="pq-hero__title">
                 {{ $heroTitle }}
@@ -989,23 +989,6 @@
             </h1>
 
             <p class="pq-hero__desc">{{ $heroDescription }}</p>
-
-            <div class="pq-hero__chips">
-                <span class="pq-chip">{!! $pqSvg['shield'] !!} Penyembelihan Syar'i</span>
-                <span class="pq-chip">{!! $pqSvg['utensils'] !!} Olahan Rendang &amp; Bakso</span>
-                <span class="pq-chip">{!! $pqSvg['package'] !!} Higienis &amp; Tahan Lama</span>
-                <span class="pq-chip">{!! $pqSvg['globe'] !!} Distribusi Seluruh Indonesia</span>
-            </div>
-
-            <div class="pq-hero__cta">
-                <a href="#tahapan" class="pq-btn pq-btn--green">
-                    Lihat Tahapan Program
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6"/>
-                    </svg>
-                </a>
-            </div>
         </div>
 
         <div class="pq-hero__visual">
@@ -1232,7 +1215,6 @@
 <!-- 3. TAHAPAN & AKSI NYATA PEACE QURBAN (SESUAI PROFIL LAZ GDI HAL. 09) -->
 <section class="pq-section" id="tahapan">
     <div class="pq-section__head">
-        <span class="pq-section__tagline">Tahapan Program</span>
         <h2 class="pq-section__title">Aksi Nyata Peace Qurban</h2>
     </div>
 
@@ -1276,7 +1258,6 @@
 @if(!empty($galeri))
 <section class="pq-section pq-section--alt pq-gallery-section" id="galeri">
     <div class="pq-section__head">
-        <span class="pq-section__tagline">Galeri</span>
         <h2 class="pq-section__title">Galeri Penyaluran Peace Qurban</h2>
     </div>
 

@@ -8,6 +8,7 @@
     .page-wrapper {
         overflow-x: clip !important;
         overflow-y: visible !important;
+        background-color: #faf8f1;
     }
 
     /* Sticky Stacking: khusus Hero (bagian awal) ditimpa pelan oleh "Apa itu Wakaf & Hibah?" */
@@ -70,7 +71,10 @@
         position: relative;
         z-index: 1;
         overflow: hidden;
-        padding: 80px 0 90px;
+        min-height: calc(100vh - 96px);
+        display: flex;
+        align-items: center;
+        padding: 64px 0 80px;
         background-color: #faf8f1;
         color: #1f2a24;
     }
@@ -228,7 +232,7 @@
     /* ===== Visual kanan: maskot + starburst + balon chat ===== */
     .wakaf-hero__mascot {
         position: relative;
-        width: min(400px, 100%);
+        width: min(470px, 100%);
         text-align: center;
     }
 
@@ -1028,11 +1032,6 @@
                 <span class="wakaf-hero__brand-sparkle" aria-hidden="true">{!! $wakafSvg['sparkle'] !!}</span>
             </div>
 
-            <span class="wakaf-hero__tagline">
-                <span aria-hidden="true">{!! $wakafSvg['sprout'] !!}</span>
-                {{ $heroTagline }}
-            </span>
-
             <h1 class="wakaf-hero__title">
                 {{ $heroTitle }}
                 <span class="wakaf-hero__title-accent">
@@ -1047,23 +1046,6 @@
             <p class="wakaf-hero__desc">
                 {!! nl2br(e($heroDescription)) !!}
             </p>
-
-            <div class="wakaf-hero__chips">
-                <span class="wakaf-chip">{!! $wakafSvg['scroll'] !!} Pahala Berkelanjutan</span>
-                <span class="wakaf-chip">{!! $wakafSvg['shield'] !!} Amanah &amp; Transparan</span>
-                <span class="wakaf-chip">{!! $wakafSvg['mosque'] !!} Menopang Dakwah</span>
-                <span class="wakaf-chip">{!! $wakafSvg['building'] !!} Mendukung Sosial</span>
-            </div>
-
-            <div class="wakaf-hero__cta">
-                <a href="#manfaat" class="wakaf-btn wakaf-btn--green">
-                    Pelajari Manfaatnya
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6"/>
-                    </svg>
-                </a>
-            </div>
         </div>
 
         <div class="wakaf-hero__visual">
@@ -1180,7 +1162,6 @@
 {{-- ====== Manfaat Wakaf & Hibah ====== --}}
 <section class="wakaf-section" id="manfaat">
     <div class="wakaf-section__head">
-        <span class="wakaf-section__tagline">Manfaat</span>
         <h2 class="wakaf-section__title">Keutamaan Wakaf &amp; Hibah</h2>
     </div>
 
@@ -1211,7 +1192,6 @@
 @if(count($galeri))
 <section class="wakaf-section wakaf-section--alt wakaf-gallery-section" id="galeri">
     <div class="wakaf-section__head">
-        <span class="wakaf-section__tagline">Galeri</span>
         <h2 class="wakaf-section__title">Galeri Penyaluran Wakaf &amp; Hibah</h2>
     </div>
 
