@@ -303,6 +303,8 @@
     }
 
     .phub-stat-card {
+        position: relative;
+        overflow: hidden;
         background: #ffffff;
         border: 1px solid #e4ede8;
         border-radius: 20px;
@@ -318,33 +320,40 @@
     }
 
     .phub-stat-card__top {
+        position: relative;
+        z-index: 2;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        margin-bottom: 22px;
+        justify-content: flex-end;
+        margin-bottom: 10px;
     }
 
     .phub-stat-card__icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-        background: rgba(0, 135, 90, 0.09);
-        border: 1px solid rgba(0, 135, 90, 0.14);
-        color: #00875A;
-        display: inline-flex;
+        position: absolute;
+        right: -12px;
+        bottom: -18px;
+        display: flex;
         align-items: center;
         justify-content: center;
-        transition: background 0.25s ease, color 0.25s ease;
+        color: #00875A;
+        font-size: 132px;
+        line-height: 1;
+        opacity: 0.10;
+        pointer-events: none;
+        z-index: 1;
+        transform: rotate(-20deg);
+        transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
     .phub-stat-card:hover .phub-stat-card__icon {
-        background: #00875A;
-        color: #ffffff;
+        opacity: 0.18;
+        transform: rotate(-6deg) scale(1.18);
     }
 
     .phub-stat-card__icon svg {
-        width: 22px;
-        height: 22px;
+        display: block;
+        width: 1em;
+        height: 1em;
     }
 
     .phub-stat-card__idx {
@@ -355,6 +364,8 @@
     }
 
     .phub-stat-card__val {
+        position: relative;
+        z-index: 2;
         display: flex;
         align-items: baseline;
         gap: 2px;
@@ -371,12 +382,16 @@
     }
 
     .phub-stat-card__line {
+        position: relative;
+        z-index: 2;
         height: 1px;
         background: #eaf1ed;
         margin: 16px 0 12px;
     }
 
     .phub-stat-card__label {
+        position: relative;
+        z-index: 2;
         display: block;
         font-size: 12.5px;
         font-weight: 700;
@@ -872,8 +887,8 @@
                         $targetInt = $digits !== '' ? (int) $digits : 0;
                     @endphp
                     <div class="phub-stat-card">
+                        <span class="phub-stat-card__icon" aria-hidden="true">{!! $hubSvg[$svgKey] !!}</span>
                         <div class="phub-stat-card__top">
-                            <span class="phub-stat-card__icon" aria-hidden="true">{!! $hubSvg[$svgKey] !!}</span>
                             <span class="phub-stat-card__idx">{{ str_pad($sIdx + 1, 2, '0', STR_PAD_LEFT) }}</span>
                         </div>
                         <div class="phub-stat-card__val" aria-label="{{ $valStr }}">

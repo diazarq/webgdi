@@ -439,57 +439,80 @@
     }
 
     .wakaf-stat {
+        position: relative;
+        overflow: hidden;
         background: #ffffff;
         border-radius: 16px;
-        padding: 30px 18px 26px;
+        padding: 30px 24px 26px;
+        text-align: left;
+        min-height: 148px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: 1px solid #e7efe9;
         box-shadow: 0 10px 26px rgba(20, 58, 44, 0.10);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
     .wakaf-stat:hover {
         transform: translateY(-6px);
+        border-color: rgba(13, 122, 78, 0.28);
         box-shadow: 0 22px 44px rgba(26, 139, 76, 0.18);
     }
 
     .wakaf-stat__icon {
-        width: 52px;
-        height: 52px;
-        margin: 0 auto 16px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, rgba(26, 139, 76, 0.12), rgba(45, 212, 167, 0.08));
-        border: 1px solid rgba(26, 139, 76, 0.16);
-        color: #1a8b4c;
-        display: inline-flex;
+        position: absolute;
+        right: -12px;
+        bottom: -18px;
+        display: flex;
         align-items: center;
         justify-content: center;
+        color: #00875A;
+        font-size: 122px;
+        line-height: 1;
+        opacity: 0.10;
+        pointer-events: none;
+        z-index: 1;
+        transform: rotate(-20deg);
+        transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .wakaf-stat:hover .wakaf-stat__icon {
+        opacity: 0.18;
+        transform: rotate(-6deg) scale(1.18);
     }
 
     .wakaf-stat__icon svg {
-        width: 24px;
-        height: 24px;
+        display: block;
+        width: 1em;
+        height: 1em;
         stroke: currentColor;
     }
 
     .wakaf-stat__icon img {
-        height: 28px;
-        width: 28px;
+        height: 96px;
+        width: 96px;
         object-fit: contain;
     }
 
     .wakaf-stat__value {
+        position: relative;
+        z-index: 2;
         display: block;
-        font-size: 30px;
+        font-size: 36px;
         font-weight: 800;
-        color: #1a8b4c;
-        line-height: 1.2;
+        color: #0b2b1e;
+        line-height: 1.15;
         margin-bottom: 8px;
     }
 
     .wakaf-stat__label {
+        position: relative;
+        z-index: 2;
         display: block;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 800;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
         color: #5b6b66;
     }
@@ -503,13 +526,16 @@
     }
 
     .wakaf-pillar {
+        position: relative;
+        overflow: hidden;
         background: #ffffff;
         border: 1px solid #e3ede6;
         border-top: 4px solid #1a8b4c;
         border-radius: 16px;
         padding: 30px 26px 28px;
+        text-align: left;
         box-shadow: 0 10px 26px rgba(20, 58, 44, 0.10);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
     .wakaf-pillar:hover {
@@ -518,25 +544,37 @@
     }
 
     .wakaf-pillar__icon {
-        width: 52px;
-        height: 52px;
-        margin: 0 auto 16px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, rgba(26, 139, 76, 0.12), rgba(45, 212, 167, 0.08));
-        border: 1px solid rgba(26, 139, 76, 0.16);
-        color: #1a8b4c;
-        display: inline-flex;
+        position: absolute;
+        right: -14px;
+        bottom: -20px;
+        display: flex;
         align-items: center;
         justify-content: center;
+        color: #00875A;
+        font-size: 132px;
+        line-height: 1;
+        opacity: 0.10;
+        pointer-events: none;
+        z-index: 1;
+        transform: rotate(-20deg);
+        transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .wakaf-pillar:hover .wakaf-pillar__icon {
+        opacity: 0.18;
+        transform: rotate(-6deg) scale(1.18);
     }
 
     .wakaf-pillar__icon svg {
-        width: 24px;
-        height: 24px;
+        display: block;
+        width: 1em;
+        height: 1em;
         stroke: currentColor;
     }
 
     .wakaf-pillar__title {
+        position: relative;
+        z-index: 2;
         font-size: 20px;
         font-weight: 800;
         color: #1a8b4c;
@@ -544,6 +582,8 @@
     }
 
     .wakaf-pillar__desc {
+        position: relative;
+        z-index: 2;
         font-size: 14.5px;
         line-height: 1.75;
         color: #5b6b66;
@@ -607,6 +647,8 @@
     }
 
     .wakaf-manfaat-card {
+        position: relative;
+        overflow: hidden;
         background: #ffffff;
         border: 1px solid #e5eef0;
         border-radius: 18px;
@@ -622,24 +664,36 @@
     }
 
     .wakaf-manfaat-card__icon {
-        width: 54px;
-        height: 54px;
+        position: absolute;
+        right: -14px;
+        bottom: -20px;
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 14px;
-        color: #1a8b4c;
-        background: linear-gradient(135deg, rgba(45, 212, 167, 0.16), rgba(26, 139, 76, 0.12));
-        border: 1px solid rgba(26, 139, 76, 0.18);
-        margin-bottom: 18px;
+        color: #00875A;
+        font-size: 132px;
+        line-height: 1;
+        opacity: 0.10;
+        pointer-events: none;
+        z-index: 1;
+        transform: rotate(-20deg);
+        transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .wakaf-manfaat-card:hover .wakaf-manfaat-card__icon {
+        opacity: 0.18;
+        transform: rotate(-6deg) scale(1.18);
     }
 
     .wakaf-manfaat-card__icon svg {
-        width: 26px;
-        height: 26px;
+        display: block;
+        width: 1em;
+        height: 1em;
     }
 
     .wakaf-manfaat-card__title {
+        position: relative;
+        z-index: 2;
         font-size: 19px;
         font-weight: 700;
         color: #143a2c;
@@ -647,6 +701,8 @@
     }
 
     .wakaf-manfaat-card__desc {
+        position: relative;
+        z-index: 2;
         font-size: 14.5px;
         color: #5b6b66;
         line-height: 1.75;

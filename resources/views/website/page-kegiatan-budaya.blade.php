@@ -665,52 +665,74 @@
     }
 
     .kb-stat {
+        position: relative;
+        overflow: hidden;
         background: #ffffff;
         border-radius: 18px;
-        padding: 30px 18px 26px;
+        padding: 30px 24px 26px;
+        text-align: left;
+        min-height: 148px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         box-shadow: 0 10px 26px rgba(20, 58, 44, 0.08);
         border: 1px solid #e7efe9;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
     .kb-stat:hover {
         transform: translateY(-6px);
+        border-color: rgba(13, 122, 78, 0.28);
         box-shadow: 0 22px 44px rgba(26, 139, 76, 0.16);
     }
 
     .kb-stat__icon {
-        width: 52px;
-        height: 52px;
-        margin: 0 auto 16px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, rgba(26, 139, 76, 0.12), rgba(45, 212, 167, 0.08));
-        border: 1px solid rgba(26, 139, 76, 0.16);
-        color: #1a8b4c;
-        display: inline-flex;
+        position: absolute;
+        right: -12px;
+        bottom: -18px;
+        display: flex;
         align-items: center;
         justify-content: center;
+        color: #00875A;
+        font-size: 122px;
+        line-height: 1;
+        opacity: 0.10;
+        pointer-events: none;
+        z-index: 1;
+        transform: rotate(-20deg);
+        transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .kb-stat:hover .kb-stat__icon {
+        opacity: 0.18;
+        transform: rotate(-6deg) scale(1.18);
     }
 
     .kb-stat__icon svg {
-        width: 24px;
-        height: 24px;
+        display: block;
+        width: 1em;
+        height: 1em;
     }
 
     .kb-stat__value {
+        position: relative;
+        z-index: 2;
         display: block;
-        font-size: 32px;
+        font-size: 36px;
         font-weight: 800;
-        color: #1a8b4c;
-        line-height: 1.2;
+        color: #0b2b1e;
+        line-height: 1.15;
         margin-bottom: 8px;
         font-variant-numeric: tabular-nums;
     }
 
     .kb-stat__label {
+        position: relative;
+        z-index: 2;
         display: block;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 800;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
         color: #5b6b66;
     }
@@ -723,13 +745,16 @@
     }
 
     .kb-pillar {
+        position: relative;
+        overflow: hidden;
         background: #ffffff;
         border: 1px solid #e3ede6;
         border-top: 4px solid #1a8b4c;
         border-radius: 16px;
         padding: 30px 26px 28px;
+        text-align: left;
         box-shadow: 0 10px 26px rgba(20, 58, 44, 0.08);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
 
     .kb-pillar:hover {
@@ -738,24 +763,36 @@
     }
 
     .kb-pillar__icon {
-        width: 52px;
-        height: 52px;
-        margin: 0 auto 16px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, rgba(26, 139, 76, 0.12), rgba(45, 212, 167, 0.08));
-        border: 1px solid rgba(26, 139, 76, 0.16);
-        color: #1a8b4c;
-        display: inline-flex;
+        position: absolute;
+        right: -14px;
+        bottom: -20px;
+        display: flex;
         align-items: center;
         justify-content: center;
+        color: #00875A;
+        font-size: 132px;
+        line-height: 1;
+        opacity: 0.10;
+        pointer-events: none;
+        z-index: 1;
+        transform: rotate(-20deg);
+        transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .kb-pillar:hover .kb-pillar__icon {
+        opacity: 0.18;
+        transform: rotate(-6deg) scale(1.18);
     }
 
     .kb-pillar__icon svg {
-        width: 24px;
-        height: 24px;
+        display: block;
+        width: 1em;
+        height: 1em;
     }
 
     .kb-pillar__title {
+        position: relative;
+        z-index: 2;
         font-size: 20px;
         font-weight: 800;
         color: #1a8b4c;
@@ -763,6 +800,8 @@
     }
 
     .kb-pillar__desc {
+        position: relative;
+        z-index: 2;
         font-size: 14.5px;
         line-height: 1.75;
         color: #5b6b66;
@@ -818,6 +857,8 @@
     }
 
     .kb-step-card {
+        position: relative;
+        overflow: hidden;
         background: #ffffff;
         border: 1px solid #e4ede8;
         border-radius: 20px;
@@ -833,36 +874,52 @@
     }
 
     .kb-step-card__head {
+        position: relative;
+        z-index: 2;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        margin-bottom: 20px;
+        justify-content: flex-start;
+        margin-bottom: 14px;
     }
 
     .kb-step-card__icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        background: var(--kb-brand-bg, #0b4f26);
-        color: #ffffff;
-        display: inline-flex;
+        position: absolute;
+        right: -14px;
+        bottom: -20px;
+        display: flex;
         align-items: center;
         justify-content: center;
+        color: #00875A;
+        font-size: 132px;
+        line-height: 1;
+        opacity: 0.10;
+        pointer-events: none;
+        z-index: 1;
+        transform: rotate(-20deg);
+        transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .kb-step-card:hover .kb-step-card__icon {
+        opacity: 0.18;
+        transform: rotate(-6deg) scale(1.18);
     }
 
     .kb-step-card__icon svg {
-        width: 24px;
-        height: 24px;
+        display: block;
+        width: 1em;
+        height: 1em;
     }
 
     .kb-step-card__num {
         font-size: 13px;
         font-weight: 800;
         letter-spacing: 0.08em;
-        color: #b4c7bd;
+        color: #9cb5a8;
     }
 
     .kb-step-card__title {
+        position: relative;
+        z-index: 2;
         font-size: 19px;
         font-weight: 800;
         color: #143a2c;
@@ -871,6 +928,8 @@
     }
 
     .kb-step-card__desc {
+        position: relative;
+        z-index: 2;
         font-size: 14.5px;
         color: #5b6b66;
         line-height: 1.75;
@@ -2157,8 +2216,8 @@
     <div class="kb-steps">
         @foreach($item['steps'] as $sIdx => $step)
             <div class="kb-step-card">
+                <span class="kb-step-card__icon" aria-hidden="true">{!! $kbSvg[$step['icon']] ?? $kbSvg['shield'] !!}</span>
                 <div class="kb-step-card__head">
-                    <span class="kb-step-card__icon" aria-hidden="true">{!! $kbSvg[$step['icon']] ?? $kbSvg['shield'] !!}</span>
                     <span class="kb-step-card__num">{{ str_pad($sIdx + 1, 2, '0', STR_PAD_LEFT) }}</span>
                 </div>
                 <h3 class="kb-step-card__title">{{ $step['title'] }}</h3>
