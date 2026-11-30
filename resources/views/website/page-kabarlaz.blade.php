@@ -1,5 +1,5 @@
 @extends('layout.layout-page', ['active' => @$active ?? []])
-@section('title', ($pageTitle ?? 'KabarLAZ') . ' | Yayasan Graha Dhuafa Indonesia')
+@section('title', ($pageTitle ?? 'KabarGDI') . ' | Yayasan Graha Dhuafa Indonesia')
 
 @section('style')
 <style>
@@ -751,14 +751,14 @@
     $resolveTopicLabel = function ($item) {
         $j = strtolower(trim($item->jenis ?? ''));
         $k = strtolower(trim($item->kategori ?? ''));
-        if (in_array($j, ['lazjourney', 'journey']) || str_contains($k, 'journey')) {
-            return 'LAZJourney';
+        if (in_array($j, ['gdijourney', 'lazjourney', 'journey']) || str_contains($k, 'journey')) {
+            return 'GDIJourney';
         }
-        if (in_array($j, ['lazsalam', 'salam', 'edukasi']) || str_contains($k, 'salam')) {
-            return 'LAZSalam';
+        if (in_array($j, ['gdisalam', 'lazsalam', 'salam', 'edukasi']) || str_contains($k, 'salam')) {
+            return 'GDISalam';
         }
-        if (in_array($j, ['laznews', 'kegiatan', 'news', 'berita']) || str_contains($k, 'news') || str_contains($k, 'kegiatan')) {
-            return 'LAZNews';
+        if (in_array($j, ['gdinews', 'laznews', 'kegiatan', 'news', 'berita']) || str_contains($k, 'news') || str_contains($k, 'kegiatan')) {
+            return 'GDINews';
         }
         return $item->kategori ?: 'Kabar GDI';
     };
@@ -785,9 +785,9 @@
 <ul class="thm-breadcrumb list-unstyled">
     <li><a href="{{ url('/') }}">Beranda</a></li>
     <li><span>/</span></li>
-    <li>{{ @$detail->title ?: ($pageTitle ?? 'KabarLAZ') }}</li>
+    <li>{{ @$detail->title ?: ($pageTitle ?? 'KabarGDI') }}</li>
 </ul>
-<h2>{{ @$detail->title ?: 'KabarLAZ' }}</h2>
+<h2>{{ @$detail->title ?: 'KabarGDI' }}</h2>
 <p class="kl-hero-subtitle">
     {{ @$detail->subtitle ?: 'Ikuti kabar penyaluran amanah, kisah perjalanan yang membuat haru, serta pesan kebaikan Islami bersama Graha Dhuafa Indonesia.' }}
 </p>
@@ -804,19 +804,19 @@
         <!-- ================= 1. PILIHAN KATEGORI BACAAN ================= -->
         <div class="mb-5">
             <div class="mb-4">
-                <h3 class="kl-sec-title">Jelajahi Kategori KabarLAZ</h3>
+                <h3 class="kl-sec-title">Jelajahi Kategori KabarGDI</h3>
             </div>
 
             <div class="row g-4">
-                <!-- Kategori 1: LAZNews -->
+                <!-- Kategori 1: GDINews -->
                 <div class="col-lg-4 col-md-6">
-                    <a href="{{ url('/blog/jenis/laznews') }}" class="kl-topic-card kl-topic-card--news justify-content-center">
+                    <a href="{{ url('/blog/jenis/gdinews') }}" class="kl-topic-card kl-topic-card--news justify-content-center">
                         <div class="kl-topic-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M18 4v3h3a1 1 0 0 1 1 1v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1m2 14a1 1 0 1 1-2 0V9h2zM6 8a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1m2 4a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2H9a1 1 0 0 1-1-1" clip-rule="evenodd"/></svg>
                         </div>
                         <div>
                             <span class="kl-topic-subtag">Berita & Liputan Kegiatan</span>
-                            <h4 class="kl-topic-title">LAZ<span class="kl-font-title">News</span></h4>
+                            <h4 class="kl-topic-title">GDI<span class="kl-font-title">News</span></h4>
                             <p class="kl-topic-desc">
                                 Kabar terbaru penyaluran zakat, <br>
                                  infak, sedekah, bantuan kemanusiaan, <br> 
@@ -826,15 +826,15 @@
                     </a>
                 </div>
 
-                <!-- Kategori 2: LAZJourney -->
+                <!-- Kategori 2: GDIJourney -->
                 <div class="col-lg-4 col-md-6">
-                    <a href="{{ url('/blog/jenis/lazjourney') }}" class="kl-topic-card kl-topic-card--journey justify-content-center">
+                    <a href="{{ url('/blog/jenis/gdijourney') }}" class="kl-topic-card kl-topic-card--journey justify-content-center">
                         <div class="kl-topic-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 512 512"><path fill="currentColor" d="M424.188 85.594c.33.05-.86.094-3.313.094c-18.512 0-35.78 20.06-35.78 47.5c0 13.83 4.712 26.208 11.624 34.78l10.217 12.626l-16.062 2.47c-10.56 1.617-17.663 6.432-23.625 14.342s-10.344 19.18-13.25 32.344c-5.186 23.492-5.59 52.425-5.625 78.156h30.438l.593 8.72l7.094 106.593h65.813l8.03-106.69l.657-8.624h32c-.24-25.383-1.62-53.933-7.344-77.25c-3.213-13.086-7.783-24.354-13.687-32.375c-5.905-8.02-12.7-12.85-22.064-14.593l-15.72-2.937l10.283-12.25c7.228-8.623 12.186-21.138 12.186-35.313c0-25.74-15.5-45.406-32.28-47.562l-.188-.03zm-244.75 3.375c-45.9.006-99.844 5.373-161.625 17.905V126c268.018-37.648 341.545 38.15 226.25 79.344c-117.327 41.92-210.503 252.258 159.406 270.594c4.362.438 8.85.687 13.436.687c22.28 0 42.34-5.452 56.125-13.594c13.787-8.14 20.595-18.14 20.595-27.905s-6.808-19.764-20.594-27.906c-.23-.138-.482-.272-.717-.408l-2 26.47l-.657 8.656H369l-.563-8.75l-3.28-49.5c-128.194 2.8-163.256-100.51-80.094-130.47c20.385-7.344 37.086-15.836 50.187-25.03c.17-.822.32-1.655.5-2.47c3.262-14.774 8.256-28.498 16.594-39.562c4.946-6.563 11.24-12.07 18.72-15.97c-3.124-42.547-68.335-81.236-191.627-81.217z"/></svg>
                         </div>
                         <div>
                             <span class="kl-topic-subtag">Cerita & Jejak Perjalanan</span>
-                            <h4 class="kl-topic-title">LAZ<span class="kl-font-title">Journey</span></h4>
+                            <h4 class="kl-topic-title">GDI<span class="kl-font-title">Journey</span></h4>
                             <p class="kl-topic-desc">
                                 Kisah menyentuh dari lapangan <br>
                                 saat tim amil dan relawan menyapa <br> saudara-saudara penerima manfaat <br>
@@ -844,15 +844,15 @@
                     </a>
                 </div>
 
-                <!-- Kategori 3: LAZSalam -->
+                <!-- Kategori 3: GDISalam -->
                 <div class="col-lg-4 col-md-12">
-                    <a href="{{ url('/blog/jenis/lazsalam') }}" class="kl-topic-card kl-topic-card--salam justify-content-center">
+                    <a href="{{ url('/blog/jenis/gdisalam') }}" class="kl-topic-card kl-topic-card--salam justify-content-center">
                         <div class="kl-topic-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M11.43 9.67c.04.11.07.21.07.33v5.22c0 .5-.19.98-.53 1.35l-2.79 3.05l-3.4-3.4L6 15L8.8 2.86a1.114 1.114 0 0 1 2.2.25v4.96a2 2 0 0 0-.5-.07c-1.1 0-2 .9-2 2v3c0 .28.22.5.5.5s.5-.22.5-.5v-3c0-.55.45-1 1-1c.19 0 .35.07.5.16c.12.07.21.16.3.26c.03.04.06.08.08.13c.02.04.04.08.05.12M2 19l4 3l1.17-1.27l-3.45-3.45zm16-4L15.2 2.86a1.114 1.114 0 0 0-2.2.25v4.96c.16-.04.33-.07.5-.07c1.1 0 2 .9 2 2v3c0 .28-.22.5-.5.5s-.5-.22-.5-.5v-3c0-.55-.45-1-1-1c-.19 0-.35.07-.5.16c-.12.07-.21.16-.29.26c-.03.04-.07.08-.09.13c-.02.04-.04.08-.05.12c-.04.11-.07.21-.07.33v5.22c0 .5.19.98.53 1.35l2.79 3.05l3.4-3.4zm2.28 2.28l-3.45 3.45L18 22l4-3z"/></svg>
                         </div>
                         <div>
                             <span class="kl-topic-subtag">Kajian & Pesan Kebaikan</span>
-                            <h4 class="kl-topic-title">LAZ<span class="kl-font-title">Salam</span></h4>
+                            <h4 class="kl-topic-title">GDI<span class="kl-font-title">Salam</span></h4>
                             <p class="kl-topic-desc">
                                 Artikel edukasi seputar zakat, wakaf, <br>
                                 tanya-jawab keislaman, dan nasihat <br> 

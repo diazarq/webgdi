@@ -87,7 +87,7 @@ class WebsiteController extends Controller
                         }
                         $blog = $blogQuery->orderBy('date_publish', 'desc')->paginate(9);
                         $featuredBlog = Blog::where('status', 'publish')->orderBy('date_publish', 'desc')->first();
-                        if (in_array(strtolower($detail->slug), ['laznews', 'lazjourney', 'lazsalam'])) {
+                        if (in_array(strtolower($detail->slug), ['gdinews', 'gdijourney', 'gdisalam', 'laznews', 'lazjourney', 'lazsalam'])) {
                             return app(\App\Http\Controllers\Website\BlogFrontController::class)->index(request(), null, $detail->slug);
                         }
                         $kategori = Blog::selectRaw('DISTINCT(kategori) as kategori')->get();

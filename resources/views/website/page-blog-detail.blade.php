@@ -331,16 +331,16 @@
 @section('breadcrumb')
 @php
     $jenisRaw = strtolower(trim($blog->jenis ?? ''));
-    if (in_array($jenisRaw, ['laznews', 'kegiatan', 'news', 'berita'])) {
-        $bannerHtml = 'LAZ <span class="font-banner">News</span>';
-    } elseif (in_array($jenisRaw, ['lazjourney', 'journey'])) {
-        $bannerHtml = 'LAZ <span class="font-banner">Journey</span>';
-    } elseif (in_array($jenisRaw, ['lazsalam', 'salam', 'edukasi'])) {
-        $bannerHtml = 'LAZ <span class="font-banner">Salam</span>';
+    if (in_array($jenisRaw, ['gdinews', 'laznews', 'kegiatan', 'news', 'berita'])) {
+        $bannerHtml = 'GDI <span class="font-banner">News</span>';
+    } elseif (in_array($jenisRaw, ['gdijourney', 'lazjourney', 'journey'])) {
+        $bannerHtml = 'GDI <span class="font-banner">Journey</span>';
+    } elseif (in_array($jenisRaw, ['gdisalam', 'lazsalam', 'salam', 'edukasi'])) {
+        $bannerHtml = 'GDI <span class="font-banner">Salam</span>';
     } elseif (!empty($blog->kategori) && strtolower($blog->kategori) !== 'uncategorized') {
         $bannerHtml = e($blog->kategori);
     } else {
-        $bannerHtml = 'Kabar <span class="font-banner">LAZ</span>';
+        $bannerHtml = 'Kabar <span class="font-banner">GDI</span>';
     }
 @endphp
 <h2>{!! $bannerHtml !!}</h2>
@@ -466,7 +466,7 @@
         @else
             <div class="text-center py-5">
                 <h4 class="text-dark mb-2">Artikel tidak ditemukan</h4>
-                <a href="/kabarlaz" class="btn btn-outline-success mt-2">Kembali ke KabarLAZ</a>
+                <a href="/kabargdi" class="btn btn-outline-success mt-2">Kembali ke KabarGDI</a>
             </div>
         @endif
     </div>

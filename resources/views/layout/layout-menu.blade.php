@@ -14,7 +14,7 @@
                     <a href="{{ !empty($dt['url']) ? '/' . ltrim($dt['url'], '/') : '#' }}">{{ $dt['title'] }}</a>
                     <ul class="shadow-box">
                         @foreach($dt['submenu'] as $c)
-                            <li><a href="/{{ ltrim($c['url'], '/') }}">{!! preg_replace('/^LAZ\s*(.+)$/i', 'LAZ <span class="font-handflair">$1</span>', $c['title']) !!}</a></li>
+                            <li><a href="/{{ ltrim($c['url'], '/') }}">{!! preg_replace('/^(GDI|LAZ)\s*(.+)$/i', '$1 <span class="font-handflair">$2</span>', $c['title']) !!}</a></li>
                         @endforeach
                     </ul>
                 </li>

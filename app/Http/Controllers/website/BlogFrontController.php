@@ -30,25 +30,25 @@ class BlogFrontController extends Controller
 
         if ($jenisFilter) {
             $jenisLower = strtolower(trim($jenisFilter));
-            if (in_array($jenisLower, ['laznews', 'kegiatan', 'news', 'berita'])) {
+            if (in_array($jenisLower, ['gdinews', 'laznews', 'kegiatan', 'news', 'berita'])) {
                 $query->where(function($q) {
-                    $q->whereIn('jenis', ['laznews', 'kegiatan', 'news', 'berita'])
+                    $q->whereIn('jenis', ['gdinews', 'laznews', 'kegiatan', 'news', 'berita'])
                       ->orWhere('kategori', 'like', '%news%')
                       ->orWhere('kategori', 'like', '%kegiatan%');
                 });
-                $jenisLabel = 'LAZNews';
-            } elseif (in_array($jenisLower, ['lazjourney', 'journey'])) {
+                $jenisLabel = 'GDINews';
+            } elseif (in_array($jenisLower, ['gdijourney', 'lazjourney', 'journey'])) {
                 $query->where(function($q) {
-                    $q->whereIn('jenis', ['lazjourney', 'journey'])
+                    $q->whereIn('jenis', ['gdijourney', 'lazjourney', 'journey'])
                       ->orWhere('kategori', 'like', '%journey%');
                 });
-                $jenisLabel = 'LAZJourney';
-            } elseif (in_array($jenisLower, ['lazsalam', 'salam', 'edukasi'])) {
+                $jenisLabel = 'GDIJourney';
+            } elseif (in_array($jenisLower, ['gdisalam', 'lazsalam', 'salam', 'edukasi'])) {
                 $query->where(function($q) {
-                    $q->whereIn('jenis', ['lazsalam', 'salam', 'edukasi'])
+                    $q->whereIn('jenis', ['gdisalam', 'lazsalam', 'salam', 'edukasi'])
                       ->orWhere('kategori', 'like', '%salam%');
                 });
-                $jenisLabel = 'LAZSalam';
+                $jenisLabel = 'GDISalam';
             } else {
                 $query->where('jenis', $jenisFilter);
                 $jenisLabel = ucfirst($jenisFilter);
@@ -90,10 +90,10 @@ class BlogFrontController extends Controller
 
         $totalAllPosts = Blog::where('status', 'publish')->count();
 
-        // Untuk LAZNews, LAZJourney, LAZSalam gunakan tampilan page-blog-lazjourney (gaya editorial Folkative)
+        // Untuk GDINews, GDIJourney, GDISalam gunakan tampilan page-blog-lazjourney (gaya editorial Folkative)
         if ($jenisFilter) {
             $pageTitle = $jenisLabel ?: 'Blog & Berita';
-            $viewName = in_array($jenisLabel, ['LAZNews', 'LAZJourney', 'LAZSalam'])
+            $viewName = in_array($jenisLabel, ['GDINews', 'GDIJourney', 'GDISalam', 'LAZNews', 'LAZJourney', 'LAZSalam'])
                 ? 'website.page-blog-lazjourney'
                 : 'website.page-blog';
 
@@ -109,33 +109,33 @@ class BlogFrontController extends Controller
                 'categoryKey' => $kategori,
                 'jenisKey' => $jenisFilter,
                 'jenisLabel' => $jenisLabel,
-                'parent' => 'KabarLAZ',
+                'parent' => 'KabarGDI',
                 'detail' => null,
             ]);
         }
 
-        // Untuk halaman general KabarLAZ (/blog atau /blog/category/...) gunakan tampilan baru page-kabarlaz
+        // Untuk halaman general KabarGDI (/blog atau /blog/category/...) gunakan tampilan baru page-kabarlaz
         $featuredBlog = Blog::where('status', 'publish')->orderBy('date_publish', 'desc')->first();
         $rubricCounts = [
             'laznews' => Blog::where('status', 'publish')->where(function ($q) {
-                $q->whereIn('jenis', ['laznews', 'kegiatan', 'news', 'berita'])
+                $q->whereIn('jenis', ['gdinews', 'laznews', 'kegiatan', 'news', 'berita'])
                   ->orWhere('kategori', 'like', '%news%')
                   ->orWhere('kategori', 'like', '%kegiatan%');
             })->count(),
             'lazjourney' => Blog::where('status', 'publish')->where(function ($q) {
-                $q->whereIn('jenis', ['lazjourney', 'journey'])
+                $q->whereIn('jenis', ['gdijourney', 'lazjourney', 'journey'])
                   ->orWhere('kategori', 'like', '%journey%');
             })->count(),
             'lazsalam' => Blog::where('status', 'publish')->where(function ($q) {
-                $q->whereIn('jenis', ['lazsalam', 'salam', 'edukasi'])
+                $q->whereIn('jenis', ['gdisalam', 'lazsalam', 'salam', 'edukasi'])
                   ->orWhere('kategori', 'like', '%salam%');
             })->count(),
         ];
 
-        $pageTitle = $jenisLabel ?: ($kategori ?: 'KabarLAZ');
+        $pageTitle = $jenisLabel ?: ($kategori ?: 'KabarGDI');
 
         $viewName = 'website.page-blog';
-        if (in_array($jenisLabel, ['LAZNews', 'LAZJourney', 'LAZSalam'])) {
+        if (in_array($jenisLabel, ['GDINews', 'GDIJourney', 'GDISalam', 'LAZNews', 'LAZJourney', 'LAZSalam'])) {
             $viewName = 'website.page-blog-lazjourney';
         }
 

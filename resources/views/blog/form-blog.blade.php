@@ -107,9 +107,9 @@
                     <div class="col-sm-4">
                         @php $jenisVal = old('jenis', @$detail->jenis); @endphp
                         <select class="form-select" name="jenis" required>   
-                            <option value="laznews" {{ in_array($jenisVal, ['laznews', 'kegiatan']) ? 'selected' : '' }}>LAZNews (Kegiatan)</option>
-                            <option value="lazjourney" {{ in_array($jenisVal, ['lazjourney', 'journey']) ? 'selected' : '' }}>LAZJourney (Journey)</option>
-                            <option value="lazsalam" {{ in_array($jenisVal, ['lazsalam', 'salam']) ? 'selected' : '' }}>LAZSalam (Salam)</option>
+                            <option value="laznews" {{ in_array($jenisVal, ['gdinews', 'laznews', 'kegiatan']) ? 'selected' : '' }}>GDINews (Kegiatan)</option>
+                            <option value="lazjourney" {{ in_array($jenisVal, ['gdijourney', 'lazjourney', 'journey']) ? 'selected' : '' }}>GDIJourney (Journey)</option>
+                            <option value="lazsalam" {{ in_array($jenisVal, ['gdisalam', 'lazsalam', 'salam']) ? 'selected' : '' }}>GDISalam (Salam)</option>
                         </select>
                     </div>
                 </div>

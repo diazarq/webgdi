@@ -122,18 +122,18 @@ class Helper{
                         $submenu = [
                             [
                                 'id' => 801,
-                                'title' => 'LAZNews',
-                                'url' => 'blog/jenis/laznews'
+                                'title' => 'GDINews',
+                                'url' => 'blog/jenis/gdinews'
                             ],
                             [
                                 'id' => 802,
-                                'title' => 'LAZJourney',
-                                'url' => 'blog/jenis/lazjourney'
+                                'title' => 'GDIJourney',
+                                'url' => 'blog/jenis/gdijourney'
                             ],
                             [
                                 'id' => 803,
-                                'title' => 'LAZSalam',
-                                'url' => 'blog/jenis/lazsalam'
+                                'title' => 'GDISalam',
+                                'url' => 'blog/jenis/gdisalam'
                             ],
                         ];
                     }

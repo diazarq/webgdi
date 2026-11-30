@@ -89,9 +89,9 @@
                         render: function(data){
                             if(!data) return '-';
                             var d = String(data).toLowerCase();
-                            if(d === 'laznews' || d === 'kegiatan') return '<span class="badge bg-success">LAZNews</span>';
-                            if(d === 'lazjourney' || d === 'journey') return '<span class="badge bg-info text-dark">LAZJourney</span>';
-                            if(d === 'lazsalam' || d === 'salam') return '<span class="badge bg-warning text-dark">LAZSalam</span>';
+                            if(d === 'gdinews' || d === 'laznews' || d === 'kegiatan') return '<span class="badge bg-success">GDINews</span>';
+                            if(d === 'gdijourney' || d === 'lazjourney' || d === 'journey') return '<span class="badge bg-info text-dark">GDIJourney</span>';
+                            if(d === 'gdisalam' || d === 'lazsalam' || d === 'salam') return '<span class="badge bg-warning text-dark">GDISalam</span>';
                             return '<span class="badge bg-light text-dark border">' + data + '</span>';
                         }
                     },

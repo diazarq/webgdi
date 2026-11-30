@@ -385,29 +385,29 @@
 
 @php
     $jenisMetaMap = [
-        'LAZNews' => [
-            'bread' => 'LAZNews',
-            'banner_first' => 'LAZ',
+        'GDINews' => [
+            'bread' => 'GDINews',
+            'banner_first' => 'GDI',
             'banner_second' => 'News',
-            'slug' => 'laznews',
-            'empty_title' => 'Belum ada berita LAZNews',
+            'slug' => 'gdinews',
+            'empty_title' => 'Belum ada berita GDINews',
         ],
-        'LAZJourney' => [
-            'bread' => 'LAZJourney',
-            'banner_first' => 'LAZ',
+        'GDIJourney' => [
+            'bread' => 'GDIJourney',
+            'banner_first' => 'GDI',
             'banner_second' => 'Journey',
-            'slug' => 'lazjourney',
-            'empty_title' => 'Belum ada catatan LAZJourney',
+            'slug' => 'gdijourney',
+            'empty_title' => 'Belum ada catatan GDIJourney',
         ],
-        'LAZSalam' => [
-            'bread' => 'LAZSalam',
-            'banner_first' => 'LAZ',
+        'GDISalam' => [
+            'bread' => 'GDISalam',
+            'banner_first' => 'GDI',
             'banner_second' => 'Salam',
-            'slug' => 'lazsalam',
-            'empty_title' => 'Belum ada artikel LAZSalam',
+            'slug' => 'gdisalam',
+            'empty_title' => 'Belum ada artikel GDISalam',
         ],
     ];
-    $currentMeta = $jenisMetaMap[@$jenisLabel] ?? $jenisMetaMap['LAZJourney'];
+    $currentMeta = $jenisMetaMap[@$jenisLabel] ?? $jenisMetaMap['GDIJourney'];
 
     $getCleanImageUrl = function($rawPath) {
         if (empty($rawPath)) return asset('website/assets/images/blog/news-1-1.jpg');

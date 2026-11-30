@@ -73,6 +73,9 @@ Route::get('/insan-kreatif', [WebsiteController::class, 'index_insan_kreatif']);
 Route::get('/senyum-bahagia', [WebsiteController::class, 'index_senyum_bahagia']);
 Route::get('/senyum-taqwa', [WebsiteController::class, 'index_senyum_taqwa']);
 Route::get('/jumat-berbagi', [WebsiteController::class, 'index_jumat_berbagi']);
+Route::get('/kabarlaz', function () {
+    return redirect('/kabargdi', 301);
+});
 Route::get('/kalkulator-zakat', [WebsiteController::class, 'index_kalkulator_zakat'])->name('website.kalkulator_zakat');
 Route::get('/tentang-zakat', [WebsiteController::class, 'index_about_zakat'])->name('website.tentang_zakat');
 Route::get('/lazgdi', [WebsiteController::class, 'index_lazgdi'])->name('website.lazgdi');
