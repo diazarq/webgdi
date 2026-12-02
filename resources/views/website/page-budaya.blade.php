@@ -93,11 +93,11 @@
 
     /* ================= Dokumentasi Editorial Showcase ================= */
     .dok-editorial {
-        --dok-side-w: 215px;
+        --dok-side-w: 270px;
         --dok-side-h: 275px;
-        --dok-center-w: 370px;
-        --dok-center-h: 470px;
-        --dok-gap: 16px;
+        --dok-center-w: 600px;
+        --dok-center-h: 420px;
+        --dok-gap: 18px;
         position: relative;
         z-index: 10;
         background: white;
@@ -291,6 +291,9 @@
         position: relative;
         z-index: 3;
         width: 100%;
+        max-width: calc(var(--dok-center-w) + (var(--dok-side-w) * 4) + (var(--dok-gap) * 4));
+        margin-left: auto;
+        margin-right: auto;
         padding-top: 16px;
         margin-top: 0;
         overflow: hidden;
@@ -303,7 +306,7 @@
         position: absolute;
         top: 0;
         bottom: 0;
-        width: clamp(32px, 6vw, 96px);
+        width: clamp(18px, 2.5vw, 44px);
         z-index: 4;
         pointer-events: none;
     }
@@ -370,6 +373,14 @@
         box-shadow: none;
         filter: blur(0) brightness(1);
         opacity: 1;
+    }
+
+    .dok-item.is-far {
+        pointer-events: none;
+    }
+
+    .dok-item.is-far .dok-item__media {
+        opacity: 0 !important;
     }
 
     .dok-item__media::after {
@@ -716,10 +727,10 @@
 
     @media (max-width: 1199px) {
         .dok-editorial {
-            --dok-side-w: 185px;
+            --dok-side-w: 225px;
             --dok-side-h: 240px;
-            --dok-center-w: 320px;
-            --dok-center-h: 410px;
+            --dok-center-w: 500px;
+            --dok-center-h: 350px;
             --dok-gap: 14px;
         }
 
@@ -730,10 +741,10 @@
 
     @media (max-width: 991px) {
         .dok-editorial {
-            --dok-side-w: 160px;
+            --dok-side-w: 190px;
             --dok-side-h: 210px;
-            --dok-center-w: 275px;
-            --dok-center-h: 355px;
+            --dok-center-w: 420px;
+            --dok-center-h: 300px;
             --dok-gap: 12px;
             padding: 58px 0 64px;
         }
@@ -755,10 +766,10 @@
 
     @media (max-width: 767px) {
         .dok-editorial {
-            --dok-side-w: 124px;
+            --dok-side-w: 150px;
             --dok-side-h: 168px;
-            --dok-center-w: 216px;
-            --dok-center-h: 286px;
+            --dok-center-w: 310px;
+            --dok-center-h: 225px;
             --dok-gap: 10px;
             padding: 48px 0 56px;
         }
@@ -1183,8 +1194,8 @@
     .faq-folder__tab {
         width: 86px;
         height: 14px;
-        background: #00875A;
-        border: 1.5px solid #04231a;
+        background: #cbeed9;
+        border: 1.5px solid #7bc4a0;
         border-bottom: none;
         border-radius: 10px 10px 0 0;
         margin-left: 1px;
@@ -1192,8 +1203,8 @@
 
     .faq-folder__shell {
         position: relative;
-        background: #00875A;
-        border: 1.5px solid #04231a;
+        background: #d8f3e3;
+        border: 1.5px solid #7bc4a0;
         border-radius: 0 14px 14px 14px;
         padding: 10px 0 0;
     }
@@ -1218,7 +1229,7 @@
 
     .faq-folder__paper {
         background: #ffffff;
-        border: 1.5px solid #04231a;
+        border: 1.5px solid #7bc4a0;
         border-bottom: none;
         border-radius: 10px 10px 0 0;
         min-height: 12px;
@@ -1243,27 +1254,28 @@
         justify-content: space-between;
         gap: 16px;
         padding: 20px 24px;
-        background: #00875A;
+        background: #e3f6ec;
         border: none;
-        border-top: 1.5px solid #04231a;
+        border-top: 1.5px solid #7bc4a0;
         border-radius: 12px;
         font-family: 'Manrope', sans-serif;
         font-size: 15.5px;
         font-weight: 700;
-        color: white;
+        color: #0b3d2a;
         text-align: left;
         cursor: pointer;
         transition: background 0.22s ease;
     }
 
     .faq-folder__front:hover {
-        background: #1a8b4c;
+        background: #d0f0df;
     }
 
     .faq-folder__plus {
         flex-shrink: 0;
         font-size: 20px;
         line-height: 1;
+        color: #0d7a4e;
         transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -1764,11 +1776,11 @@
     var metrics = function () {
         var cs = getComputedStyle(section);
         return {
-            sideW: parseFloat(cs.getPropertyValue('--dok-side-w')) || 215,
+            sideW: parseFloat(cs.getPropertyValue('--dok-side-w')) || 270,
             sideH: parseFloat(cs.getPropertyValue('--dok-side-h')) || 275,
-            centerW: parseFloat(cs.getPropertyValue('--dok-center-w')) || 370,
-            centerH: parseFloat(cs.getPropertyValue('--dok-center-h')) || 470,
-            gap: parseFloat(cs.getPropertyValue('--dok-gap')) || 16,
+            centerW: parseFloat(cs.getPropertyValue('--dok-center-w')) || 600,
+            centerH: parseFloat(cs.getPropertyValue('--dok-center-h')) || 420,
+            gap: parseFloat(cs.getPropertyValue('--dok-gap')) || 18,
             viewW: viewport.clientWidth || window.innerWidth
         };
     };
@@ -1847,6 +1859,7 @@
         for (var i = 0; i < nodes.length; i++) {
             var isC = i === activeIndex;
             nodes[i].classList.toggle('is-center', isC);
+            nodes[i].classList.toggle('is-far', Math.abs(i - activeIndex) > 2);
             gsap.to(nodes[i].firstElementChild, {
                 width: isC ? m.centerW : m.sideW,
                 height: isC ? m.centerH : m.sideH,
@@ -1908,6 +1921,7 @@
         } else if (clickedCard) {
             var idx = parseInt(clickedCard.getAttribute('data-dok-idx'), 10);
             if (idx === activeIndex) openItem(idx);
+            else { goTo(idx, false); scheduleAuto(); }
         }
         clickedCard = clickedOpenBtn = null;
     });
