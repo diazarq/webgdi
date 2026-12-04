@@ -105,7 +105,7 @@
             <div class="col-xl-2 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="200ms">
                 <div class="footer-widget__column footer-widget__Explore">
                     <div class="footer-widget__title-box">
-                        <h3 class="footer-widget__title">Quick Links</h3>
+                        <h3 class="footer-widget__title">Pintasan Cepat</h3>
                     </div>
                     <ul class="footer-widget__Explore-list list-unstyled">
                         @if($quickLinks && $quickLinks->count() > 0)

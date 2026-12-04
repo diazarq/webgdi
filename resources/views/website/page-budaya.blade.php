@@ -23,72 +23,9 @@
         will-change: transform, opacity;
     }
 
-    .budaya-section {
-        position: relative;
-        z-index: 10;
-        padding: 80px 0;
-        background: #ffffff;
-    }
-
-    .budaya-section--alt {
-        background: #f6fbf8;
-    }
-
     .site-footer {
         position: relative;
         z-index: 10;
-    }
-
-    .budaya-section__head {
-        text-align: center;
-        max-width: 640px;
-        margin: 0 auto 46px;
-    }
-
-    .budaya-section__hint {
-        display: block;
-        margin-top: 14px;
-        font-size: 14.5px;
-        color: #5b6b66;
-    }
-
-    .budaya-section__hint svg {
-        width: 15px;
-        height: 15px;
-        vertical-align: -2px;
-        margin-right: 4px;
-        color: #1a8b4c;
-    }
-
-    .budaya-section__tagline {
-        display: inline-block;
-        color: #ff6600;
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        background: rgba(255, 102, 0, 0.08);
-        border: 1px solid rgba(255, 102, 0, 0.25);
-        padding: 7px 18px;
-        border-radius: 999px;
-        margin-bottom: 14px;
-    }
-
-    .budaya-section__title {
-        font-size: 30px;
-        font-weight: 800;
-        color: #143a2c;
-        line-height: 1.35;
-    }
-
-    .budaya-section__title::after {
-        content: "";
-        display: block;
-        width: 68px;
-        height: 4px;
-        border-radius: 999px;
-        margin: 16px auto 0;
-        background: linear-gradient(90deg, #ff8a3d, #1a8b4c);
     }
 
     /* ================= Dokumentasi Editorial Showcase ================= */
@@ -834,27 +771,6 @@
         max-width: 560px;
     }
 
-    .stat-showcase__eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'Manrope', sans-serif;
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #0d7a4e;
-        margin-bottom: 10px;
-    }
-
-    .stat-showcase__eyebrow-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #fd7f4b;
-        display: inline-block;
-    }
-
     .stat-showcase__title {
         margin: 0;
         font-family: 'Manrope', sans-serif;
@@ -949,15 +865,6 @@
         z-index: 2;
     }
 
-    .stat-card__index {
-        font-family: 'Manrope', sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        color: #c2d1c9;
-        font-variant-numeric: tabular-nums;
-    }
-
     .stat-card__value {
         display: flex;
         align-items: baseline;
@@ -992,28 +899,6 @@
 
     .stat-card.is-counted .stat-card__infinity-svg path {
         stroke-dashoffset: 0;
-    }
-
-    .stat-card__divider {
-        position: relative;
-        height: 1px;
-        background: rgba(14, 60, 41, 0.08);
-        margin: 18px 0 13px;
-        overflow: hidden;
-    }
-
-    .stat-card__divider::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(90deg, #0d7a4e, #fd7f4b);
-        transform: scaleX(0.24);
-        transform-origin: left center;
-        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .stat-card:hover .stat-card__divider::after {
-        transform: scaleX(1);
     }
 
     .stat-card__label {
@@ -1139,6 +1024,646 @@
 
         .manfaat-showcase__col {
             gap: 32px;
+        }
+    }
+
+    /* ================= Timeline Kegiatan Program (Cinematic Scroll-Pinned) ================= */
+    .program-timeline-section {
+        position: relative;
+        z-index: 10;
+        background: #ffffff;
+    }
+
+    .ptl-pin {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 36px 0;
+    }
+
+    .ptl-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 32px;
+    }
+
+    .ptl-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .ptl-eyebrow {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #00875A;
+    }
+
+    .ptl-stage {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 36px;
+        align-items: center;
+    }
+
+    .ptl-vrail {
+        position: relative;
+        height: 320px;
+        width: 2px;
+        background: #e2ece6;
+        margin: 0 auto;
+    }
+
+    .ptl-vrail__fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0%;
+        background: #00875A;
+    }
+
+    .ptl-vrail__dot {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 2px solid #b8cbc1;
+        transition: all 0.3s ease;
+    }
+
+    .ptl-vrail__dot.is-passed {
+        border-color: #00875A;
+    }
+
+    .ptl-vrail__dot.is-active {
+        border-color: #00875A;
+        background: #00875A;
+        box-shadow: 0 0 0 5px rgba(0, 135, 90, 0.18);
+    }
+
+    .ptl-date-mask {
+        position: relative;
+        overflow: hidden;
+        height: clamp(104px, 12.2vw, 174px);
+        margin-bottom: 18px;
+    }
+
+    .ptl-date-item {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: center;
+        height: 100%;
+    }
+
+    .ptl-date-big {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(60px, 8.8vw, 130px);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+        color: #0b2419;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .ptl-date-year {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(13px, 1.3vw, 17px);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #00875A;
+        margin-top: 6px;
+        padding-bottom: 0;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .ptl-copy-stack {
+        position: relative;
+        min-height: 152px;
+    }
+
+    .ptl-copy-item {
+        position: absolute;
+        inset: 0;
+        font-family: 'Manrope', sans-serif;
+    }
+
+    .ptl-act-title {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 800;
+        color: #0b2419;
+        line-height: 1.35;
+    }
+
+    .ptl-act-desc {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.68;
+        color: #5a6b63;
+        max-width: 400px;
+    }
+
+    .ptl-media-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: min(100%, calc(min(68vh, 470px) * 0.8));
+        margin: 0 auto;
+    }
+
+    .ptl-backdrop-glow {
+        position: absolute;
+        inset: -24%;
+        z-index: 0;
+        pointer-events: none;
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 42%, rgba(0, 168, 107, 0.34) 0%, rgba(16, 185, 129, 0.18) 38%, rgba(245, 200, 110, 0.16) 60%, rgba(255, 255, 255, 0) 78%);
+        filter: blur(40px);
+        animation: ptlHaloBreath 6s ease-in-out infinite;
+    }
+
+    @keyframes ptlHaloBreath {
+        0%, 100% { transform: scale(1); opacity: 0.85; }
+        50% { transform: scale(1.07); opacity: 1; }
+    }
+
+    .ptl-backdrop-beam {
+        position: absolute;
+        inset: -26%;
+        z-index: 1;
+        pointer-events: none;
+        border-radius: 50%;
+        background:
+            radial-gradient(ellipse at 32% 28%, rgba(245, 205, 120, 0.34) 0%, rgba(255, 255, 255, 0) 56%),
+            radial-gradient(ellipse at 72% 68%, rgba(0, 135, 90, 0.28) 0%, rgba(255, 255, 255, 0) 58%);
+        filter: blur(34px);
+        will-change: transform;
+    }
+
+    .ptl-media-frame {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-height: min(68vh, 470px);
+        aspect-ratio: 4 / 5;
+        border-radius: 999px 999px 0 0;
+        overflow: hidden;
+        background: transparent;
+        box-shadow: 0 28px 60px -28px rgba(11, 36, 25, 0.28);
+    }
+
+    .ptl-media-slide {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+    }
+
+    .ptl-media-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        will-change: transform, filter;
+    }
+
+    .ptl-mobile-stack {
+        display: none;
+    }
+
+    @media (max-width: 991px) {
+        .ptl-pin {
+            display: none;
+        }
+
+        .ptl-mobile-stack {
+            display: block;
+            padding: 64px 20px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .ptl-mobile-head {
+            margin-bottom: 32px;
+        }
+
+        .ptl-mobile-list {
+            position: relative;
+            padding-left: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .ptl-mobile-list::before {
+            content: "";
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 6px;
+            width: 2px;
+            background: linear-gradient(180deg, #00875A 0%, #dce6e0 100%);
+        }
+
+        .ptl-mobile-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ptl-mobile-dot {
+            position: absolute;
+            left: -28px;
+            top: 12px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #00875A;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 2px rgba(0, 135, 90, 0.25);
+        }
+
+        .ptl-mobile-date {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-end;
+            width: fit-content;
+        }
+
+        .ptl-mobile-date .ptl-date-big {
+            font-size: 44px;
+        }
+
+        .ptl-mobile-date .ptl-date-year {
+            margin-top: 4px;
+            padding-bottom: 0;
+        }
+
+        .ptl-mobile-photo {
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 4 / 5;
+            border-radius: 999px 999px 0 0;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .ptl-mobile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+
+    /* ================= CTA Kolaborasi (Editorial Halftone Hands) ================= */
+    .program-cta-section {
+        position: relative;
+        z-index: 30;
+        background: #ffffff;
+        padding: 64px 24px 96px;
+    }
+
+    .program-cta-frame {
+        position: relative;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    .program-cta__visual {
+        position: relative;
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto 56px;
+        overflow: hidden;
+    }
+
+    .program-cta__img {
+        display: block;
+        width: 100%;
+        height: auto;
+        mix-blend-mode: multiply;
+        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
+    }
+
+    .program-cta-frame:hover .program-cta__img {
+        transform: scale(1.025);
+    }
+
+    .program-cta__bottom {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: end;
+        gap: 40px;
+    }
+
+    .program-cta__headline {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(28px, 3.6vw, 44px);
+        font-weight: 700;
+        line-height: 1.22;
+        letter-spacing: -0.025em;
+        color: #0b2419;
+    }
+
+    .program-cta__headline-accent {
+        font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: 1.18em;
+        letter-spacing: -0.01em;
+        color: #00875A;
+    }
+
+    .program-cta__action {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        gap: 20px;
+    }
+
+    .program-cta__subcopy {
+        margin: 0;
+        max-width: 340px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: #5a6b63;
+    }
+
+    .program-cta__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 28px;
+        background: #0b2419;
+        color: #ffffff !important;
+        font-family: 'Manrope', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-decoration: none !important;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .program-cta__btn-chev {
+        font-size: 18px;
+        transition: transform 0.25s ease;
+    }
+
+    .cta-dropdown.is-open .program-cta__btn-chev {
+        transform: rotate(180deg);
+    }
+
+    .program-cta__btn:hover {
+        background: #00875A;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -10px rgba(0, 135, 90, 0.45);
+    }
+
+    @media (max-width: 767px) {
+        .program-cta-section {
+            padding: 48px 20px 72px;
+        }
+
+        .program-cta__visual {
+            margin-bottom: 36px;
+        }
+
+        .program-cta__bottom {
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        .program-cta__action {
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .program-cta__subcopy {
+            max-width: 100%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .program-cta__img {
+            transform: none !important;
+            transition: none !important;
+        }
+    }
+
+    /* ================= Dropdown Kontak Kolaborasi ================= */
+    .cta-dropdown {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    .cta-dropdown__panel {
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        z-index: 40;
+        width: 370px;
+        max-width: calc(100vw - 40px);
+        background: #ffffff;
+        border: 1px solid #d9e5de;
+        border-radius: 20px;
+        padding: 20px 22px 18px;
+        box-shadow: 0 22px 48px -14px rgba(11, 36, 25, 0.18);
+        text-align: left;
+        font-family: 'Manrope', sans-serif;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px) scale(0.98);
+        transform-origin: top right;
+        transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s ease;
+    }
+
+    .cta-dropdown.is-open .cta-dropdown__panel {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+
+    .cta-dropdown__title {
+        margin: 0 0 12px;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #0b2419;
+    }
+
+    .cta-dropdown__list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .cta-dropdown__item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+    }
+
+    .cta-dropdown__link {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none !important;
+        color: #0b2419;
+        transition: color 0.2s ease;
+    }
+
+    .cta-dropdown__link:hover {
+        color: #00875A;
+    }
+
+    .cta-dropdown__icon {
+        font-size: 19px;
+        color: #00875A;
+        flex-shrink: 0;
+    }
+
+    .cta-dropdown__meta {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .cta-dropdown__label {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #6a7c73;
+    }
+
+    .cta-dropdown__val {
+        font-size: 14px;
+        font-weight: 700;
+        color: inherit;
+        overflow-wrap: anywhere;
+    }
+
+    .cta-dropdown__copy {
+        border: none;
+        background: transparent;
+        padding: 4px 6px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: #5a6b63;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: color 0.2s ease;
+    }
+
+    .cta-dropdown__copy:hover,
+    .cta-dropdown__copy.is-copied {
+        color: #00875A;
+    }
+
+    .cta-dropdown__addr {
+        margin-top: 8px;
+        padding-top: 10px;
+        border-top: 1px solid #edf3ef;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #5a6b63;
+    }
+
+    .cta-dropdown__addr iconify-icon {
+        font-size: 17px;
+        color: #00875A;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .cta-dropdown__footer {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 14px;
+    }
+
+    .cta-dropdown__cancel {
+        border: none;
+        background: transparent;
+        padding: 8px 10px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #4f6259;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+
+    .cta-dropdown__cancel:hover {
+        color: #0b2419;
+    }
+
+    .cta-dropdown__primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 18px;
+        border-radius: 10px;
+        background: #00875A;
+        color: #ffffff !important;
+        font-family: 'Manrope', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .cta-dropdown__primary:hover {
+        background: #066d4a;
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 767px) {
+        .cta-dropdown {
+            align-items: flex-start;
+        }
+
+        .cta-dropdown__panel {
+            right: auto;
+            left: 0;
+            transform-origin: top left;
         }
     }
 
@@ -1614,6 +2139,217 @@
 </section>
 @endif
 
+<!-- ====== Timeline Kegiatan Program ====== -->
+@php
+    $timelineSlug = strtolower((string) ($pilar['slug'] ?? 'default'));
+    $timelineDummyMap = [
+        'budaya' => [
+            ['date' => '12 MAR', 'year' => '2026', 'time' => '08.30 WIB · Bandung', 'img' => asset('website/assets/images/custom/timeline-cine-1.jpg'), 'title' => 'Penyaluran Beasiswa & Perlengkapan Sekolah', 'desc' => 'Distribusi paket perlengkapan belajar dan dukungan biaya pendidikan bagi pelajar yatim dan dhuafa binaan di wilayah Bandung Raya.'],
+            ['date' => '25 APR', 'year' => '2026', 'time' => '09.00 WIB · Pesantren Mitra', 'img' => asset('website/assets/images/custom/timeline-cine-2.jpg'), 'title' => 'Pembinaan Karakter & Literasi Qurani', 'desc' => 'Kelas pendampingan adab, tahsin Al-Quran, serta penguatan minat baca bersama mentor dan relawan pengajar Graha Dhuafa Indonesia.'],
+            ['date' => '18 MEI', 'year' => '2026', 'time' => '13.00 WIB · Aula GDI', 'img' => asset('website/assets/images/custom/timeline-cine-3.jpg'), 'title' => 'Pelatihan Keterampilan & Bahasa Remaja', 'desc' => 'Lokakarya keterampilan digital dasar dan komunikasi untuk membekali santri serta pelajar agar lebih siap dan percaya diri.'],
+            ['date' => '09 JUN', 'year' => '2026', 'time' => '10.00 WIB · Bandung', 'img' => asset('website/assets/images/custom/timeline-cine-4.jpg'), 'title' => 'Evaluasi & Apresiasi Prestasi Binaan', 'desc' => 'Monitoring perkembangan belajar penerima manfaat sekaligus pemberian apresiasi bagi pelajar berprestasi di akhir semester.'],
+        ],
+        'cinta' => [
+            ['date' => '10 MAR', 'year' => '2026', 'time' => '08.00 WIB · Jawa Barat', 'img' => asset('website/assets/images/custom/timeline-cine-1.jpg'), 'title' => 'Penyaluran Paket Sembako Keluarga Prasejahtera', 'desc' => 'Pengantaran paket kebutuhan pangan pokok secara langsung kepada keluarga rentan, lansia, dan janda dhuafa di titik prioritas.'],
+            ['date' => '22 APR', 'year' => '2026', 'time' => '09.00 WIB · Balai Warga', 'img' => asset('website/assets/images/custom/timeline-cine-2.jpg'), 'title' => 'Layanan Kesehatan & Cek Gizi Gratis', 'desc' => 'Pemeriksaan kesehatan umum, konsultasi medis, serta pembagian vitamin bagi warga dhuafa bersama tenaga medis mitra.'],
+            ['date' => '15 MEI', 'year' => '2026', 'time' => 'Siaga 24 Jam · Lapangan', 'img' => asset('website/assets/images/custom/timeline-cine-3.jpg'), 'title' => 'Aksi Tanggap Bencana & Dapur Umum', 'desc' => 'Kesiapsiagaan tim relawan dalam menyalurkan logistik darurat dan makanan siap saji di lokasi terdampak bencana.'],
+            ['date' => '28 JUN', 'year' => '2026', 'time' => '10.00 WIB · Aula GDI', 'img' => asset('website/assets/images/custom/timeline-cine-4.jpg'), 'title' => 'Santunan Yatim & Penguatan Komunitas', 'desc' => 'Silaturahmi dan penyaluran santunan rutin sekaligus pemetaan kebutuhan lanjutan bersama tokoh masyarakat setempat.'],
+        ],
+        'senyum' => [
+            ['date' => '14 MAR', 'year' => '2026', 'time' => '09.00 WIB · Lapangan', 'img' => asset('website/assets/images/custom/timeline-cine-1.jpg'), 'title' => 'Asesmen & Seleksi Calon Penerima Manfaat', 'desc' => 'Pendataan dan verifikasi lapangan bagi pelaku usaha mikro dhuafa yang memiliki potensi berkembang secara berkelanjutan.'],
+            ['date' => '27 APR', 'year' => '2026', 'time' => '13.30 WIB · Aula GDI', 'img' => asset('website/assets/images/custom/timeline-cine-2.jpg'), 'title' => 'Pelatihan Manajemen Usaha & Keuangan', 'desc' => 'Pembekalan pembukuan sederhana, pengelolaan modal, dan strategi pemasaran produk agar usaha lebih tertata.'],
+            ['date' => '20 MEI', 'year' => '2026', 'time' => '09.30 WIB · Bandung', 'img' => asset('website/assets/images/custom/timeline-cine-3.jpg'), 'title' => 'Penyaluran Modal & Peralatan Usaha', 'desc' => 'Penyerahan bantuan modal produktif serta sarana penunjang usaha untuk meningkatkan kapasitas produksi mitra binaan.'],
+            ['date' => '16 JUN', 'year' => '2026', 'time' => '10.00 WIB · Lokasi Mitra', 'img' => asset('website/assets/images/custom/timeline-cine-4.jpg'), 'title' => 'Pendampingan & Evaluasi Kemandirian', 'desc' => 'Kunjungan berkala untuk memantau perkembangan omzet dan mendampingi mitra menuju kemandirian ekonomi keluarga.'],
+        ],
+        'default' => [
+            ['date' => '12 MAR', 'year' => '2026', 'time' => '08.30 WIB · Lapangan', 'img' => asset('website/assets/images/custom/timeline-cine-1.jpg'), 'title' => 'Perencanaan & Pemetaan Penerima Manfaat', 'desc' => 'Survei lapangan dan verifikasi kebutuhan masyarakat agar penyaluran program tepat sasaran dan berdampak nyata.'],
+            ['date' => '25 APR', 'year' => '2026', 'time' => '09.00 WIB · Lokasi Program', 'img' => asset('website/assets/images/custom/timeline-cine-2.jpg'), 'title' => 'Pelaksanaan & Penyaluran Program Tahap I', 'desc' => 'Implementasi kegiatan utama di lapangan bersama tim relawan, mitra, dan tokoh masyarakat setempat.'],
+            ['date' => '18 MEI', 'year' => '2026', 'time' => '13.00 WIB · Komunitas', 'img' => asset('website/assets/images/custom/timeline-cine-3.jpg'), 'title' => 'Pendampingan & Penguatan Berkala', 'desc' => 'Pemantauan rutin serta pembinaan lanjutan untuk memastikan manfaat program terus dirasakan secara berkelanjutan.'],
+            ['date' => '09 JUN', 'year' => '2026', 'time' => '10.00 WIB · Bandung', 'img' => asset('website/assets/images/custom/timeline-cine-4.jpg'), 'title' => 'Evaluasi Dampak & Laporan Transparansi', 'desc' => 'Penyusunan laporan capaian program dan dokumentasi dampak kebaikan untuk para donatur dan mitra kolaborasi.'],
+        ],
+    ];
+    $timelineItems = $timelineDummyMap[$timelineSlug] ?? $timelineDummyMap['default'];
+    $timelineRealPhotos = collect($dokItems ?? [])->pluck('src')->filter()->values()->all();
+    if (empty($timelineRealPhotos)) {
+        $timelineRealPhotos = [
+            asset('website/assets/images/backgrounds/page-header-bg-3.jpeg'),
+            asset('website/assets/images/backgrounds/page-header-bg-2.jpg'),
+            asset('website/assets/images/backgrounds/banner2.jpeg'),
+            asset('website/assets/images/backgrounds/page-header-bg.jpg'),
+        ];
+    }
+    foreach ($timelineItems as $tIdx => $tVal) {
+        $timelineItems[$tIdx]['img'] = $timelineRealPhotos[$tIdx % count($timelineRealPhotos)];
+    }
+    $timelineTotal = count($timelineItems);
+@endphp
+<section class="program-timeline-section" id="timeline">
+    <div class="ptl-pin" id="timelinePin">
+        <div class="ptl-container">
+            <div class="ptl-topbar">
+                <p class="ptl-eyebrow">Rencana Aksi Program {{ $pilar['title'] }}</p>
+            </div>
+
+            <div class="ptl-stage">
+                <div class="ptl-vrail">
+                    <div class="ptl-vrail__fill" id="timelineVFill"></div>
+                    @foreach($timelineItems as $tIdx => $tItem)
+                        @php
+                            $dotTop = $timelineTotal > 1 ? ($tIdx / ($timelineTotal - 1)) * 100 : 0;
+                        @endphp
+                        <span class="ptl-vrail__dot {{ $tIdx === 0 ? 'is-active is-passed' : '' }}"
+                              style="top: {{ $dotTop }}%;"
+                              data-vdot="{{ $tIdx }}"></span>
+                    @endforeach
+                </div>
+
+                <div>
+                    <div class="ptl-date-mask">
+                        @foreach($timelineItems as $tIdx => $tItem)
+                            <div class="ptl-date-item" data-ptl-date="{{ $tIdx }}">
+                                <span class="ptl-date-big">{{ $tItem['date'] }}</span>
+                                <span class="ptl-date-year">{{ $tItem['year'] }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="ptl-copy-stack">
+                        @foreach($timelineItems as $tIdx => $tItem)
+                            <div class="ptl-copy-item" data-ptl-copy="{{ $tIdx }}">
+                                <h3 class="ptl-act-title">{{ $tItem['title'] }}</h3>
+                                <p class="ptl-act-desc">{{ $tItem['desc'] }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="ptl-media-wrap">
+                    <span class="ptl-backdrop-glow" aria-hidden="true"></span>
+                    <span class="ptl-backdrop-beam" aria-hidden="true"></span>
+                    <div class="ptl-media-frame">
+                        @foreach($timelineItems as $tIdx => $tItem)
+                            <div class="ptl-media-slide" data-ptl-media="{{ $tIdx }}" style="z-index: {{ $tIdx + 1 }};">
+                                <img src="{{ $tItem['img'] }}" alt="{{ $tItem['title'] }}" loading="lazy"/>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="ptl-mobile-stack">
+        <div class="ptl-mobile-head">
+            <p class="ptl-eyebrow">Rencana Aksi Program {{ $pilar['title'] }}</p>
+        </div>
+        <div class="ptl-mobile-list">
+            @foreach($timelineItems as $tItem)
+                <article class="ptl-mobile-card">
+                    <span class="ptl-mobile-dot" aria-hidden="true"></span>
+                    <div class="ptl-mobile-date">
+                        <span class="ptl-date-big">{{ $tItem['date'] }}</span>
+                        <span class="ptl-date-year">{{ $tItem['year'] }}</span>
+                    </div>
+                    <h3 class="ptl-act-title">{{ $tItem['title'] }}</h3>
+                    <p class="ptl-act-desc">{{ $tItem['desc'] }}</p>
+                    <div class="ptl-mobile-photo">
+                        <img src="{{ $tItem['img'] }}" alt="{{ $tItem['title'] }}" loading="lazy"/>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- ====== CTA Kolaborasi ====== -->
+@php
+    $ctaContact = App\Helper::displayContact();
+    $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? ''));
+    $ctaEmail = trim((string) ($ctaContact['inst_email'] ?? ''));
+    $ctaAddr = trim((string) ($ctaContact['inst_addr'] ?? ''));
+    $waDigits = preg_replace('/\D+/', '', $ctaTelp);
+    if (substr($waDigits, 0, 1) === '0') {
+        $waDigits = '62' . substr($waDigits, 1);
+    }
+    $waText = rawurlencode('Halo Tim Graha Dhuafa Indonesia, saya ingin berkolaborasi pada Program ' . ($pilar['title'] ?? '') . '.');
+    $ctaWaUrl = $waDigits ? ('https://wa.me/' . $waDigits . '?text=' . $waText) : '#';
+    $ctaMailUrl = $ctaEmail ? ('mailto:' . $ctaEmail . '?subject=' . rawurlencode('Kolaborasi Program ' . ($pilar['title'] ?? ''))) : '#';
+@endphp
+<section class="program-cta-section" id="kolaborasi">
+    <div class="program-cta-frame">
+        <div class="program-cta__visual">
+            <img class="program-cta__img"
+                 src="{{ asset('website/assets/images/custom/cta-helping-halftone.png') }}"
+                 alt="Ilustrasi saling membantu Graha Dhuafa Indonesia"
+                 loading="lazy"/>
+        </div>
+
+        <div class="program-cta__bottom">
+            <h2 class="program-cta__headline">
+                <span class="program-cta__headline-accent">Kebaikan besar</span> dimulai<br/>dari satu uluran tangan.
+            </h2>
+
+            <div class="program-cta__action">
+                <p class="program-cta__subcopy">
+                    Mari bersinergi bersama Graha Dhuafa Indonesia menghadirkan manfaat yang berkelanjutan.
+                </p>
+                <div class="cta-dropdown" id="collabDropdown">
+                    <button type="button"
+                            class="program-cta__btn"
+                            id="collabDropdownBtn"
+                            aria-expanded="false"
+                            aria-controls="collabDropdownPanel">
+                        <span>Ajukan Kolaborasi</span>
+                        <iconify-icon icon="mdi:chevron-down" class="program-cta__btn-chev" aria-hidden="true"></iconify-icon>
+                    </button>
+
+                    <div class="cta-dropdown__panel" id="collabDropdownPanel" role="region" aria-label="Informasi kontak kemitraan">
+                        <p class="cta-dropdown__title">Hubungi Kami Melalui: </p>
+
+                        <div class="cta-dropdown__list">
+                            @if($ctaTelp)
+                                <div class="cta-dropdown__item">
+                                    <a href="{{ $ctaWaUrl }}" target="_blank" rel="noopener" class="cta-dropdown__link">
+                                        <iconify-icon icon="mdi:whatsapp" class="cta-dropdown__icon" aria-hidden="true"></iconify-icon>
+                                        <span class="cta-dropdown__meta">
+                                            <span class="cta-dropdown__label">WhatsApp Resmi</span>
+                                            <span class="cta-dropdown__val">{{ $ctaTelp }}</span>
+                                        </span>
+                                    </a>
+                                    <button type="button" class="cta-dropdown__copy" data-copy="{{ $ctaTelp }}">Salin</button>
+                                </div>
+                            @endif
+
+                            @if($ctaEmail)
+                                <div class="cta-dropdown__item">
+                                    <a href="{{ $ctaMailUrl }}" class="cta-dropdown__link">
+                                        <iconify-icon icon="mdi:email-outline" class="cta-dropdown__icon" aria-hidden="true"></iconify-icon>
+                                        <span class="cta-dropdown__meta">
+                                            <span class="cta-dropdown__label">Email Resmi</span>
+                                            <span class="cta-dropdown__val">{{ $ctaEmail }}</span>
+                                        </span>
+                                    </a>
+                                    <button type="button" class="cta-dropdown__copy" data-copy="{{ $ctaEmail }}">Salin</button>
+                                </div>
+                            @endif
+                        </div>
+
+
+                        <div class="cta-dropdown__footer">
+                            <button type="button" class="cta-dropdown__cancel" id="collabDropdownClose">Tutup</button>
+                            @if($ctaTelp)
+                                <a href="{{ $ctaWaUrl }}" target="_blank" rel="noopener" class="cta-dropdown__primary">Chat WhatsApp</a>
+                            @elseif($ctaEmail)
+                                <a href="{{ $ctaMailUrl }}" class="cta-dropdown__primary">Kirim Email</a>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ====== FAQ Program ====== -->
 @if(count($faq))
 <section class="faq-folder-section" id="faq">
@@ -1667,6 +2403,68 @@
                 folder.classList.add('is-open');
                 btn.setAttribute('aria-expanded', 'true');
             }
+        });
+    }
+
+    var collabDropdown = document.getElementById('collabDropdown');
+    var collabDropdownBtn = document.getElementById('collabDropdownBtn');
+    if (collabDropdown && collabDropdownBtn) {
+        var collabCloseBtn = document.getElementById('collabDropdownClose');
+
+        function setDropdownOpen(isOpen) {
+            collabDropdown.classList.toggle('is-open', isOpen);
+            collabDropdownBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        collabDropdownBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            setDropdownOpen(!collabDropdown.classList.contains('is-open'));
+        });
+
+        if (collabCloseBtn) {
+            collabCloseBtn.addEventListener('click', function () {
+                setDropdownOpen(false);
+            });
+        }
+
+        document.addEventListener('click', function (e) {
+            if (!collabDropdown.contains(e.target)) {
+                setDropdownOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && collabDropdown.classList.contains('is-open')) {
+                setDropdownOpen(false);
+            }
+        });
+
+        collabDropdown.querySelectorAll('[data-copy]').forEach(function (copyBtn) {
+            copyBtn.addEventListener('click', function () {
+                var val = copyBtn.getAttribute('data-copy');
+                if (!val) return;
+                var done = function () {
+                    copyBtn.textContent = 'Tersalin!';
+                    copyBtn.classList.add('is-copied');
+                    setTimeout(function () {
+                        copyBtn.textContent = 'Salin';
+                        copyBtn.classList.remove('is-copied');
+                    }, 1800);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(val).then(done).catch(done);
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = val;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (err) {}
+                    document.body.removeChild(ta);
+                    done();
+                }
+            });
         });
     }
 })();
@@ -1727,6 +2525,91 @@
             window.addEventListener('load', function () {
                 ScrollTrigger.refresh();
             });
+        }
+
+        var timelinePin = document.getElementById('timelinePin');
+        if (timelinePin) {
+            var ptlDates = timelinePin.querySelectorAll('[data-ptl-date]');
+            var ptlCopies = timelinePin.querySelectorAll('[data-ptl-copy]');
+            var ptlMedias = timelinePin.querySelectorAll('[data-ptl-media]');
+            var ptlVFill = document.getElementById('timelineVFill');
+            var ptlDots = timelinePin.querySelectorAll('[data-vdot]');
+            var ptlCount = ptlDates.length;
+
+            if (ptlCount > 1) {
+                var mm = gsap.matchMedia();
+                mm.add('(min-width: 992px)', function () {
+                    ptlDates.forEach(function (el, i) {
+                        gsap.set(el, { yPercent: i === 0 ? 0 : 105, opacity: i === 0 ? 1 : 0 });
+                    });
+                    ptlCopies.forEach(function (el, i) {
+                        gsap.set(el, { y: i === 0 ? 0 : 22, opacity: i === 0 ? 1 : 0 });
+                    });
+                    ptlMedias.forEach(function (el, i) {
+                        var img = el.querySelector('img');
+                        gsap.set(el, {
+                            clipPath: i === 0 ? 'circle(130% at 50% 42%)' : 'circle(0% at 50% 42%)',
+                            opacity: i === 0 ? 1 : 0,
+                            y: 0
+                        });
+                        if (img) {
+                            gsap.set(img, {
+                                scale: i === 0 ? 1.03 : 1.18,
+                                filter: i === 0 ? 'saturate(1) brightness(1)' : 'saturate(0.15) brightness(0.88)'
+                            });
+                        }
+                    });
+                    if (ptlVFill) gsap.set(ptlVFill, { height: '0%' });
+
+                    var tl = gsap.timeline({
+                        scrollTrigger: {
+                            trigger: timelinePin,
+                            start: 'top top',
+                            end: function () {
+                                return '+=' + Math.round(window.innerHeight * (ptlCount - 1) * 0.95);
+                            },
+                            pin: true,
+                            scrub: 0.85,
+                            anticipatePin: 1,
+                            invalidateOnRefresh: true,
+                            onUpdate: function (self) {
+                                var idx = Math.min(ptlCount - 1, Math.round(self.progress * (ptlCount - 1)));
+                                ptlDots.forEach(function (dot, i) {
+                                    dot.classList.toggle('is-active', i === idx);
+                                    dot.classList.toggle('is-passed', i <= idx);
+                                });
+                            }
+                        }
+                    });
+
+                    for (var i = 0; i < ptlCount - 1; i++) {
+                        var stepLabel = 'step' + i;
+                        tl.addLabel(stepLabel, i);
+
+                        tl.to(ptlDates[i], { yPercent: -105, opacity: 0, duration: 0.65, ease: 'power2.inOut' }, stepLabel);
+                        tl.to(ptlDates[i + 1], { yPercent: 0, opacity: 1, duration: 0.65, ease: 'power2.out' }, stepLabel + '+=0.15');
+
+                        tl.to(ptlCopies[i], { y: -18, opacity: 0, duration: 0.45, ease: 'power2.in' }, stepLabel);
+                        tl.to(ptlCopies[i + 1], { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out' }, stepLabel + '+=0.22');
+
+                        tl.to(ptlMedias[i], { opacity: 0.35, duration: 0.7, ease: 'power2.inOut' }, stepLabel);
+                        tl.to(ptlMedias[i + 1], { clipPath: 'circle(130% at 50% 42%)', opacity: 1, duration: 0.9, ease: 'power3.inOut' }, stepLabel);
+                        var nextImg = ptlMedias[i + 1].querySelector('img');
+                        if (nextImg) {
+                            tl.to(nextImg, { scale: 1.0, filter: 'saturate(1) brightness(1)', duration: 1.0, ease: 'power2.out' }, stepLabel);
+                        }
+
+                        if (ptlVFill) {
+                            tl.to(ptlVFill, { height: (((i + 1) / (ptlCount - 1)) * 100) + '%', duration: 0.85, ease: 'none' }, stepLabel);
+                        }
+                    }
+
+                    var ptlBeam = timelinePin.querySelector('.ptl-backdrop-beam');
+                    if (ptlBeam) {
+                        tl.to(ptlBeam, { rotation: 32, scale: 1.08, duration: Math.max(1, ptlCount - 1), ease: 'none' }, 0);
+                    }
+                });
+            }
         }
     }
 })();

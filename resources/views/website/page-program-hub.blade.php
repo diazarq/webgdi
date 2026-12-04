@@ -35,18 +35,6 @@
         padding: 0 24px;
     }
 
-    .phub-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #00875A;
-        margin-bottom: 14px;
-    }
-
     /* ==========================================================================
        2. SHOWCASE PILAR UTAMA (BUDAYA, CINTA, SENYUM)
        ========================================================================== */
@@ -752,10 +740,6 @@
         .phub-stats-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-
-        .phub-docs-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
     }
 
     @media (max-width: 575.98px) {
@@ -763,22 +747,7 @@
             padding: 64px 0;
         }
 
-        .phub-hero__logos {
-            gap: 10px;
-        }
-
-        .phub-mini-pilar {
-            padding: 16px 8px 14px;
-        }
-
-        .phub-mini-pilar__img {
-            width: 58px;
-            height: 58px;
-            padding: 8px;
-        }
-
-        .phub-stats-grid,
-        .phub-docs-grid {
+        .phub-stats-grid {
             grid-template-columns: 1fr;
         }
     }
