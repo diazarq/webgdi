@@ -11,6 +11,15 @@
         background-color: #faf8f1;
     }
 
+    /* Sembunyikan lingkaran custom-cursor bawaan template */
+    .custom-cursor__cursor,
+    .custom-cursor__cursor-two {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+
     /* Sticky Stacking: khusus Hero (bagian awal) ditimpa pelan oleh "Apa itu Wakaf & Hibah?" */
     section.wakaf-stack-panel {
         position: sticky;
@@ -92,7 +101,8 @@
     .wakaf-hero__inner {
         position: relative;
         z-index: 2;
-        max-width: 1180px;
+        width: 100%;
+        max-width: 1240px;
         margin: 0 auto;
         padding: 0 40px;
         display: flex;
@@ -101,16 +111,18 @@
     }
 
     .wakaf-hero__content {
-        flex: 1 1 54%;
+        flex: 1 1 50%;
         min-width: 0;
     }
 
     .wakaf-hero__visual {
-        flex: 1 1 46%;
+        flex: 1 1 50%;
         position: relative;
         display: flex;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
-        padding: 30px 0 10px;
+        padding: 20px 0 10px;
     }
 
     /* Brand hijau ala tulisan tangan + kilau */
@@ -229,105 +241,147 @@
         margin-top: 30px;
     }
 
-    /* ===== Visual kanan: maskot + starburst + balon chat ===== */
-    .wakaf-hero__mascot {
+    /* ===== Visual kanan: ilustrasi animasi Wakaf & Hibah tanpa bingkai ===== */
+    .wakaf-hero__showcase {
         position: relative;
-        width: min(470px, 100%);
-        text-align: center;
+        width: min(580px, 100%);
+        margin: 0 auto;
     }
 
-    .wakaf-hero__burst {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 105%;
-        height: auto;
-        transform: translate(-50%, -52%);
-        animation: wakafSpin 26s linear infinite;
-    }
-
-    @keyframes wakafSpin {
-        from { transform: translate(-50%, -52%) rotate(0deg); }
-        to   { transform: translate(-50%, -52%) rotate(360deg); }
-    }
-
-    .wakaf-hero__mascot-img {
+    .wh-scene {
         position: relative;
-        z-index: 1;
+        width: min(580px, 100%);
+        margin: 0 auto;
+        background: transparent;
+        border: none;
+        will-change: transform;
+        animation: wakafFloat 4.6s ease-in-out infinite alternate;
+    }
+
+    .wh-svg {
         width: 100%;
+        height: auto;
         display: block;
-        filter: drop-shadow(0 22px 26px rgba(20, 58, 44, 0.22));
-        animation: wakafFloat 3.8s ease-in-out infinite alternate;
+        overflow: visible;
+    }
+
+    .wakaf-hero__float-shadow {
+        width: 68%;
+        height: 22px;
+        margin: -6px auto 0;
+        border-radius: 50%;
+        background: radial-gradient(50% 50% at 50% 50%, rgba(11, 79, 38, 0.20), transparent 72%);
+        animation: whShadowPulse 4.6s ease-in-out infinite alternate;
+    }
+
+    .wh-ripple-1 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: whRipple 4.6s ease-out infinite;
+    }
+
+    .wh-ripple-2 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: whRipple 4.6s ease-out -2.3s infinite;
+    }
+
+    .wh-dome-glow {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: whGlowPulse 3.6s ease-in-out infinite alternate;
+    }
+
+    .wh-tree-sway {
+        transform-origin: 128px 282px;
+        animation: whTreeSway 4s ease-in-out infinite alternate;
+    }
+
+    .wh-scroll-float {
+        animation: whFloatItem 3.6s ease-in-out infinite alternate;
+    }
+
+    .wh-gift-bob {
+        animation: whBoxBob 3.4s ease-in-out -1.2s infinite alternate;
+    }
+
+    .wh-heart-beat {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: whHeartBeat 2s ease-in-out infinite;
+    }
+
+    .wh-sparkle-1 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: whSparkleRise 4s ease-in-out infinite;
+    }
+
+    .wh-sparkle-2 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: whSparkleRise 4.6s ease-in-out -1.6s infinite;
+    }
+
+    .wh-sparkle-3 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: whSparkleRise 4.2s ease-in-out -2.8s infinite;
     }
 
     @keyframes wakafFloat {
-        from { transform: translateY(0); }
-        to   { transform: translateY(-12px); }
+        from { transform: translate3d(0, 0, 0); }
+        to   { transform: translate3d(0, -11px, 0); }
+    }
+
+    @keyframes whShadowPulse {
+        from { transform: scaleX(1); opacity: 0.9; }
+        to   { transform: scaleX(0.86); opacity: 0.52; }
+    }
+
+    @keyframes whRipple {
+        0%   { transform: scale(0.76); opacity: 0.44; }
+        100% { transform: scale(1.26); opacity: 0; }
+    }
+
+    @keyframes whGlowPulse {
+        from { transform: scale(0.94); opacity: 0.65; }
+        to   { transform: scale(1.08); opacity: 1; }
+    }
+
+    @keyframes whTreeSway {
+        from { transform: rotate(-2.5deg); }
+        to   { transform: rotate(2.5deg); }
+    }
+
+    @keyframes whFloatItem {
+        from { transform: translateY(3px) rotate(-1deg); }
+        to   { transform: translateY(-7px) rotate(1deg); }
+    }
+
+    @keyframes whBoxBob {
+        from { transform: translateY(2px) rotate(1deg); }
+        to   { transform: translateY(-7px) rotate(-1.2deg); }
+    }
+
+    @keyframes whHeartBeat {
+        0%, 100% { transform: scale(1); }
+        22%      { transform: scale(1.1); }
+        44%      { transform: scale(1.01); }
+        66%      { transform: scale(1.07); }
+    }
+
+    @keyframes whSparkleRise {
+        0%, 100% { transform: translateY(2px) scale(0.82); opacity: 0.45; }
+        50%      { transform: translateY(-8px) scale(1.12); opacity: 1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .wakaf-hero__burst,
-        .wakaf-hero__mascot-img {
-            animation: none;
+        .wh-scene,
+        .wh-scene *,
+        .wakaf-hero__float-shadow {
+            animation: none !important;
         }
-    }
-
-    .wakaf-hero__mascot-shadow {
-        width: 62%;
-        height: 26px;
-        margin: 10px auto 0;
-        border-radius: 50%;
-        background: radial-gradient(50% 50% at 50% 50%, rgba(20, 58, 44, 0.20), transparent 70%);
-    }
-
-    .wakaf-hero__bubble {
-        position: absolute;
-        top: -18px;
-        right: -16px;
-        z-index: 2;
-        max-width: 210px;
-        padding: 14px 18px;
-        border-radius: 16px;
-        background: #14532d;
-        color: #ffffff;
-        font-size: 14.5px;
-        font-weight: 700;
-        line-height: 1.55;
-        text-align: left;
-        box-shadow: 0 16px 30px rgba(20, 58, 44, 0.28);
-    }
-
-    .wakaf-hero__bubble::after {
-        content: "";
-        position: absolute;
-        left: 26px;
-        bottom: -10px;
-        width: 22px;
-        height: 12px;
-        background: #14532d;
-        clip-path: polygon(0 0, 100% 0, 22% 100%);
-    }
-
-    .wakaf-hero__sparkle {
-        position: absolute;
-        z-index: 2;
-        display: inline-flex;
-        color: #f59e0b;
-        pointer-events: none;
-    }
-
-    .wakaf-hero__sparkle svg {
-        width: 24px;
-        height: 24px;
-    }
-
-    .wakaf-hero__bubble svg {
-        width: 15px;
-        height: 15px;
-        display: inline-block;
-        vertical-align: -2px;
-        margin-left: 4px;
-        color: #a3e635;
     }
 
     .wakaf-btn {
@@ -517,30 +571,52 @@
         color: #5b6b66;
     }
 
-    /* ================= Kotak Tujuan / Sasaran / Asnaf ================= */
+    /* ================= Kotak Tujuan / Sasaran / Asnaf (Konsep 1: Horizontal Expanding) ================= */
     .wakaf-about__pillars {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-        margin-top: 26px;
+        display: flex;
+        align-items: stretch;
+        gap: 20px;
+        margin-top: 10px;
     }
 
     .wakaf-pillar {
         position: relative;
         overflow: hidden;
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 206px;
         background: #ffffff;
-        border: 1px solid #e3ede6;
-        border-top: 4px solid #1a8b4c;
-        border-radius: 16px;
-        padding: 30px 26px 28px;
+        border: 1px solid #dfece4;
+        border-radius: 20px;
+        padding: 30px 28px;
+        display: flex;
+        align-items: center;
         text-align: left;
-        box-shadow: 0 10px 26px rgba(20, 58, 44, 0.10);
-        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 12px 30px -16px rgba(20, 58, 44, 0.12);
+        transition:
+            flex 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.35s ease,
+            box-shadow 0.35s ease,
+            border-color 0.32s ease,
+            opacity 0.32s ease;
+        outline: none;
     }
 
-    .wakaf-pillar:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 22px 44px rgba(26, 139, 76, 0.18);
+    .wakaf-about__pillars:hover .wakaf-pillar:not(:hover) {
+        flex: 0.68 1 0;
+        opacity: 0.84;
+    }
+
+    .wakaf-pillar:hover,
+    .wakaf-pillar:focus-visible,
+    .wakaf-pillar.is-open {
+        flex: 2.75 1 0 !important;
+        opacity: 1 !important;
+        transform: translateY(-4px);
+        border-color: rgba(0, 135, 90, 0.34);
+        background: linear-gradient(135deg, #ffffff 0%, #f4fbf7 100%);
+        box-shadow: 0 24px 48px -18px rgba(10, 58, 38, 0.18);
     }
 
     .wakaf-pillar__icon {
@@ -560,7 +636,9 @@
         transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
-    .wakaf-pillar:hover .wakaf-pillar__icon {
+    .wakaf-pillar:hover .wakaf-pillar__icon,
+    .wakaf-pillar:focus-visible .wakaf-pillar__icon,
+    .wakaf-pillar.is-open .wakaf-pillar__icon {
         opacity: 0.18;
         transform: rotate(-6deg) scale(1.18);
     }
@@ -572,22 +650,99 @@
         stroke: currentColor;
     }
 
-    .wakaf-pillar__title {
+    .wakaf-pillar__lead {
         position: relative;
         z-index: 2;
-        font-size: 20px;
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .wakaf-pillar__num {
+        font-size: 12px;
         font-weight: 800;
-        color: #1a8b4c;
+        letter-spacing: 0.14em;
+        color: #9db8aa;
         margin-bottom: 10px;
     }
 
-    .wakaf-pillar__desc {
+    .wakaf-pillar__title {
+        font-size: 24px;
+        font-weight: 800;
+        color: #0b2b1e;
+        margin: 0;
+        white-space: nowrap;
+        transition: color 0.3s ease;
+    }
+
+    .wakaf-pillar:hover .wakaf-pillar__title,
+    .wakaf-pillar:focus-visible .wakaf-pillar__title,
+    .wakaf-pillar.is-open .wakaf-pillar__title {
+        color: #00875A;
+    }
+
+    .wakaf-pillar__hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #0d7a4e;
+        opacity: 0.72;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .wakaf-pillar__hint svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .wakaf-pillar:hover .wakaf-pillar__hint,
+    .wakaf-pillar:focus-visible .wakaf-pillar__hint,
+    .wakaf-pillar.is-open .wakaf-pillar__hint {
+        opacity: 0;
+        transform: translateX(6px);
+    }
+
+    .wakaf-pillar__reveal {
         position: relative;
         z-index: 2;
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        padding-left: 0;
+        margin-left: 0;
+        border-left: 1.5px solid transparent;
+        transform: translateX(14px);
+        transition:
+            max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.34s ease 0.08s,
+            transform 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+            padding-left 0.45s ease,
+            margin-left 0.45s ease,
+            border-color 0.35s ease;
+    }
+
+    .wakaf-pillar:hover .wakaf-pillar__reveal,
+    .wakaf-pillar:focus-visible .wakaf-pillar__reveal,
+    .wakaf-pillar.is-open .wakaf-pillar__reveal {
+        max-width: 440px;
+        opacity: 1;
+        transform: translateX(0);
+        padding-left: 24px;
+        margin-left: 24px;
+        border-left-color: #cde6d8;
+    }
+
+    .wakaf-pillar__desc {
+        min-width: 260px;
+        max-width: 390px;
         font-size: 14.5px;
         line-height: 1.75;
-        color: #5b6b66;
-        margin-bottom: 0;
+        color: #4a5d54;
+        margin: 0;
     }
 
     /* ================= Section umum ================= */
@@ -960,16 +1115,58 @@
             max-width: none;
         }
 
-        .wakaf-hero__bubble {
-            right: 0;
-        }
-
         .wakaf-about__grid {
             grid-template-columns: repeat(2, 1fr);
         }
 
         .wakaf-about__pillars {
-            grid-template-columns: 1fr;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .wakaf-about__pillars:hover .wakaf-pillar:not(:hover) {
+            flex: 1 1 0;
+            opacity: 1;
+        }
+
+        .wakaf-pillar {
+            min-height: 0;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 22px;
+        }
+
+        .wakaf-pillar:hover,
+        .wakaf-pillar:focus-visible,
+        .wakaf-pillar.is-open {
+            flex: 1 1 0 !important;
+        }
+
+        .wakaf-pillar__reveal {
+            max-width: none;
+            width: 100%;
+            max-height: 0;
+            padding-left: 0 !important;
+            margin-left: 0 !important;
+            border-left: none !important;
+            transform: translateY(8px);
+            transition: max-height 0.42s ease, opacity 0.3s ease, transform 0.35s ease, margin-top 0.35s ease;
+        }
+
+        .wakaf-pillar:hover .wakaf-pillar__reveal,
+        .wakaf-pillar:focus-visible .wakaf-pillar__reveal,
+        .wakaf-pillar.is-open .wakaf-pillar__reveal {
+            max-width: none;
+            max-height: 220px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1.5px solid #cde6d8;
+            transform: translateY(0);
+        }
+
+        .wakaf-pillar__desc {
+            min-width: 0;
+            max-width: none;
         }
 
         .wakaf-manfaat {
@@ -1105,27 +1302,113 @@
         </div>
 
         <div class="wakaf-hero__visual">
-            <div class="wakaf-hero__mascot">
-                <span class="wakaf-hero__bubble">Hai kawan! Yuk salurkan wakaf &amp; hibah terbaikmu! {!! $wakafSvg['sparkle'] !!}</span>
+            <div class="wakaf-hero__showcase">
+                <div class="wh-scene" role="img" aria-label="Ilustrasi animasi Wakaf dan Hibah aset amal jariyah berkelanjutan">
+                    <svg class="wh-svg" viewBox="0 0 460 390" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="whAura" cx="50%" cy="48%" r="48%">
+                                <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+                                <stop offset="62%" stop-color="#fbbf24" stop-opacity="0.10"/>
+                                <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="whDomeGrad" x1="184" y1="88" x2="276" y2="178" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#10b981"/>
+                                <stop offset="100%" stop-color="#065f46"/>
+                            </linearGradient>
+                            <linearGradient id="whWallGrad" x1="164" y1="176" x2="296" y2="288" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fffdf7"/>
+                                <stop offset="100%" stop-color="#eef5ef"/>
+                            </linearGradient>
+                            <linearGradient id="whHandSkin" x1="94" y1="286" x2="366" y2="348" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#f6cfa0"/>
+                                <stop offset="100%" stop-color="#e5ae73"/>
+                            </linearGradient>
+                        </defs>
 
-                <svg class="wakaf-hero__burst" viewBox="0 0 120 120" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="wakafBurstGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#4cc47f"/>
-                            <stop offset="1" stop-color="#1a8b4c"/>
-                        </linearGradient>
-                    </defs>
-                    <polygon fill="url(#wakafBurstGrad)" points="118,60 98.6,70.4 110.2,89 88.3,88.3 89,110.2 70.4,98.6 60,118 49.6,98.6 31,110.2 31.7,88.3 9.8,89 21.4,70.4 2,60 21.4,49.6 9.8,31 31.7,31.7 31,9.8 49.6,21.4 60,2 70.4,21.4 89,9.8 88.3,31.7 110.2,31 98.6,49.6"/>
-                </svg>
+                        <!-- Aura & Lingkaran Keberkahan Jariyah -->
+                        <ellipse cx="230" cy="194" rx="186" ry="152" fill="url(#whAura)"/>
+                        <circle class="wh-ripple-1" cx="230" cy="176" r="96" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.35"/>
+                        <circle class="wh-ripple-2" cx="230" cy="176" r="96" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 10" opacity="0.28"/>
 
-                <img class="wakaf-hero__mascot-img"
-                     src="{{ asset('website/assets/images/custom/logo_gdi.png') }}"
-                     alt="Logo Graha Dhuafa Indonesia"/>
+                        <!-- Pulau Hijau Wakaf -->
+                        <ellipse cx="230" cy="306" rx="146" ry="22" fill="#dcfce7"/>
+                        <ellipse cx="230" cy="302" rx="118" ry="12" fill="#bbf7d0"/>
 
-                <div class="wakaf-hero__mascot-shadow" aria-hidden="true"></div>
+                        <!-- Dua Tangan Penopang Wakaf & Hibah dari Bawah -->
+                        <g>
+                            <path d="M88 320 C114 307 148 306 180 317 L218 326 C227 329 225 342 213 342 H142 C116 342 96 336 86 328 Z" fill="url(#whHandSkin)" stroke="#ffffff" stroke-width="2.5"/>
+                            <path d="M372 320 C346 307 312 306 280 317 L242 326 C233 329 235 342 247 342 H318 C344 342 364 336 374 328 Z" fill="url(#whHandSkin)" stroke="#ffffff" stroke-width="2.5"/>
+                        </g>
 
-                <span class="wakaf-hero__sparkle" style="top: 6%; left: -4%;" aria-hidden="true">{!! $wakafSvg['sparkle'] !!}</span>
-                <span class="wakaf-hero__sparkle" style="bottom: 22%; right: -5%;" aria-hidden="true">{!! $wakafSvg['sparkle'] !!}</span>
+                        <!-- Pohon Amal Jariyah Bergoyang Lembut di Kiri -->
+                        <g class="wh-tree-sway">
+                            <rect x="124" y="246" width="8" height="44" rx="4" fill="#92400e"/>
+                            <circle cx="128" cy="232" r="24" fill="#16a34a"/>
+                            <circle cx="114" cy="240" r="16" fill="#22c55e"/>
+                            <circle cx="142" cy="240" r="16" fill="#0d9488"/>
+                            <circle cx="128" cy="218" r="15" fill="#4ade80"/>
+                        </g>
+
+                        <!-- Bangunan Masjid & Pusat Sosial Wakaf -->
+                        <g>
+                            <!-- Menara Kiri & Kanan -->
+                            <rect x="150" y="166" width="22" height="122" rx="6" fill="url(#whWallGrad)" stroke="#0d7a4e" stroke-width="2.2"/>
+                            <path d="M148 168 Q161 142 174 168 Z" fill="url(#whDomeGrad)"/>
+                            <rect x="288" y="166" width="22" height="122" rx="6" fill="url(#whWallGrad)" stroke="#0d7a4e" stroke-width="2.2"/>
+                            <path d="M286 168 Q299 142 312 168 Z" fill="url(#whDomeGrad)"/>
+
+                            <!-- Kubah Utama -->
+                            <path d="M174 176 C174 122 204 102 230 98 C256 102 286 122 286 176 Z" fill="url(#whDomeGrad)" stroke="#ffffff" stroke-width="2.5"/>
+                            <!-- Tiang & Bulan Sabit Emas Berkilau -->
+                            <g class="wh-dome-glow">
+                                <line x1="230" y1="74" x2="230" y2="98" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M235 66 C228 66 224 72 225 78 C226 84 231 87 237 85 C232 84 229 80 229 75 C229 70 232 67 235 66 Z" fill="#fbbf24"/>
+                                <circle cx="238" cy="74" r="2.6" fill="#fbbf24"/>
+                            </g>
+
+                            <!-- Badan Utama Bangunan Wakaf -->
+                            <rect x="168" y="174" width="124" height="114" rx="12" fill="url(#whWallGrad)" stroke="#0d7a4e" stroke-width="2.5"/>
+                            <!-- Lis Hijau Atas -->
+                            <rect x="164" y="170" width="132" height="12" rx="6" fill="#0d7a4e"/>
+
+                            <!-- Pintu Lengkung -->
+                            <path d="M210 288 V232 C210 218 250 218 250 232 V288 Z" fill="#065f46"/>
+                            <path d="M216 288 V234 C216 224 244 224 244 234 V288 Z" fill="#10b981" opacity="0.85"/>
+                            <!-- Jendela Samping -->
+                            <rect x="182" y="206" width="16" height="26" rx="8" fill="#d1fae5" stroke="#0d7a4e" stroke-width="2"/>
+                            <rect x="262" y="206" width="16" height="26" rx="8" fill="#d1fae5" stroke="#0d7a4e" stroke-width="2"/>
+                            <!-- Anak Tangga -->
+                            <rect x="196" y="286" width="68" height="8" rx="4" fill="#d1fae5"/>
+                        </g>
+
+                        <!-- Kartu Akta / Piagam Wakaf Mengambang di Kiri Atas -->
+                        <g class="wh-scroll-float">
+                            <rect x="78" y="110" width="84" height="66" rx="14" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/>
+                            <path d="M94 128 H144 M94 140 H138 M94 152 H122" stroke="#0d7a4e" stroke-width="2.8" stroke-linecap="round"/>
+                            <circle cx="144" cy="154" r="10" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+                            <path d="M140 162 L144 173 L148 162" fill="#f59e0b"/>
+                        </g>
+
+                        <!-- Kotak Kado Hibah & Hati Berdetak di Kanan -->
+                        <g class="wh-gift-bob">
+                            <rect x="304" y="176" width="76" height="68" rx="14" fill="#ea580c" stroke="#ffffff" stroke-width="2.8"/>
+                            <rect x="336" y="176" width="12" height="68" fill="#fef3c7"/>
+                            <rect x="304" y="204" width="76" height="12" fill="#fef3c7"/>
+                            <path d="M342 176 C330 158 314 168 329 176 M342 176 C354 158 370 168 355 176" stroke="#fef3c7" stroke-width="3.2" stroke-linecap="round"/>
+
+                            <circle cx="364" cy="126" r="22" fill="#ffffff" stroke="#bbf7d0" stroke-width="2.2"/>
+                            <path class="wh-heart-beat" d="M364 137 C364 137 351 129 351 121 C351 116 355 113 359 113 C361.5 113 363.2 114.4 364 116 C364.8 114.4 366.5 113 369 113 C373 113 377 116 377 121 C377 129 364 137 364 137 Z" fill="#0d7a4e"/>
+                        </g>
+
+                        <!-- Kilau Pahala Mengalir -->
+                        <g fill="#f59e0b">
+                            <path class="wh-sparkle-1" d="M180 78 l2.5 -7 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 z"/>
+                            <path class="wh-sparkle-2" d="M292 84 l2.2 -6 l2.2 6 l6 2.2 l-6 2.2 l-2.2 6 l-2.2 -6 l-6 -2.2 z" fill="#10b981"/>
+                            <path class="wh-sparkle-3" d="M230 42 l2 -5.5 l2 5.5 l5.5 2 l-5.5 2 l-2 5.5 l-2 -5.5 l-5.5 -2 z"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="wakaf-hero__float-shadow" aria-hidden="true"></div>
             </div>
         </div>
     </div>
@@ -1145,45 +1428,6 @@
             sehingga manfaatnya nyata dan pahalanya terus mengalir.
         </p>
 
-        @php
-            /* statistik dari database (admin: Program > Kelola Statistik Program), fallback ke hardcode */
-            $statistikItems = @$statistik;
-            if (!$statistikItems || $statistikItems->count() == 0) {
-                $statistikItems = collect([
-                    (object) ['icon' => 'hand-heart', 'angka_nilai' => '1000+', 'label_judul' => 'Wakif & Donatur'],
-                    (object) ['icon' => 'mosque',     'angka_nilai' => '3+',    'label_judul' => 'Program Terbantu'],
-                    (object) ['icon' => 'gift',       'angka_nilai' => '100+',  'label_judul' => 'Penyaluran Wakaf'],
-                    (object) ['icon' => 'sprout',     'angka_nilai' => '∞',     'label_judul' => 'Pahala Berkelanjutan'],
-                ]);
-            }
-            $statFallbackKeys = ['hand-heart', 'mosque', 'gift', 'sprout'];
-        @endphp
-        <div class="wakaf-about__grid">
-            @foreach($statistikItems as $sIdx => $stat)
-                @php
-                    $iconVal = trim($stat->icon ?? '');
-                    $isImageIcon = $iconVal !== '' && strpos($iconVal, '/') !== false;
-                    $isHtmlIcon  = strpos($iconVal, '<') !== false;
-                    $svgKey = isset($wakafSvg[$iconVal])
-                        ? $iconVal
-                        : ($wakafEmojiMap[$iconVal] ?? $statFallbackKeys[$sIdx % count($statFallbackKeys)]);
-                @endphp
-                <div class="wakaf-stat">
-                    <span class="wakaf-stat__icon" aria-hidden="true">
-                        @if($isImageIcon)
-                            <img src="{{ asset($iconVal) }}" alt="{{ $stat->label_judul }}"/>
-                        @elseif($isHtmlIcon)
-                            {!! $iconVal !!}
-                        @else
-                            {!! $wakafSvg[$svgKey] !!}
-                        @endif
-                    </span>
-                    <span class="wakaf-stat__value">{{ $stat->angka_nilai }}</span>
-                    <span class="wakaf-stat__label">{{ $stat->label_judul }}</span>
-                </div>
-            @endforeach
-        </div>
-
         {{-- Tujuan / Sasaran / Asnaf: dikelola di admin (form Dokumentasi Program) --}}
         @php
             $tujuanText = @$dokumentasi->tujuan
@@ -1192,25 +1436,31 @@
                 ?: 'Masyarakat dhuafa, anak yatim, serta program dakwah & sosial yang membutuhkan pendanaan secara berkesinambungan.';
             $ashnafText = @$dokumentasi->ashnaf
                 ?: 'Fakir, miskin, fisabilillah, dan kelompok berhak lain yang menerima manfaat penyaluran wakaf & hibah secara tepat sasaran.';
+            $wakafPillars = [
+                ['num' => '01', 'icon' => 'target',     'title' => 'Tujuan',  'desc' => $tujuanText],
+                ['num' => '02', 'icon' => 'users',      'title' => 'Sasaran', 'desc' => $sasaranText],
+                ['num' => '03', 'icon' => 'hand-heart', 'title' => 'Asnaf',   'desc' => $ashnafText],
+            ];
         @endphp
-        <div class="wakaf-about__pillars">
-            <div class="wakaf-pillar">
-                <span class="wakaf-pillar__icon" aria-hidden="true">{!! $wakafSvg['target'] !!}</span>
-                <h3 class="wakaf-pillar__title">Tujuan</h3>
-                <p class="wakaf-pillar__desc">{!! nl2br(e($tujuanText)) !!}</p>
-            </div>
-
-            <div class="wakaf-pillar">
-                <span class="wakaf-pillar__icon" aria-hidden="true">{!! $wakafSvg['users'] !!}</span>
-                <h3 class="wakaf-pillar__title">Sasaran</h3>
-                <p class="wakaf-pillar__desc">{!! nl2br(e($sasaranText)) !!}</p>
-            </div>
-
-            <div class="wakaf-pillar">
-                <span class="wakaf-pillar__icon" aria-hidden="true">{!! $wakafSvg['hand-heart'] !!}</span>
-                <h3 class="wakaf-pillar__title">Asnaf</h3>
-                <p class="wakaf-pillar__desc">{!! nl2br(e($ashnafText)) !!}</p>
-            </div>
+        <div class="wakaf-about__pillars" id="wakafPillars">
+            @foreach($wakafPillars as $wp)
+                <div class="wakaf-pillar" tabindex="0" role="button" aria-expanded="false">
+                    <span class="wakaf-pillar__icon" aria-hidden="true">{!! $wakafSvg[$wp['icon']] !!}</span>
+                    <div class="wakaf-pillar__lead">
+                        <span class="wakaf-pillar__num">{{ $wp['num'] }}</span>
+                        <h3 class="wakaf-pillar__title">{{ $wp['title'] }}</h3>
+                        <span class="wakaf-pillar__hint" aria-hidden="true">
+                            Selengkapnya
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="wakaf-pillar__reveal">
+                        <p class="wakaf-pillar__desc">{!! nl2br(e($wp['desc'])) !!}</p>
+                    </div>
+                </div>
+            @endforeach
         </div>
     </div>
 </section>
@@ -1487,6 +1737,37 @@
             }
         }
     );
+})();
+
+/* Konsep 1 Tujuan / Sasaran / Asnaf: dukungan tap/klik & keyboard */
+(function () {
+    var wrap = document.getElementById('wakafPillars');
+    if (!wrap) return;
+    var cards = wrap.querySelectorAll('.wakaf-pillar');
+
+    function toggleCard(card) {
+        var willOpen = !card.classList.contains('is-open');
+        cards.forEach(function (c) {
+            c.classList.remove('is-open');
+            c.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+            card.classList.add('is-open');
+            card.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+            toggleCard(card);
+        });
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleCard(card);
+            }
+        });
+    });
 })();
 </script>
 @endpush
