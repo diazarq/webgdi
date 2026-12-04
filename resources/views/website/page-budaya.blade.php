@@ -1378,243 +1378,106 @@
         line-height: 1.12;
     }
 
-    .sp-fan-stage {
+    .sp-acc-track {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        height: 180px;
+        margin-top: 28px;
+    }
+
+    .sp-acc-item {
         position: relative;
-        width: min(920px, 100%);
-        height: 400px;
-        margin: 0 auto;
-    }
-
-    .sp-fan-blob {
-        position: absolute;
-        left: 50%;
-        top: 46%;
-        transform: translate(-50%, -50%);
-        width: min(620px, 92%);
-        height: auto;
-        z-index: 1;
-        pointer-events: none;
-    }
-
-    .sp-card {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 224px;
-        height: 312px;
-        margin-left: -112px;
-        margin-top: -156px;
-        border-radius: 22px;
-        background: linear-gradient(180deg, #ffffff 0%, #f4faf6 100%);
-        border: 1.5px solid #dcebe2;
-        box-shadow: 0 20px 46px -20px rgba(6, 48, 30, 0.24);
-        padding: 26px 22px 24px;
+        flex: 1 1 0%;
+        min-width: 0;
+        height: 100%;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 16px 10px;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: space-between;
+        justify-content: center;
+        overflow: visible;
         cursor: pointer;
-        will-change: transform, filter, opacity;
-        transition:
-            transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-            filter 0.38s ease,
-            opacity 0.38s ease,
-            box-shadow 0.38s ease,
-            border-color 0.32s ease;
-        user-select: none;
         outline: none;
+        transition: flex-grow 0.62s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .sp-card[data-pos="0"] {
-        transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.04);
-        z-index: 15;
-        border-color: rgba(0, 135, 90, 0.32);
-        box-shadow: 0 26px 56px -20px rgba(6, 52, 32, 0.30);
+    .sp-acc-item.is-active {
+        flex-grow: 2.6;
+        background: transparent;
+        border: none;
+        box-shadow: none;
     }
 
-    .sp-card[data-pos="-1"] {
-        transform: translate3d(-156px, 10px, 0) rotate(-6deg) scale(0.94);
-        z-index: 10;
-    }
-
-    .sp-card[data-pos="1"] {
-        transform: translate3d(156px, 10px, 0) rotate(6deg) scale(0.94);
-        z-index: 10;
-    }
-
-    .sp-card[data-pos="-2"] {
-        transform: translate3d(-292px, 34px, 0) rotate(-12deg) scale(0.86);
-        z-index: 5;
-    }
-
-    .sp-card[data-pos="2"] {
-        transform: translate3d(292px, 34px, 0) rotate(12deg) scale(0.86);
-        z-index: 5;
-    }
-
-    .sp-fan-stage.is-spotlight .sp-card[data-pos="0"] {
-        transform: translate3d(0, -16px, 0) rotate(0deg) scale(1.11);
-        z-index: 30;
-        filter: blur(0) brightness(1);
-        opacity: 1;
-        border-color: rgba(0, 135, 90, 0.52);
-        box-shadow: 0 36px 76px -18px rgba(6, 52, 32, 0.36);
-    }
-
-    .sp-fan-stage.is-spotlight .sp-card:not([data-pos="0"]) {
-        filter: blur(7px) brightness(0.86) saturate(0.82);
-        opacity: 0.72;
-    }
-
-    .sp-card__badge {
-        display: inline-block;
-        font-family: 'Manrope', sans-serif;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #0d7a4e;
-        background: rgba(0, 135, 90, 0.09);
-        padding: 5px 11px;
-        border-radius: 999px;
-    }
-
-    .sp-card__logo-wrap {
+    .sp-acc-logo-wrap {
         flex: 1;
         display: flex;
         align-items: center;
         justify-content: center;
         width: 100%;
-        padding: 14px 6px;
+        padding: 8px;
     }
 
-    .sp-card__logo {
-        max-width: 82%;
-        max-height: 86px;
+    .sp-acc-logo {
+        max-width: 88%;
+        max-height: 62px;
         width: auto;
         height: auto;
         object-fit: contain;
         pointer-events: none;
         display: block;
+        filter: grayscale(100%) opacity(0.36);
+        transform: scale(0.84);
+        transition: filter 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.45s ease;
     }
 
-    .sp-card__meta {
-        width: 100%;
-        text-align: center;
-        border-top: 1px solid #e4efe8;
-        padding-top: 12px;
+    .sp-acc-item.is-active .sp-acc-logo {
+        max-height: 108px;
+        filter: grayscale(0%) opacity(1) drop-shadow(0 14px 26px rgba(6, 52, 32, 0.12));
+        transform: scale(1.06);
     }
 
-    .sp-card__name {
-        display: block;
-        font-family: 'Manrope', sans-serif;
-        font-size: 14.5px;
-        font-weight: 800;
-        color: #0b2419;
-        line-height: 1.25;
-    }
-
-    .sp-card__sub {
-        display: block;
-        font-family: 'Manrope', sans-serif;
-        font-size: 11.5px;
-        font-weight: 500;
-        color: #5b6e65;
-        margin-top: 3px;
-    }
-
-    @media (max-width: 991px) {
+    @media (max-width: 767px) {
         .sponsor-fan-section {
-            padding: 68px 18px 60px;
+            padding: 64px 18px 56px;
         }
 
-        .sp-fan-stage {
-            height: 340px;
+        .sp-acc-track {
+            flex-direction: column;
+            height: auto;
+            gap: 8px;
         }
 
-        .sp-card {
-            width: 184px;
-            height: 262px;
-            margin-left: -92px;
-            margin-top: -131px;
-            padding: 20px 16px 18px;
+        .sp-acc-item {
+            flex: none;
+            width: 100%;
+            height: 64px;
+            padding: 10px 14px;
+            transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .sp-card[data-pos="-1"] {
-            transform: translate3d(-118px, 8px, 0) rotate(-6deg) scale(0.94);
+        .sp-acc-item.is-active {
+            flex: none;
+            height: 112px;
         }
 
-        .sp-card[data-pos="1"] {
-            transform: translate3d(118px, 8px, 0) rotate(6deg) scale(0.94);
+        .sp-acc-logo {
+            max-height: 40px;
         }
 
-        .sp-card[data-pos="-2"] {
-            transform: translate3d(-218px, 26px, 0) rotate(-12deg) scale(0.86);
-        }
-
-        .sp-card[data-pos="2"] {
-            transform: translate3d(218px, 26px, 0) rotate(12deg) scale(0.86);
-        }
-
-        .sp-card__logo {
-            max-height: 68px;
-        }
-    }
-
-    @media (max-width: 575px) {
-        .sp-fan-stage {
-            height: 290px;
-        }
-
-        .sp-card {
-            width: 148px;
-            height: 214px;
-            margin-left: -74px;
-            margin-top: -107px;
-            border-radius: 18px;
-            padding: 14px 12px;
-        }
-
-        .sp-card[data-pos="-1"] {
-            transform: translate3d(-78px, 6px, 0) rotate(-6deg) scale(0.92);
-        }
-
-        .sp-card[data-pos="1"] {
-            transform: translate3d(78px, 6px, 0) rotate(6deg) scale(0.92);
-        }
-
-        .sp-card[data-pos="-2"] {
-            transform: translate3d(-140px, 20px, 0) rotate(-12deg) scale(0.84);
-        }
-
-        .sp-card[data-pos="2"] {
-            transform: translate3d(140px, 20px, 0) rotate(12deg) scale(0.84);
-        }
-
-        .sp-card__badge {
-            font-size: 8.5px;
-            padding: 3px 8px;
-        }
-
-        .sp-card__logo-wrap {
-            padding: 8px 4px;
-        }
-
-        .sp-card__logo {
-            max-height: 48px;
-        }
-
-        .sp-card__name {
-            font-size: 12px;
-        }
-
-        .sp-card__sub {
-            display: none;
+        .sp-acc-item.is-active .sp-acc-logo {
+            max-height: 64px;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .sp-card {
+        .sp-acc-item,
+        .sp-acc-logo {
             transition: none !important;
         }
     }
@@ -2585,28 +2448,18 @@
     <div class="sponsor-fan__wrap">
         <div class="sponsor-fan__head">
             <span class="sponsor-fan__kicker">Didukung Oleh</span>
-            <h2 class="sponsor-fan__title">SPONSOR AKTIVITAS</h2>
+            <h2 class="sponsor-fan__title">Sponsor Kami</h2>
         </div>
 
-        <div class="sp-fan-stage" id="sponsorFanStage">
-            <svg class="sp-fan-blob" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M96 226C52 168 74 88 154 62C232 37 292 14 376 26C474 40 564 96 576 180C588 262 508 328 408 334C308 340 232 332 162 292C126 271 114 250 96 226Z" fill="#e8efe9"/>
-            </svg>
-
+        <div class="sp-acc-track" id="sponsorAccordion">
             @foreach($sponsorItems as $sIdx => $sp)
-                <div class="sp-card"
+                <div class="sp-acc-item {{ $sIdx === 0 ? 'is-active' : '' }}"
                      data-sp-idx="{{ $sIdx }}"
-                     data-pos="{{ $sIdx - 2 }}"
                      tabindex="0"
                      role="button"
                      aria-label="Sponsor {{ $sp['name'] }}">
-                    <span class="sp-card__badge">{{ $sp['badge'] }}</span>
-                    <div class="sp-card__logo-wrap">
-                        <img class="sp-card__logo" src="{{ $sp['logo'] }}" alt="Logo {{ $sp['name'] }}" loading="lazy" draggable="false"/>
-                    </div>
-                    <div class="sp-card__meta">
-                        <span class="sp-card__name">{{ $sp['name'] }}</span>
-                        <span class="sp-card__sub">{{ $sp['sub'] }}</span>
+                    <div class="sp-acc-logo-wrap">
+                        <img class="sp-acc-logo" src="{{ $sp['logo'] }}" alt="Logo {{ $sp['name'] }}" loading="lazy" draggable="false"/>
                     </div>
                 </div>
             @endforeach
@@ -3270,70 +3123,101 @@
     }
 })();
 
-/* ====== Sponsor Fan Showcase: Hover Otomatis ke Tengah & Blur Kartu Latar ====== */
+/* ====== Sponsor Expanding Accordion: Autoplay + Pause-on-Hover ====== */
 (function () {
-    var stage = document.getElementById('sponsorFanStage');
-    if (!stage) return;
+    var track = document.getElementById('sponsorAccordion');
+    if (!track) return;
 
-    var cards = Array.prototype.slice.call(stage.querySelectorAll('.sp-card'));
-    var count = cards.length;
+    var items = Array.prototype.slice.call(track.querySelectorAll('.sp-acc-item'));
+    var count = items.length;
     if (!count) return;
 
-    var activeIdx = Math.floor(count / 2);
-    var lockedUntil = 0;
+    var activeIdx = 0;
+    var timer = null;
+    var isPaused = false;
+    var isInView = true;
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function applyPositions() {
-        var half = Math.floor(count / 2);
-        cards.forEach(function (card, i) {
-            var rel = (i - activeIdx + count) % count;
-            if (rel > half) {
-                rel -= count;
-            }
-            card.setAttribute('data-pos', String(rel));
+    function setActive(idx) {
+        activeIdx = (idx + count) % count;
+        items.forEach(function (item, i) {
+            item.classList.toggle('is-active', i === activeIdx);
         });
     }
 
-    function promote(idx, spotlight) {
-        if (idx !== activeIdx) {
-            activeIdx = idx;
-            lockedUntil = Date.now() + 420;
-            applyPositions();
-        }
-        if (spotlight) {
-            stage.classList.add('is-spotlight');
+    function stopAutoplay() {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
         }
     }
 
-    cards.forEach(function (card, idx) {
-        card.addEventListener('pointerenter', function (e) {
+    function startAutoplay() {
+        stopAutoplay();
+        if (prefersReduced || isPaused || !isInView) return;
+        timer = setInterval(function () {
+            setActive(activeIdx + 1);
+        }, 3600);
+    }
+
+    items.forEach(function (item, idx) {
+        item.addEventListener('pointerenter', function (e) {
             if (e.pointerType === 'touch') return;
-            if (idx === activeIdx) {
-                stage.classList.add('is-spotlight');
-            } else if (Date.now() >= lockedUntil) {
-                promote(idx, true);
-            }
+            setActive(idx);
         });
 
-        card.addEventListener('click', function () {
-            promote(idx, true);
+        item.addEventListener('click', function () {
+            setActive(idx);
         });
 
-        card.addEventListener('focus', function () {
-            promote(idx, true);
+        item.addEventListener('focus', function () {
+            setActive(idx);
         });
     });
 
-    stage.addEventListener('pointerleave', function () {
-        stage.classList.remove('is-spotlight');
+    track.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'touch') return;
+        isPaused = true;
+        track.classList.add('is-paused');
+        stopAutoplay();
     });
 
-    stage.addEventListener('focusout', function (e) {
-        if (!e.relatedTarget || !stage.contains(e.relatedTarget)) {
-            stage.classList.remove('is-spotlight');
+    track.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'touch') return;
+        isPaused = false;
+        track.classList.remove('is-paused');
+        startAutoplay();
+    });
+
+    track.addEventListener('focusin', function () {
+        isPaused = true;
+        track.classList.add('is-paused');
+        stopAutoplay();
+    });
+
+    track.addEventListener('focusout', function (e) {
+        if (!e.relatedTarget || !track.contains(e.relatedTarget)) {
+            isPaused = false;
+            track.classList.remove('is-paused');
+            startAutoplay();
         }
     });
 
-    applyPositions();
+    if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                isInView = entry.isIntersecting;
+                if (isInView) {
+                    startAutoplay();
+                } else {
+                    stopAutoplay();
+                }
+            });
+        }, { threshold: 0.2 });
+        obs.observe(track);
+    } else {
+        startAutoplay();
+    }
 })();
 </script>
 @endpush
