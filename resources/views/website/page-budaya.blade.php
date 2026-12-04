@@ -1334,6 +1334,291 @@
         }
     }
 
+    /* ================= Sponsor Aktivitas (5-Card Fanned Spotlight) ================= */
+    .sponsor-fan-section {
+        position: relative;
+        z-index: 25;
+        background: #ffffff;
+        padding: 88px 24px 76px;
+        overflow: hidden;
+    }
+
+    .sponsor-fan__wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+    }
+
+    .sponsor-fan__head {
+        position: relative;
+        z-index: 4;
+        margin-bottom: 26px;
+    }
+
+    .sponsor-fan__kicker {
+        display: block;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-style: italic;
+        font-size: clamp(20px, 2.2vw, 28px);
+        font-weight: 500;
+        color: #164e36;
+        line-height: 1.2;
+        margin-bottom: 4px;
+    }
+
+    .sponsor-fan__title {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(28px, 3.4vw, 44px);
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #0b2419;
+        line-height: 1.12;
+    }
+
+    .sp-fan-stage {
+        position: relative;
+        width: min(920px, 100%);
+        height: 400px;
+        margin: 0 auto;
+    }
+
+    .sp-fan-blob {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        transform: translate(-50%, -50%);
+        width: min(620px, 92%);
+        height: auto;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .sp-card {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 224px;
+        height: 312px;
+        margin-left: -112px;
+        margin-top: -156px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, #ffffff 0%, #f4faf6 100%);
+        border: 1.5px solid #dcebe2;
+        box-shadow: 0 20px 46px -20px rgba(6, 48, 30, 0.24);
+        padding: 26px 22px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        will-change: transform, filter, opacity;
+        transition:
+            transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+            filter 0.38s ease,
+            opacity 0.38s ease,
+            box-shadow 0.38s ease,
+            border-color 0.32s ease;
+        user-select: none;
+        outline: none;
+    }
+
+    .sp-card[data-pos="0"] {
+        transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.04);
+        z-index: 15;
+        border-color: rgba(0, 135, 90, 0.32);
+        box-shadow: 0 26px 56px -20px rgba(6, 52, 32, 0.30);
+    }
+
+    .sp-card[data-pos="-1"] {
+        transform: translate3d(-156px, 10px, 0) rotate(-6deg) scale(0.94);
+        z-index: 10;
+    }
+
+    .sp-card[data-pos="1"] {
+        transform: translate3d(156px, 10px, 0) rotate(6deg) scale(0.94);
+        z-index: 10;
+    }
+
+    .sp-card[data-pos="-2"] {
+        transform: translate3d(-292px, 34px, 0) rotate(-12deg) scale(0.86);
+        z-index: 5;
+    }
+
+    .sp-card[data-pos="2"] {
+        transform: translate3d(292px, 34px, 0) rotate(12deg) scale(0.86);
+        z-index: 5;
+    }
+
+    .sp-fan-stage.is-spotlight .sp-card[data-pos="0"] {
+        transform: translate3d(0, -16px, 0) rotate(0deg) scale(1.11);
+        z-index: 30;
+        filter: blur(0) brightness(1);
+        opacity: 1;
+        border-color: rgba(0, 135, 90, 0.52);
+        box-shadow: 0 36px 76px -18px rgba(6, 52, 32, 0.36);
+    }
+
+    .sp-fan-stage.is-spotlight .sp-card:not([data-pos="0"]) {
+        filter: blur(7px) brightness(0.86) saturate(0.82);
+        opacity: 0.72;
+    }
+
+    .sp-card__badge {
+        display: inline-block;
+        font-family: 'Manrope', sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #0d7a4e;
+        background: rgba(0, 135, 90, 0.09);
+        padding: 5px 11px;
+        border-radius: 999px;
+    }
+
+    .sp-card__logo-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 14px 6px;
+    }
+
+    .sp-card__logo {
+        max-width: 82%;
+        max-height: 86px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        pointer-events: none;
+        display: block;
+    }
+
+    .sp-card__meta {
+        width: 100%;
+        text-align: center;
+        border-top: 1px solid #e4efe8;
+        padding-top: 12px;
+    }
+
+    .sp-card__name {
+        display: block;
+        font-family: 'Manrope', sans-serif;
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #0b2419;
+        line-height: 1.25;
+    }
+
+    .sp-card__sub {
+        display: block;
+        font-family: 'Manrope', sans-serif;
+        font-size: 11.5px;
+        font-weight: 500;
+        color: #5b6e65;
+        margin-top: 3px;
+    }
+
+    @media (max-width: 991px) {
+        .sponsor-fan-section {
+            padding: 68px 18px 60px;
+        }
+
+        .sp-fan-stage {
+            height: 340px;
+        }
+
+        .sp-card {
+            width: 184px;
+            height: 262px;
+            margin-left: -92px;
+            margin-top: -131px;
+            padding: 20px 16px 18px;
+        }
+
+        .sp-card[data-pos="-1"] {
+            transform: translate3d(-118px, 8px, 0) rotate(-6deg) scale(0.94);
+        }
+
+        .sp-card[data-pos="1"] {
+            transform: translate3d(118px, 8px, 0) rotate(6deg) scale(0.94);
+        }
+
+        .sp-card[data-pos="-2"] {
+            transform: translate3d(-218px, 26px, 0) rotate(-12deg) scale(0.86);
+        }
+
+        .sp-card[data-pos="2"] {
+            transform: translate3d(218px, 26px, 0) rotate(12deg) scale(0.86);
+        }
+
+        .sp-card__logo {
+            max-height: 68px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .sp-fan-stage {
+            height: 290px;
+        }
+
+        .sp-card {
+            width: 148px;
+            height: 214px;
+            margin-left: -74px;
+            margin-top: -107px;
+            border-radius: 18px;
+            padding: 14px 12px;
+        }
+
+        .sp-card[data-pos="-1"] {
+            transform: translate3d(-78px, 6px, 0) rotate(-6deg) scale(0.92);
+        }
+
+        .sp-card[data-pos="1"] {
+            transform: translate3d(78px, 6px, 0) rotate(6deg) scale(0.92);
+        }
+
+        .sp-card[data-pos="-2"] {
+            transform: translate3d(-140px, 20px, 0) rotate(-12deg) scale(0.84);
+        }
+
+        .sp-card[data-pos="2"] {
+            transform: translate3d(140px, 20px, 0) rotate(12deg) scale(0.84);
+        }
+
+        .sp-card__badge {
+            font-size: 8.5px;
+            padding: 3px 8px;
+        }
+
+        .sp-card__logo-wrap {
+            padding: 8px 4px;
+        }
+
+        .sp-card__logo {
+            max-height: 48px;
+        }
+
+        .sp-card__name {
+            font-size: 12px;
+        }
+
+        .sp-card__sub {
+            display: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sp-card {
+            transition: none !important;
+        }
+    }
+
     /* ================= CTA Kolaborasi (Editorial Halftone Hands) ================= */
     .program-cta-section {
         position: relative;
@@ -1719,8 +2004,8 @@
     .faq-folder__tab {
         width: 86px;
         height: 14px;
-        background: #cbeed9;
-        border: 1.5px solid #7bc4a0;
+        background: rgba(51, 177, 95, 1);
+        border: 1.5px solid rgba(28, 128, 63, 1);
         border-bottom: none;
         border-radius: 10px 10px 0 0;
         margin-left: 1px;
@@ -1728,8 +2013,8 @@
 
     .faq-folder__shell {
         position: relative;
-        background: #d8f3e3;
-        border: 1.5px solid #7bc4a0;
+        background: rgba(44, 160, 84, 1);
+        border: 1.5px solid rgba(28, 128, 63, 1);
         border-radius: 0 14px 14px 14px;
         padding: 10px 0 0;
     }
@@ -1754,7 +2039,7 @@
 
     .faq-folder__paper {
         background: #ffffff;
-        border: 1.5px solid #7bc4a0;
+        border: 1.5px solid rgba(28, 128, 63, 1);
         border-bottom: none;
         border-radius: 10px 10px 0 0;
         min-height: 12px;
@@ -1779,28 +2064,28 @@
         justify-content: space-between;
         gap: 16px;
         padding: 20px 24px;
-        background: #e3f6ec;
+        background: rgba(51, 177, 95, 1);
         border: none;
-        border-top: 1.5px solid #7bc4a0;
+        border-top: 1.5px solid rgba(28, 128, 63, 1);
         border-radius: 12px;
         font-family: 'Manrope', sans-serif;
         font-size: 15.5px;
         font-weight: 700;
-        color: #0b3d2a;
+        color: #ffffff;
         text-align: left;
         cursor: pointer;
         transition: background 0.22s ease;
     }
 
     .faq-folder__front:hover {
-        background: #d0f0df;
+        background: rgba(64, 192, 108, 1);
     }
 
     .faq-folder__plus {
         flex-shrink: 0;
         font-size: 20px;
         line-height: 1;
-        color: #0d7a4e;
+        color: #ffffff;
         transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -2256,6 +2541,74 @@
                         <img src="{{ $tItem['img'] }}" alt="{{ $tItem['title'] }}" loading="lazy"/>
                     </div>
                 </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- ====== Sponsor Aktivitas (5-Card Fanned Spotlight) ====== -->
+@php
+    $sponsorItems = [
+        [
+            'name'  => 'Bank Syariah Indonesia',
+            'badge' => 'MITRA SYARIAH',
+            'sub'   => 'Dukungan Perbankan Syariah',
+            'logo'  => asset('images/payment/bsi.png'),
+        ],
+        [
+            'name'  => 'Bank Muamalat',
+            'badge' => 'SPONSOR UTAMA',
+            'sub'   => 'Mitra Penghimpunan ZIS',
+            'logo'  => asset('images/payment/muamalat.png'),
+        ],
+        [
+            'name'  => 'Bank Mandiri',
+            'badge' => 'MITRA KOLABORASI',
+            'sub'   => 'Sponsor Aktivitas Program',
+            'logo'  => asset('images/payment/Mandiri.svg'),
+        ],
+        [
+            'name'  => 'Bank BCA',
+            'badge' => 'MITRA PENYALURAN',
+            'sub'   => 'Dukungan Layanan Donasi',
+            'logo'  => asset('images/payment/bca.png'),
+        ],
+        [
+            'name'  => 'Bank BNI',
+            'badge' => 'MITRA KEBAIKAN',
+            'sub'   => 'Sinergi Program Sosial',
+            'logo'  => asset('images/payment/bni.png'),
+        ],
+    ];
+@endphp
+<section class="sponsor-fan-section" id="sponsor">
+    <div class="sponsor-fan__wrap">
+        <div class="sponsor-fan__head">
+            <span class="sponsor-fan__kicker">Didukung Oleh</span>
+            <h2 class="sponsor-fan__title">SPONSOR AKTIVITAS</h2>
+        </div>
+
+        <div class="sp-fan-stage" id="sponsorFanStage">
+            <svg class="sp-fan-blob" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M96 226C52 168 74 88 154 62C232 37 292 14 376 26C474 40 564 96 576 180C588 262 508 328 408 334C308 340 232 332 162 292C126 271 114 250 96 226Z" fill="#e8efe9"/>
+            </svg>
+
+            @foreach($sponsorItems as $sIdx => $sp)
+                <div class="sp-card"
+                     data-sp-idx="{{ $sIdx }}"
+                     data-pos="{{ $sIdx - 2 }}"
+                     tabindex="0"
+                     role="button"
+                     aria-label="Sponsor {{ $sp['name'] }}">
+                    <span class="sp-card__badge">{{ $sp['badge'] }}</span>
+                    <div class="sp-card__logo-wrap">
+                        <img class="sp-card__logo" src="{{ $sp['logo'] }}" alt="Logo {{ $sp['name'] }}" loading="lazy" draggable="false"/>
+                    </div>
+                    <div class="sp-card__meta">
+                        <span class="sp-card__name">{{ $sp['name'] }}</span>
+                        <span class="sp-card__sub">{{ $sp['sub'] }}</span>
+                    </div>
+                </div>
             @endforeach
         </div>
     </div>
@@ -2915,6 +3268,72 @@
     } else {
         runCounters();
     }
+})();
+
+/* ====== Sponsor Fan Showcase: Hover Otomatis ke Tengah & Blur Kartu Latar ====== */
+(function () {
+    var stage = document.getElementById('sponsorFanStage');
+    if (!stage) return;
+
+    var cards = Array.prototype.slice.call(stage.querySelectorAll('.sp-card'));
+    var count = cards.length;
+    if (!count) return;
+
+    var activeIdx = Math.floor(count / 2);
+    var lockedUntil = 0;
+
+    function applyPositions() {
+        var half = Math.floor(count / 2);
+        cards.forEach(function (card, i) {
+            var rel = (i - activeIdx + count) % count;
+            if (rel > half) {
+                rel -= count;
+            }
+            card.setAttribute('data-pos', String(rel));
+        });
+    }
+
+    function promote(idx, spotlight) {
+        if (idx !== activeIdx) {
+            activeIdx = idx;
+            lockedUntil = Date.now() + 420;
+            applyPositions();
+        }
+        if (spotlight) {
+            stage.classList.add('is-spotlight');
+        }
+    }
+
+    cards.forEach(function (card, idx) {
+        card.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'touch') return;
+            if (idx === activeIdx) {
+                stage.classList.add('is-spotlight');
+            } else if (Date.now() >= lockedUntil) {
+                promote(idx, true);
+            }
+        });
+
+        card.addEventListener('click', function () {
+            promote(idx, true);
+        });
+
+        card.addEventListener('focus', function () {
+            promote(idx, true);
+        });
+    });
+
+    stage.addEventListener('pointerleave', function () {
+        stage.classList.remove('is-spotlight');
+    });
+
+    stage.addEventListener('focusout', function (e) {
+        if (!e.relatedTarget || !stage.contains(e.relatedTarget)) {
+            stage.classList.remove('is-spotlight');
+        }
+    });
+
+    applyPositions();
 })();
 </script>
 @endpush
