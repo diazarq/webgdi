@@ -745,148 +745,140 @@
         }
     }
 
-    /* ================= Statistik (Modern Architectural Impact Cards) ================= */
+    /* ================= Statistik (Opsi B: Centered Editorial Heading) ================= */
     .stat-showcase {
         position: relative;
-        padding: 88px 0 92px;
-        background: linear-gradient(180deg, #ffffff 0%, #f4f9f6 52%, #ffffff 100%);
+        padding: 88px 0 96px;
+        background: #f6f7f6;
         overflow: hidden;
     }
 
     .stat-showcase__container {
-        max-width: 1140px;
+        max-width: 1180px;
         margin: 0 auto;
         padding: 0 24px;
+        position: relative;
     }
 
-    .stat-showcase__header {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 28px;
+    .stat-showcase__head {
+        text-align: center;
         margin-bottom: 44px;
-    }
-
-    .stat-showcase__header-left {
-        max-width: 560px;
     }
 
     .stat-showcase__title {
         margin: 0;
         font-family: 'Manrope', sans-serif;
-        font-size: clamp(28px, 3.2vw, 38px);
-        font-weight: 800;
-        line-height: 1.18;
+        font-size: clamp(28px, 3.2vw, 40px);
+        font-weight: 700;
+        line-height: 1.2;
         letter-spacing: -0.025em;
-        color: #0e2c1f;
+        color: #0b2b1e;
     }
 
-    .stat-showcase__subtitle {
-        margin: 0;
-        max-width: 400px;
-        font-family: 'Manrope', sans-serif;
-        font-size: 14.5px;
-        line-height: 1.68;
-        color: #5a6b63;
+    .stat-showcase__title-accent {
+        font-family: 'Handflair', Georgia, serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(58px, 6.2vw, 80px);
+        line-height: 0.9;
+        margin-left: -18px;
+        color: #fd7f4b;
+        display: inline-block;
     }
 
     .stat-showcase__grid {
+        position: relative;
+        z-index: 2;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 22px;
+        gap: 18px;
     }
 
     .stat-card {
         position: relative;
         overflow: hidden;
-        min-height: 168px;
+        min-height: 295px;
         background: #ffffff;
-        border: 1px solid rgba(14, 60, 41, 0.09);
-        border-radius: 22px;
-        padding: 30px 26px 28px;
-        box-shadow:
-            0 14px 36px -16px rgba(10, 48, 32, 0.09),
-            0 2px 6px rgba(10, 48, 32, 0.03);
+        border: 1px solid rgba(15, 23, 42, 0.04);
+        border-radius: 14px;
+        padding: 24px 24px 28px;
+        box-shadow: 0 12px 32px -18px rgba(15, 42, 30, 0.12);
         display: flex;
         flex-direction: column;
-        justify-content: flex-end;
+        justify-content: space-between;
         transition:
             transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-            box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 0.35s ease;
+            box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-card::after {
+        content: "";
+        position: absolute;
+        left: -12%;
+        right: -12%;
+        bottom: -28px;
+        height: 112px;
+        border-radius: 50%;
+        background: var(--stat-glow, rgba(110, 231, 183, 0.62));
+        filter: blur(26px);
+        pointer-events: none;
+        z-index: 0;
+        transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
     .stat-card:hover {
         transform: translateY(-6px);
-        border-color: rgba(13, 122, 78, 0.28);
-        box-shadow:
-            0 24px 48px -18px rgba(10, 58, 38, 0.16),
-            0 4px 12px rgba(10, 58, 38, 0.05);
+        box-shadow: 0 24px 44px -18px rgba(15, 42, 30, 0.18);
     }
 
-    /* Watermark Icon di Kanan Bawah (gaya sama dengan Jelajahi Kategori KabarLAZ) */
-    .stat-card__bg-icon {
-        position: absolute;
-        right: -12px;
-        bottom: -18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #00875A;
-        font-size: 136px;
-        line-height: 1;
-        opacity: 0.10;
-        pointer-events: none;
-        z-index: 1;
-        transform: rotate(-20deg);
-        transition: all 0.35s ease;
+    .stat-card:hover::after {
+        transform: translateY(-6px) scale(1.06);
     }
 
-    .stat-card__bg-icon iconify-icon,
-    .stat-card__bg-icon svg {
-        display: block;
-        width: 1em;
-        height: 1em;
-    }
+    .stat-card:nth-child(4n+1) { --stat-glow: rgba(110, 231, 183, 0.62); }
+    .stat-card:nth-child(4n+2) { --stat-glow: rgba(134, 239, 172, 0.68); }
+    .stat-card:nth-child(4n+3) { --stat-glow: rgba(253, 186, 116, 0.68); }
+    .stat-card:nth-child(4n+4) { --stat-glow: rgba(253, 224, 71, 0.54); }
 
-    .stat-card__bg-icon img {
-        width: 110px;
-        height: 110px;
-        object-fit: contain;
-    }
-
-    .stat-card:hover .stat-card__bg-icon {
-        opacity: 0.18;
-        transform: rotate(-6deg) scale(1.18);
+    .stat-card__index {
+        position: relative;
+        z-index: 2;
+        font-family: 'Manrope', sans-serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #3f4a45;
     }
 
     .stat-card__body {
         position: relative;
         z-index: 2;
+        margin-top: auto;
     }
 
     .stat-card__value {
         display: flex;
         align-items: baseline;
         gap: 2px;
-        font-family: 'Manrope', sans-serif;
-        font-size: clamp(34px, 3.4vw, 44px);
-        font-weight: 800;
-        line-height: 1.08;
-        letter-spacing: -0.03em;
-        color: #0b2b1e;
+        font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(46px, 4.4vw, 62px);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        color: #111827;
         font-variant-numeric: tabular-nums;
     }
 
     .stat-card__suffix {
-        color: #fd7f4b;
-        font-weight: 800;
+        color: #111827;
+        font-weight: 400;
     }
 
     .stat-card__infinity-svg {
-        width: 48px;
-        height: 26px;
-        stroke: #0b2b1e;
+        width: 54px;
+        height: 28px;
+        stroke: #111827;
         display: inline-block;
         vertical-align: middle;
     }
@@ -903,14 +895,12 @@
 
     .stat-card__label {
         display: block;
-        margin-top: 5px;
+        margin-top: 8px;
         font-family: 'Manrope', sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #4f6259;
-        line-height: 1.45;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: #1f2937;
+        line-height: 1.4;
     }
 
     /* ================= Manfaat (Editorial Showcase) ================= */
@@ -1331,6 +1321,472 @@
             height: 100%;
             object-fit: cover;
             display: block;
+        }
+    }
+
+    /* ================= Kisah Penerima Manfaat (Arched Wall -> Spotlight Detail) ================= */
+    .ptesti-section {
+        position: relative;
+        z-index: 25;
+        background: #ffffff;
+        padding: 92px 24px 76px;
+        overflow: hidden;
+    }
+
+    .ptesti-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .ptesti-stage {
+        position: relative;
+        min-height: 400px;
+    }
+
+    .ptesti-wall {
+        position: relative;
+        transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        transform-origin: center center;
+    }
+
+    .ptesti-stage.is-detail-open .ptesti-wall {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: scale(0.94);
+        pointer-events: none;
+        visibility: hidden;
+    }
+
+    .ptesti-arch-grid {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 22px;
+        padding: 28px 8px 18px;
+        perspective: 1100px;
+        flex-wrap: wrap;
+    }
+
+    .ptesti-tile {
+        position: relative;
+        width: 176px;
+        height: 222px;
+        border: 0;
+        padding: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        cursor: pointer;
+        background: #eef4f0;
+        box-shadow: 0 18px 36px -18px rgba(15, 45, 29, 0.25);
+        transform: translateY(var(--arch-y, 0px)) translateZ(0);
+        transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 0.35s ease;
+        outline: none;
+    }
+
+    .ptesti-tile::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(16, 42, 28, 0.02) 45%, rgba(16, 42, 28, 0.72) 100%);
+        opacity: 0.72;
+        transition: opacity 0.35s ease;
+        z-index: 1;
+    }
+
+    .ptesti-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ptesti-tile__cap {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 2;
+        text-align: left;
+        color: #ffffff;
+        transition: transform 0.35s ease;
+    }
+
+    .ptesti-tile__prog {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #9de8b8;
+        margin-bottom: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .ptesti-tile__name {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #ffffff;
+    }
+
+    .ptesti-tile:hover,
+    .ptesti-tile:focus-visible {
+        transform: translateY(calc(var(--arch-y, 0px) - 10px)) rotateY(-10deg) scale(1.05);
+        box-shadow: 0 26px 48px -16px rgba(17, 74, 41, 0.34);
+        z-index: 5;
+    }
+
+    .ptesti-tile:hover img,
+    .ptesti-tile:focus-visible img {
+        transform: scale(1.07);
+    }
+
+    .ptesti-tile:hover::before,
+    .ptesti-tile:focus-visible::before {
+        opacity: 0.9;
+    }
+
+    .ptesti-arch-grid:hover .ptesti-tile:not(:hover):not(:focus-visible) {
+        filter: saturate(0.82);
+    }
+
+    .ptesti-wall__center {
+        max-width: 660px;
+        margin: 0 auto 42px;
+        text-align: center;
+        position: relative;
+        z-index: 3;
+    }
+
+    .ptesti-title {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(28px, 3.2vw, 40px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        color: #0b2b1e;
+        margin: 0;
+    }
+
+    .ptesti-title__accent {
+        font-family: 'Handflair', Georgia, serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(58px, 6.2vw, 80px);
+        line-height: 0.9;
+        margin-left: -18px;
+        color: #fd7f4b;
+        display: inline-block;
+    }
+
+    /* -------- Detail View (Image 2: No borders/lines + Circular Animated Photo) -------- */
+    .ptesti-detail {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+        pointer-events: none;
+        visibility: hidden;
+        transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ptesti-stage.is-detail-open .ptesti-detail {
+        position: relative;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+        visibility: visible;
+    }
+
+    .ptesti-detail__topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 34px;
+        flex-wrap: wrap;
+    }
+
+    .ptesti-back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: 0;
+        background: #f1f6f2;
+        color: #166534;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.24s ease, transform 0.24s ease;
+    }
+
+    .ptesti-back-btn:hover,
+    .ptesti-back-btn:focus-visible {
+        background: #dcfce7;
+        transform: translateX(-2px);
+        outline: none;
+    }
+
+    .ptesti-nav-btns {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .ptesti-nav-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 0;
+        background: #f3f4f6;
+        color: #1f2937;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.24s ease, color 0.24s ease, transform 0.24s ease;
+    }
+
+    .ptesti-nav-btn:hover,
+    .ptesti-nav-btn:focus-visible {
+        background: #15803d;
+        color: #ffffff;
+        transform: scale(1.06);
+        outline: none;
+    }
+
+    .ptesti-detail__grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+        gap: 48px;
+        align-items: center;
+        background: linear-gradient(135deg, #f8fbf9 0%, #ffffff 100%);
+        border-radius: 28px;
+        padding: 44px 48px;
+    }
+
+    .ptesti-detail__prog-title {
+        margin: 0 0 16px;
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(19px, 2vw, 24px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #0b2b1e;
+        line-height: 1.25;
+    }
+
+    .ptesti-detail__quote {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: clamp(20px, 2.35vw, 29px);
+        font-weight: 500;
+        line-height: 1.48;
+        letter-spacing: -0.015em;
+        color: #17211b;
+        margin: 0 0 32px;
+        transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .ptesti-detail__meta-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .ptesti-detail__name {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #111827;
+        margin: 0 0 4px;
+    }
+
+    .ptesti-detail__role {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #6b7280;
+        margin: 0;
+    }
+
+    .ptesti-detail__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        color: #15803d;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: #ecfdf3;
+        transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .ptesti-detail__link:hover,
+    .ptesti-detail__link:focus-visible {
+        background: #dcfce7;
+        color: #166534;
+        transform: translateX(3px);
+    }
+
+    .ptesti-detail__visual {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .ptesti-detail__orbit {
+        position: relative;
+        width: 268px;
+        height: 268px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: ptestiFloat 6s ease-in-out infinite;
+    }
+
+    .ptesti-detail__photo-wrap {
+        position: relative;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 24px 48px -18px rgba(17, 74, 41, 0.32);
+        background: #e5efe8;
+    }
+
+    .ptesti-detail__photo {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .ptesti-detail.is-switching .ptesti-detail__photo {
+        opacity: 0.35;
+        transform: scale(0.92);
+    }
+
+    .ptesti-detail.is-switching .ptesti-detail__quote {
+        opacity: 0.4;
+        transform: translateY(6px);
+    }
+
+    .ptesti-thumbs {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 26px;
+        flex-wrap: wrap;
+    }
+
+    .ptesti-thumb {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 14px 6px 6px;
+        border-radius: 999px;
+        border: 0;
+        background: #f3f6f4;
+        color: #374151;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .ptesti-thumb img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center top;
+    }
+
+    .ptesti-thumb.is-active,
+    .ptesti-thumb:hover {
+        background: #15803d;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    @keyframes ptestiFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 991px) {
+        .ptesti-tile {
+            width: 146px;
+            height: 188px;
+        }
+        .ptesti-title__accent {
+            margin-left: -10px;
+        }
+        .ptesti-detail__grid {
+            grid-template-columns: 1fr;
+            padding: 32px 26px;
+            gap: 32px;
+            text-align: left;
+        }
+        .ptesti-detail__visual {
+            order: -1;
+        }
+        .ptesti-detail__orbit {
+            width: 210px;
+            height: 210px;
+        }
+        .ptesti-detail__photo-wrap {
+            width: 186px;
+            height: 186px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .ptesti-section {
+            padding: 64px 16px 56px;
+        }
+        .ptesti-arch-grid {
+            gap: 12px;
+        }
+        .ptesti-tile {
+            width: 112px;
+            height: 148px;
+            border-radius: 14px;
+            --arch-y: 0px !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ptesti-detail__orbit {
+            animation: none;
+        }
+        .ptesti-tile,
+        .ptesti-wall,
+        .ptesti-detail {
+            transition: none;
         }
     }
 
@@ -1970,23 +2426,20 @@
 
     @media (max-width: 991px) {
         .stat-showcase {
-            padding: 68px 0 72px;
+            padding: 68px 0 76px;
         }
 
-        .stat-showcase__header {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 32px;
-        }
-
-        .stat-showcase__subtitle {
-            max-width: 540px;
+        .stat-showcase__title-accent {
+            margin-left: -10px;
         }
 
         .stat-showcase__grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 16px;
+        }
+
+        .stat-card {
+            min-height: 230px;
         }
 
         .budaya-manfaat {
@@ -1995,6 +2448,10 @@
     }
 
     @media (max-width: 575px) {
+        .stat-showcase {
+            padding: 56px 0 64px;
+        }
+
         .stat-showcase__container {
             padding: 0 18px;
         }
@@ -2005,7 +2462,8 @@
         }
 
         .stat-card {
-            padding: 24px 22px;
+            min-height: 200px;
+            padding: 20px 20px 24px;
         }
     }
 </style>
@@ -2130,62 +2588,17 @@
 
 <!-- ====== Statistik Program ====== -->
 @if($statistik->count())
-@php
-    $statSvgMap = [
-        'hand-heart' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 15 6 6"/><path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></svg>',
-        'mosque'     => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.8 2.2-5 4.6-5 7.5h10C17 7.6 14.8 5.2 12 3Z"/><path d="M12 2v1"/><path d="M5 10.5h14v9.5H5z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/><path d="M3 20h18"/><path d="M3 13.5v6.5"/><path d="M21 13.5v6.5"/><path d="M3 11.5v.01"/><path d="M21 11.5v.01"/></svg>',
-        'gift'       => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>',
-        'sprout'     => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>',
-        'heart'      => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
-        'book'       => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
-        'coins'      => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>',
-        'users'      => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-        'sparkles'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>',
-        'infinity'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>',
-    ];
- 
-    
-@endphp
-<section class="stat-showcase" id="statistik">
+<section class="stat-showcase" id="statistik" aria-label="Statistik Program {{ $pilar['title'] }}">
     <div class="stat-showcase__container">
-        <div class="stat-showcase__header">
-            <div class="stat-showcase__header-left">
-                <h2 class="stat-showcase__title">Statistik Program {{ $pilar['title'] }}</h2>
-            </div>
-            <p class="stat-showcase__subtitle">
-                Jejak kebermanfaatan yang dikelola secara amanah dan berkelanjutan bersama para wakif serta donatur.
-            </p>
+        <div class="stat-showcase__head">
+            <h2 class="stat-showcase__title">
+                Statistik Program <span class="stat-showcase__title-accent">{{ $pilar['title'] }}</span>
+            </h2>
         </div>
 
         <div class="stat-showcase__grid">
             @foreach($statistik as $idx => $stat)
                 @php
-                    $iconVal       = trim($stat->icon ?? '');
-                    $isImageIcon   = $iconVal !== '' && strpos($iconVal, '/') !== false;
-                    $isHtmlIcon    = strpos($iconVal, '<') !== false;
-                    $isIconifyIcon = $iconVal !== '' && strpos($iconVal, ':') !== false && !$isHtmlIcon;
-
-                    $resolvedKey = $emojiToKey[$iconVal] ?? null;
-                    if (!$resolvedKey) {
-                        $lblLower = strtolower($stat->label_judul ?? '');
-                        if (strpos($lblLower, 'wakif') !== false || strpos($lblLower, 'donatur') !== false) {
-                            $resolvedKey = 'hand-heart';
-                        } elseif (strpos($lblLower, 'program') !== false || strpos($lblLower, 'masjid') !== false) {
-                            $resolvedKey = 'mosque';
-                        } elseif (strpos($lblLower, 'salur') !== false || strpos($lblLower, 'paket') !== false || strpos($lblLower, 'sembako') !== false) {
-                            $resolvedKey = 'gift';
-                        } elseif (strpos($lblLower, 'pahala') !== false || strpos($lblLower, 'lanjut') !== false) {
-                            $resolvedKey = 'sprout';
-                        } elseif (strpos($lblLower, 'yatim') !== false || strpos($lblLower, 'penerima') !== false) {
-                            $resolvedKey = 'users';
-                        } elseif (strpos($lblLower, 'beasiswa') !== false || strpos($lblLower, 'pendidikan') !== false) {
-                            $resolvedKey = 'book';
-                        } else {
-                            $fallbackOrder = ['hand-heart', 'mosque', 'gift', 'sprout'];
-                            $resolvedKey = $fallbackOrder[$idx % count($fallbackOrder)];
-                        }
-                    }
-
                     $rawValue = trim((string) $stat->angka_nilai);
                     $hasNumber = preg_match('/^([^\d]*?)([\d.,]+)(.*)$/u', $rawValue, $numParts) === 1;
                     $prefix = $hasNumber ? $numParts[1] : '';
@@ -2196,17 +2609,7 @@
                     $isInfinity = !$hasNumber && ($rawValue === '∞' || stripos($rawValue, 'tak terhingga') !== false);
                 @endphp
                 <div class="stat-card" data-stat-card>
-                    <div class="stat-card__bg-icon" aria-hidden="true">
-                        @if($isImageIcon)
-                            <img src="{{ asset($iconVal) }}" alt="{{ $stat->label_judul }}"/>
-                        @elseif($isIconifyIcon)
-                            <iconify-icon icon="{{ $iconVal }}"></iconify-icon>
-                        @elseif($isHtmlIcon)
-                            {!! $iconVal !!}
-                        @else
-                            {!! $statSvgMap[$resolvedKey] !!}
-                        @endif
-                    </div>
+                    <span class="stat-card__index">{{ sprintf('{ %02d }', $idx + 1) }}</span>
 
                     <div class="stat-card__body">
                         <div class="stat-card__value" aria-label="{{ $rawValue }}">
@@ -2409,63 +2812,123 @@
     </div>
 </section>
 
-<!-- ====== Sponsor Aktivitas (5-Card Fanned Spotlight) ====== -->
+<!-- ====== Kisah Penerima Manfaat (Arched Wall -> Spotlight Detail) ====== -->
+@if(!empty($testimoniList))
 @php
-    $sponsorItems = [
-        [
-            'name'  => 'Bank Syariah Indonesia',
-            'badge' => 'MITRA SYARIAH',
-            'sub'   => 'Dukungan Perbankan Syariah',
-            'logo'  => asset('images/payment/bsi.png'),
-        ],
-        [
-            'name'  => 'Bank Muamalat',
-            'badge' => 'SPONSOR UTAMA',
-            'sub'   => 'Mitra Penghimpunan ZIS',
-            'logo'  => asset('images/payment/muamalat.png'),
-        ],
-        [
-            'name'  => 'Bank Mandiri',
-            'badge' => 'MITRA KOLABORASI',
-            'sub'   => 'Sponsor Aktivitas Program',
-            'logo'  => asset('images/payment/Mandiri.svg'),
-        ],
-        [
-            'name'  => 'Bank BCA',
-            'badge' => 'MITRA PENYALURAN',
-            'sub'   => 'Dukungan Layanan Donasi',
-            'logo'  => asset('images/payment/bca.png'),
-        ],
-        [
-            'name'  => 'Bank BNI',
-            'badge' => 'MITRA KEBAIKAN',
-            'sub'   => 'Sinergi Program Sosial',
-            'logo'  => asset('images/payment/bni.png'),
-        ],
-    ];
+    $tCount = count($testimoniList);
+    $firstTesti = $testimoniList[0];
+    $archOffsets = match ($tCount) {
+        5 => [-8, -26, 0, -26, -8],
+        4 => [-6, -24, -24, -6],
+        3 => [-18, 0, -18],
+        default => array_fill(0, $tCount, 0),
+    };
 @endphp
-<section class="sponsor-fan-section" id="sponsor">
-    <div class="sponsor-fan__wrap">
-        <div class="sponsor-fan__head">
-            <span class="sponsor-fan__kicker">Didukung Oleh</span>
-            <h2 class="sponsor-fan__title">Sponsor Kami</h2>
-        </div>
+<section class="ptesti-section" id="testimoni">
+    <div class="ptesti-wrap">
+        <div class="ptesti-stage" id="programTestimoniStage" data-total="{{ $tCount }}">
+            <!-- Stage 1: Arched Staggered Wall (Image 1) -->
+            <div class="ptesti-wall" id="ptestiWall">
+                <div class="ptesti-wall__center">
+                    <h2 class="ptesti-title">Kisah Penerima <span class="ptesti-title__accent">Manfaat</span></h2>
+                </div>
 
-        <div class="sp-acc-track" id="sponsorAccordion">
-            @foreach($sponsorItems as $sIdx => $sp)
-                <div class="sp-acc-item {{ $sIdx === 0 ? 'is-active' : '' }}"
-                     data-sp-idx="{{ $sIdx }}"
-                     tabindex="0"
-                     role="button"
-                     aria-label="Sponsor {{ $sp['name'] }}">
-                    <div class="sp-acc-logo-wrap">
-                        <img class="sp-acc-logo" src="{{ $sp['logo'] }}" alt="Logo {{ $sp['name'] }}" loading="lazy" draggable="false"/>
+                <div class="ptesti-arch-grid">
+                    @foreach($testimoniList as $tIdx => $tItem)
+                        <button type="button"
+                                class="ptesti-tile"
+                                style="--arch-y: {{ $archOffsets[$tIdx] ?? 0 }}px;"
+                                data-idx="{{ $tIdx }}"
+                                data-program="{{ $tItem['program_name'] }}"
+                                data-quote="{{ $tItem['quote'] }}"
+                                data-name="{{ $tItem['name'] }}"
+                                data-role="{{ $tItem['role'] }}"
+                                data-photo="{{ asset($tItem['photo']) }}"
+                                data-url="{{ $tItem['url'] }}"
+                                aria-label="Baca kisah {{ $tItem['name'] }} dari {{ $tItem['program_name'] }}">
+                            <img src="{{ asset($tItem['photo']) }}" alt="{{ $tItem['name'] }}" loading="lazy" draggable="false"/>
+                            <span class="ptesti-tile__cap">
+                                <span class="ptesti-tile__prog">{{ $tItem['program_name'] }}</span>
+                                <span class="ptesti-tile__name">{{ $tItem['name'] }}</span>
+                            </span>
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- Stage 2: Clean Spotlight Detail (Image 2: No lines + Circular Animated Photo) -->
+            <div class="ptesti-detail" id="ptestiDetail" aria-hidden="true">
+                <div class="ptesti-detail__topbar">
+                    <button type="button" class="ptesti-back-btn" id="ptestiBackBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Kembali ke Semua Kisah</span>
+                    </button>
+
+                    <div class="ptesti-nav-btns">
+                        <button type="button" class="ptesti-nav-btn" id="ptestiPrevBtn" aria-label="Kisah sebelumnya">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <button type="button" class="ptesti-nav-btn" id="ptestiNextBtn" aria-label="Kisah berikutnya">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
                     </div>
                 </div>
-            @endforeach
+
+                <div class="ptesti-detail__grid">
+                    <div>
+                        <h3 class="ptesti-detail__prog-title" id="ptestiDetailProg">{{ $firstTesti['program_name'] }}</h3>
+                        <blockquote class="ptesti-detail__quote" id="ptestiDetailQuote">
+                            &ldquo;{{ $firstTesti['quote'] }}&rdquo;
+                        </blockquote>
+                        <div class="ptesti-detail__meta-row">
+                            <div>
+                                <p class="ptesti-detail__name" id="ptestiDetailName">{{ $firstTesti['name'] }}</p>
+                                <p class="ptesti-detail__role" id="ptestiDetailRole">{{ $firstTesti['role'] }}</p>
+                            </div>
+                            <a href="{{ $firstTesti['url'] }}" class="ptesti-detail__link" id="ptestiDetailLink">
+                                <span>Lihat Program</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="ptesti-detail__visual">
+                        <div class="ptesti-detail__orbit">
+                            <div class="ptesti-detail__photo-wrap">
+                                <img src="{{ asset($firstTesti['photo']) }}"
+                                     alt="{{ $firstTesti['name'] }}"
+                                     class="ptesti-detail__photo"
+                                     id="ptestiDetailPhoto"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ptesti-thumbs" id="ptestiThumbs">
+                    @foreach($testimoniList as $tIdx => $tItem)
+                        <button type="button"
+                                class="ptesti-thumb {{ $tIdx === 0 ? 'is-active' : '' }}"
+                                data-idx="{{ $tIdx }}">
+                            <img src="{{ asset($tItem['photo']) }}" alt="{{ $tItem['name'] }}" loading="lazy"/>
+                            <span>{{ $tItem['program_name'] }}</span>
+                        </button>
+                    @endforeach
+                </div>
+            </div>
         </div>
     </div>
 </section>
+@endif
 
 <!-- ====== CTA Kolaborasi ====== -->
 @php
@@ -2587,6 +3050,64 @@
     </div>
 </section>
 @endif
+
+<!-- ====== Sponsor Aktivitas (5-Card Fanned Spotlight) ====== -->
+@php
+    $sponsorItems = [
+        [
+            'name'  => 'Bank Syariah Indonesia',
+            'badge' => 'MITRA SYARIAH',
+            'sub'   => 'Dukungan Perbankan Syariah',
+            'logo'  => asset('images/payment/bsi.png'),
+        ],
+        [
+            'name'  => 'Bank Muamalat',
+            'badge' => 'SPONSOR UTAMA',
+            'sub'   => 'Mitra Penghimpunan ZIS',
+            'logo'  => asset('images/payment/muamalat.png'),
+        ],
+        [
+            'name'  => 'Bank Mandiri',
+            'badge' => 'MITRA KOLABORASI',
+            'sub'   => 'Sponsor Aktivitas Program',
+            'logo'  => asset('images/payment/Mandiri.svg'),
+        ],
+        [
+            'name'  => 'Bank BCA',
+            'badge' => 'MITRA PENYALURAN',
+            'sub'   => 'Dukungan Layanan Donasi',
+            'logo'  => asset('images/payment/bca.png'),
+        ],
+        [
+            'name'  => 'Bank BNI',
+            'badge' => 'MITRA KEBAIKAN',
+            'sub'   => 'Sinergi Program Sosial',
+            'logo'  => asset('images/payment/bni.png'),
+        ],
+    ];
+@endphp
+<section class="sponsor-fan-section" id="sponsor">
+    <div class="sponsor-fan__wrap">
+        <div class="sponsor-fan__head">
+            <span class="sponsor-fan__kicker">Didukung Oleh</span>
+            <h2 class="sponsor-fan__title">Sponsor Kami</h2>
+        </div>
+
+        <div class="sp-acc-track" id="sponsorAccordion">
+            @foreach($sponsorItems as $sIdx => $sp)
+                <div class="sp-acc-item {{ $sIdx === 0 ? 'is-active' : '' }}"
+                     data-sp-idx="{{ $sIdx }}"
+                     tabindex="0"
+                     role="button"
+                     aria-label="Sponsor {{ $sp['name'] }}">
+                    <div class="sp-acc-logo-wrap">
+                        <img class="sp-acc-logo" src="{{ $sp['logo'] }}" alt="Logo {{ $sp['name'] }}" loading="lazy" draggable="false"/>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
 
 @endsection
 
@@ -3218,6 +3739,117 @@
     } else {
         startAutoplay();
     }
+})();
+
+// Kisah Penerima Manfaat (Arched Wall -> Spotlight Detail)
+(function () {
+    const stage = document.getElementById('programTestimoniStage');
+    if (!stage) return;
+
+    const tiles = Array.from(stage.querySelectorAll('.ptesti-tile'));
+    const thumbs = Array.from(stage.querySelectorAll('.ptesti-thumb'));
+    const detailEl = document.getElementById('ptestiDetail');
+    const wallEl = document.getElementById('ptestiWall');
+    const backBtn = document.getElementById('ptestiBackBtn');
+    const prevBtn = document.getElementById('ptestiPrevBtn');
+    const nextBtn = document.getElementById('ptestiNextBtn');
+
+    const progEl = document.getElementById('ptestiDetailProg');
+    const quoteEl = document.getElementById('ptestiDetailQuote');
+    const nameEl = document.getElementById('ptestiDetailName');
+    const roleEl = document.getElementById('ptestiDetailRole');
+    const photoEl = document.getElementById('ptestiDetailPhoto');
+    const linkEl = document.getElementById('ptestiDetailLink');
+
+    if (!tiles.length || !detailEl) return;
+
+    const items = tiles.map((btn) => ({
+        program: btn.getAttribute('data-program') || '',
+        quote: btn.getAttribute('data-quote') || '',
+        name: btn.getAttribute('data-name') || '',
+        role: btn.getAttribute('data-role') || '',
+        photo: btn.getAttribute('data-photo') || '',
+        url: btn.getAttribute('data-url') || '#'
+    }));
+
+    let currentIdx = 0;
+    let switchTimer = null;
+
+    function renderDetail(idx, animateSwitch) {
+        currentIdx = (idx + items.length) % items.length;
+        const item = items[currentIdx];
+
+        const applyData = () => {
+            if (progEl) progEl.textContent = item.program;
+            if (quoteEl) quoteEl.innerHTML = '&ldquo;' + item.quote + '&rdquo;';
+            if (nameEl) nameEl.textContent = item.name;
+            if (roleEl) roleEl.textContent = item.role;
+            if (photoEl) {
+                photoEl.src = item.photo;
+                photoEl.alt = item.name;
+            }
+            if (linkEl) linkEl.href = item.url;
+        };
+
+        thumbs.forEach((btn, i) => btn.classList.toggle('is-active', i === currentIdx));
+
+        if (animateSwitch) {
+            clearTimeout(switchTimer);
+            detailEl.classList.add('is-switching');
+            switchTimer = setTimeout(() => {
+                applyData();
+                detailEl.classList.remove('is-switching');
+            }, 170);
+        } else {
+            applyData();
+        }
+    }
+
+    function openDetail(idx) {
+        const wasOpen = stage.classList.contains('is-detail-open');
+        renderDetail(idx, wasOpen);
+        stage.classList.add('is-detail-open');
+        detailEl.setAttribute('aria-hidden', 'false');
+        if (wallEl) wallEl.setAttribute('aria-hidden', 'true');
+        stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeDetail() {
+        stage.classList.remove('is-detail-open');
+        detailEl.setAttribute('aria-hidden', 'true');
+        if (wallEl) wallEl.setAttribute('aria-hidden', 'false');
+    }
+
+    tiles.forEach((btn, idx) => {
+        btn.addEventListener('click', () => openDetail(idx));
+    });
+
+    thumbs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => renderDetail(idx, true));
+    });
+
+    if (backBtn) {
+        backBtn.addEventListener('click', closeDetail);
+    }
+
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => renderDetail(currentIdx - 1, true));
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => renderDetail(currentIdx + 1, true));
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (!stage.classList.contains('is-detail-open')) return;
+        if (e.key === 'Escape') {
+            closeDetail();
+        } else if (e.key === 'ArrowRight') {
+            renderDetail(currentIdx + 1, true);
+        } else if (e.key === 'ArrowLeft') {
+            renderDetail(currentIdx - 1, true);
+        }
+    });
 })();
 </script>
 @endpush

@@ -737,29 +737,52 @@
         color: #5b6b66;
     }
 
+    /* Tujuan / Sasaran / Asnaf (Konsep 1: Horizontal Expanding) */
     .kb-about__pillars {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-        margin-top: 26px;
+        display: flex;
+        align-items: stretch;
+        gap: 20px;
+        margin-top: 10px;
     }
 
     .kb-pillar {
         position: relative;
         overflow: hidden;
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 206px;
         background: #ffffff;
-        border: 1px solid #e3ede6;
-        border-top: 4px solid #1a8b4c;
-        border-radius: 16px;
-        padding: 30px 26px 28px;
+        border: 1px solid #dfece4;
+        border-radius: 20px;
+        padding: 30px 28px;
+        display: flex;
+        align-items: center;
         text-align: left;
-        box-shadow: 0 10px 26px rgba(20, 58, 44, 0.08);
-        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 12px 30px -16px rgba(20, 58, 44, 0.12);
+        transition:
+            flex 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.35s ease,
+            box-shadow 0.35s ease,
+            border-color 0.32s ease,
+            opacity 0.32s ease;
+        outline: none;
     }
 
-    .kb-pillar:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 22px 44px rgba(26, 139, 76, 0.16);
+    .kb-about__pillars:hover .kb-pillar:not(:hover) {
+        flex: 0.68 1 0;
+        opacity: 0.84;
+    }
+
+    .kb-pillar:hover,
+    .kb-pillar:focus-visible,
+    .kb-pillar.is-open {
+        flex: 2.75 1 0 !important;
+        opacity: 1 !important;
+        transform: translateY(-4px);
+        border-color: rgba(0, 135, 90, 0.34);
+        background: linear-gradient(135deg, #ffffff 0%, #f4fbf7 100%);
+        box-shadow: 0 24px 48px -18px rgba(10, 58, 38, 0.18);
     }
 
     .kb-pillar__icon {
@@ -779,7 +802,9 @@
         transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
-    .kb-pillar:hover .kb-pillar__icon {
+    .kb-pillar:hover .kb-pillar__icon,
+    .kb-pillar:focus-visible .kb-pillar__icon,
+    .kb-pillar.is-open .kb-pillar__icon {
         opacity: 0.18;
         transform: rotate(-6deg) scale(1.18);
     }
@@ -790,22 +815,99 @@
         height: 1em;
     }
 
-    .kb-pillar__title {
+    .kb-pillar__lead {
         position: relative;
         z-index: 2;
-        font-size: 20px;
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .kb-pillar__num {
+        font-size: 12px;
         font-weight: 800;
-        color: #1a8b4c;
+        letter-spacing: 0.14em;
+        color: #9db8aa;
         margin-bottom: 10px;
     }
 
-    .kb-pillar__desc {
+    .kb-pillar__title {
+        font-size: 24px;
+        font-weight: 800;
+        color: #0b2b1e;
+        margin: 0;
+        white-space: nowrap;
+        transition: color 0.3s ease;
+    }
+
+    .kb-pillar:hover .kb-pillar__title,
+    .kb-pillar:focus-visible .kb-pillar__title,
+    .kb-pillar.is-open .kb-pillar__title {
+        color: #00875A;
+    }
+
+    .kb-pillar__hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #0d7a4e;
+        opacity: 0.72;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .kb-pillar__hint svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .kb-pillar:hover .kb-pillar__hint,
+    .kb-pillar:focus-visible .kb-pillar__hint,
+    .kb-pillar.is-open .kb-pillar__hint {
+        opacity: 0;
+        transform: translateX(6px);
+    }
+
+    .kb-pillar__reveal {
         position: relative;
         z-index: 2;
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        padding-left: 0;
+        margin-left: 0;
+        border-left: 1.5px solid transparent;
+        transform: translateX(14px);
+        transition:
+            max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.34s ease 0.08s,
+            transform 0.44s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+            padding-left 0.45s ease,
+            margin-left 0.45s ease,
+            border-color 0.35s ease;
+    }
+
+    .kb-pillar:hover .kb-pillar__reveal,
+    .kb-pillar:focus-visible .kb-pillar__reveal,
+    .kb-pillar.is-open .kb-pillar__reveal {
+        max-width: 440px;
+        opacity: 1;
+        transform: translateX(0);
+        padding-left: 24px;
+        margin-left: 24px;
+        border-left-color: #cde6d8;
+    }
+
+    .kb-pillar__desc {
+        min-width: 260px;
+        max-width: 390px;
         font-size: 14.5px;
         line-height: 1.75;
-        color: #5b6b66;
-        margin-bottom: 0;
+        color: #4a5d54;
+        margin: 0;
     }
 
     /* ================= 3. TAHAPAN / RANGKAIAN ================= */
@@ -1160,7 +1262,56 @@
             grid-template-columns: repeat(2, 1fr);
         }
 
-        .kb-about__pillars,
+        .kb-about__pillars {
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .kb-about__pillars:hover .kb-pillar:not(:hover) {
+            flex: 1 1 0;
+            opacity: 1;
+        }
+
+        .kb-pillar {
+            min-height: 0;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px 22px;
+        }
+
+        .kb-pillar:hover,
+        .kb-pillar:focus-visible,
+        .kb-pillar.is-open {
+            flex: 1 1 0 !important;
+        }
+
+        .kb-pillar__reveal {
+            max-width: none;
+            width: 100%;
+            max-height: 0;
+            padding-left: 0 !important;
+            margin-left: 0 !important;
+            border-left: none !important;
+            transform: translateY(8px);
+            transition: max-height 0.42s ease, opacity 0.3s ease, transform 0.35s ease, margin-top 0.35s ease;
+        }
+
+        .kb-pillar:hover .kb-pillar__reveal,
+        .kb-pillar:focus-visible .kb-pillar__reveal,
+        .kb-pillar.is-open .kb-pillar__reveal {
+            max-width: none;
+            max-height: 220px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1.5px solid #cde6d8;
+            transform: translateY(0);
+        }
+
+        .kb-pillar__desc {
+            min-width: 0;
+            max-width: none;
+        }
+
         .kb-steps {
             grid-template-columns: 1fr;
         }
@@ -2175,34 +2326,32 @@
         <h2 class="kb-about__title">{{ $item['about_title'] }}</h2>
         <p class="kb-about__desc">{!! $item['about_desc'] !!}</p>
 
-        <div class="kb-about__grid" id="kbStatsGrid">
-            @foreach($item['stats'] as $st)
-                <div class="kb-stat">
-                    <span class="kb-stat__icon" aria-hidden="true">{!! $kbSvg[$st['icon']] ?? $kbSvg['shield'] !!}</span>
-                    <span class="kb-stat__value"><span data-kb-counter="{{ $st['num'] }}">1</span>{{ $st['suffix'] }}</span>
-                    <span class="kb-stat__label">{{ $st['label'] }}</span>
+        @php
+            $kbPillars = [
+                ['num' => '01', 'icon' => 'target',     'title' => 'Tujuan',  'desc' => $tujuanText],
+                ['num' => '02', 'icon' => 'users',      'title' => 'Sasaran', 'desc' => $sasaranText],
+                ['num' => '03', 'icon' => 'hand-heart', 'title' => 'Asnaf',   'desc' => $ashnafText],
+            ];
+        @endphp
+        <div class="kb-about__pillars" id="kbPillars">
+            @foreach($kbPillars as $kbp)
+                <div class="kb-pillar" tabindex="0" role="button" aria-expanded="false">
+                    <span class="kb-pillar__icon" aria-hidden="true">{!! $kbSvg[$kbp['icon']] !!}</span>
+                    <div class="kb-pillar__lead">
+                        <span class="kb-pillar__num">{{ $kbp['num'] }}</span>
+                        <h3 class="kb-pillar__title">{{ $kbp['title'] }}</h3>
+                        <span class="kb-pillar__hint" aria-hidden="true">
+                            Selengkapnya
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="kb-pillar__reveal">
+                        <p class="kb-pillar__desc">{!! nl2br(e($kbp['desc'])) !!}</p>
+                    </div>
                 </div>
             @endforeach
-        </div>
-
-        <div class="kb-about__pillars">
-            <div class="kb-pillar">
-                <span class="kb-pillar__icon" aria-hidden="true">{!! $kbSvg['target'] !!}</span>
-                <h3 class="kb-pillar__title">Tujuan</h3>
-                <p class="kb-pillar__desc">{!! nl2br(e($tujuanText)) !!}</p>
-            </div>
-
-            <div class="kb-pillar">
-                <span class="kb-pillar__icon" aria-hidden="true">{!! $kbSvg['users'] !!}</span>
-                <h3 class="kb-pillar__title">Sasaran</h3>
-                <p class="kb-pillar__desc">{!! nl2br(e($sasaranText)) !!}</p>
-            </div>
-
-            <div class="kb-pillar">
-                <span class="kb-pillar__icon" aria-hidden="true">{!! $kbSvg['hand-heart'] !!}</span>
-                <h3 class="kb-pillar__title">Asnaf</h3>
-                <p class="kb-pillar__desc">{!! nl2br(e($ashnafText)) !!}</p>
-            </div>
         </div>
     </div>
 </section>
@@ -2277,6 +2426,10 @@
     </div>
 </section>
 @endif
+
+@include('website.partials.subprogram-testimoni', ['testimoni' => $testimoni ?? null])
+@include('website.partials.program-cta', ['ctaTitle' => $item['brand'] ?? 'Program'])
+
 @endsection
 
 @push('script')
@@ -2438,6 +2591,35 @@
 
     render();
     startAuto();
+})();
+
+/* Konsep 1 Tujuan / Sasaran / Asnaf: dukungan tap/klik & keyboard */
+(function () {
+    var wrap = document.getElementById('kbPillars');
+    if (!wrap) return;
+    var cards = wrap.querySelectorAll('.kb-pillar');
+
+    function toggleCard(card) {
+        var willOpen = !card.classList.contains('is-open');
+        cards.forEach(function (c) {
+            c.classList.remove('is-open');
+            c.setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+            card.classList.add('is-open');
+            card.setAttribute('aria-expanded', 'true');
+        }
+    }
+
+    cards.forEach(function (card) {
+        card.addEventListener('click', function () { toggleCard(card); });
+        card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleCard(card);
+            }
+        });
+    });
 })();
 </script>
 @endpush

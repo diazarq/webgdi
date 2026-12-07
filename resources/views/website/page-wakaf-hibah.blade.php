@@ -1545,6 +1545,9 @@
 </section>
 @endif
 
+@include('website.partials.subprogram-testimoni', ['testimoni' => $testimoni ?? null])
+@include('website.partials.program-cta', ['ctaTitle' => 'Wakaf & Hibah'])
+
 @endsection
 
 @push('script')
