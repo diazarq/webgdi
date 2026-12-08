@@ -1465,6 +1465,8 @@
     </div>
 </section>
 
+@include('website.partials.subprogram-timeline', ['timelineTitle' => 'Wakaf & Hibah'])
+
 {{-- ====== Manfaat Wakaf & Hibah ====== --}}
 <section class="wakaf-section" id="manfaat">
     <div class="wakaf-section__head">

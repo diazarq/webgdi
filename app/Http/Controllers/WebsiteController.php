@@ -649,9 +649,9 @@ class WebsiteController extends Controller
                 'cinta-bersama' => [
                     'slug'         => 'cinta-bersama',
                     'program_name' => 'Cinta Bersama',
-                    'quote'        => 'Saat keluarga kami kebingungan biaya pengobatan dan kontrol rumah sakit, tim Cinta Bersama hadir cepat mendampingi pemulihan kesehatan ibu hingga kondisinya kembali membaik.',
-                    'name'         => 'Ibu Dewi Kartika',
-                    'role'         => 'Keluarga Penerima Bantuan Kesehatan',
+                    'quote'        => 'Melihat senyum mereka kembali merekah adalah pengalaman yang tidak bisa dibeli dengan apa pun. Saya sudah merasakan sendiri betapa hangatnya berbagi dan turun tangan langsung di sini. Mereka tidak membutuhkan kita yang sempurna, mereka hanya butuh kita yang peduli. Mari ulurkan tangan dan satukan langkah. Karena bersama, kita bisa jadi alasan seseorang tersenyum hari ini.',
+                    'name'         => 'Sir Lewis Carl Davidson Hamilton',
+                    'role'         => 'Pembalap Mobil Britania Raya',
                     'photo'        => asset('website/assets/images/testimonial/testimonial-two-client-img-2.jpg'),
                     'url'          => url('/cinta-bersama'),
                 ],

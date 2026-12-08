@@ -8,67 +8,73 @@
     if (strpos($waDigits, '0') === 0) {
         $waDigits = '62' . substr($waDigits, 1);
     }
-    $waText = rawurlencode('Assalamualaikum, saya ingin berkolaborasi pada program ' . $ctaTitleVal . ' Graha Dhuafa Indonesia.');
+    $waText = rawurlencode('Halo Tim Graha Dhuafa Indonesia, saya ingin berkolaborasi pada Program ' . $ctaTitleVal . '.');
     $ctaWaUrl = $waDigits ? ('https://wa.me/' . $waDigits . '?text=' . $waText) : '#';
     $ctaMailUrl = $ctaEmail ? ('mailto:' . $ctaEmail . '?subject=' . rawurlencode('Kolaborasi Program ' . $ctaTitleVal)) : '#';
 @endphp
+@once
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+@endonce
 <style>
     .program-cta-section {
         position: relative;
-        z-index: 25;
+        z-index: 30;
         background: #ffffff;
-        padding: 40px 24px 96px;
+        padding: 64px 24px 96px;
     }
 
     .program-cta-frame {
         position: relative;
         max-width: 1120px;
         margin: 0 auto;
-        background: #f5f5f2;
-        border-radius: 26px;
-        padding: 56px 56px 48px;
+        padding: 0;
     }
 
     .program-cta__visual {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin: -6px auto 32px;
-        max-width: 560px;
+        position: relative;
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto 56px;
+        overflow: hidden;
     }
 
     .program-cta__img {
         display: block;
         width: 100%;
         height: auto;
-        object-fit: contain;
-        border-radius: 16px;
-        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        mix-blend-mode: multiply;
+        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
     }
 
     .program-cta-frame:hover .program-cta__img {
-        transform: scale(1.02);
+        transform: scale(1.025);
     }
 
     .program-cta__bottom {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 32px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: end;
+        gap: 40px;
     }
 
     .program-cta__headline {
         margin: 0;
         font-family: 'Manrope', sans-serif;
-        font-size: clamp(28px, 3.2vw, 42px);
-        font-weight: 800;
-        line-height: 1.15;
+        font-size: clamp(28px, 3.6vw, 44px);
+        font-weight: 700;
+        line-height: 1.22;
         letter-spacing: -0.025em;
-        color: #161816;
+        color: #0b2419;
     }
 
     .program-cta__headline-accent {
-        color: #0d7a4e;
+        font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: 1.18em;
+        letter-spacing: -0.01em;
+        color: #00875A;
     }
 
     .program-cta__action {
@@ -76,44 +82,40 @@
         flex-direction: column;
         align-items: flex-end;
         text-align: right;
-        max-width: 340px;
+        gap: 20px;
     }
 
     .program-cta__subcopy {
-        margin: 0 0 18px;
+        margin: 0;
+        max-width: 340px;
         font-family: 'Manrope', sans-serif;
-        font-size: 14px;
-        line-height: 1.65;
-        color: #5b625d;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: #5a6b63;
     }
 
     .program-cta__btn {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        padding: 13px 26px;
-        border-radius: 999px;
-        border: 1.5px solid #161816;
-        background: transparent;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 28px;
+        background: #0b2419;
+        color: #ffffff !important;
         font-family: 'Manrope', sans-serif;
         font-size: 14px;
-        font-weight: 700;
-        color: #161816;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        text-decoration: none !important;
+        border: none;
+        border-radius: 4px;
         cursor: pointer;
-        text-decoration: none;
-        transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
-    }
-
-    .program-cta__btn:hover {
-        background: #0d7a4e;
-        border-color: #0d7a4e;
-        color: #ffffff;
-        transform: translateY(-2px);
+        transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .program-cta__btn-chev {
-        width: 17px;
-        height: 17px;
+        width: 18px;
+        height: 18px;
         transition: transform 0.25s ease;
     }
 
@@ -121,6 +123,13 @@
         transform: rotate(180deg);
     }
 
+    .program-cta__btn:hover {
+        background: #00875A;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -10px rgba(0, 135, 90, 0.45);
+    }
+
+    /* ================= Dropdown Kontak Kolaborasi ================= */
     .cta-dropdown {
         position: relative;
         display: inline-flex;
@@ -157,43 +166,45 @@
 
     .cta-dropdown__title {
         margin: 0 0 12px;
-        font-size: 13px;
+        font-size: 14.5px;
         font-weight: 700;
-        color: #5b6b66;
+        color: #0b2419;
     }
 
     .cta-dropdown__list {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 4px;
     }
 
     .cta-dropdown__item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
-        padding: 11px 13px;
-        border-radius: 13px;
-        background: #f5f9f6;
-        border: 1px solid #e2ece6;
+        gap: 12px;
+        padding: 8px 0;
     }
 
     .cta-dropdown__link {
+        flex: 1;
+        min-width: 0;
         display: flex;
         align-items: center;
-        gap: 11px;
-        min-width: 0;
-        flex: 1 1 auto;
-        text-decoration: none;
-        color: inherit;
+        gap: 10px;
+        text-decoration: none !important;
+        color: #0b2419;
+        transition: color 0.2s ease;
+    }
+
+    .cta-dropdown__link:hover {
+        color: #00875A;
     }
 
     .cta-dropdown__icon {
+        width: 19px;
+        height: 19px;
+        color: #00875A;
         flex-shrink: 0;
-        width: 20px;
-        height: 20px;
-        color: #0d7a4e;
     }
 
     .cta-dropdown__meta {
@@ -203,109 +214,121 @@
     }
 
     .cta-dropdown__label {
-        font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: #5b6b66;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #6a7c73;
     }
 
     .cta-dropdown__val {
-        font-size: 13.5px;
+        font-size: 14px;
         font-weight: 700;
-        color: #0b2b1e;
-        word-break: break-all;
+        color: inherit;
+        overflow-wrap: anywhere;
     }
 
     .cta-dropdown__copy {
-        flex-shrink: 0;
-        padding: 6px 11px;
-        border-radius: 8px;
-        border: 1px solid #d5e2db;
-        background: #ffffff;
+        border: none;
+        background: transparent;
+        padding: 4px 6px;
         font-family: 'Manrope', sans-serif;
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 700;
-        color: #0b4f26;
+        color: #5a6b63;
         cursor: pointer;
+        flex-shrink: 0;
+        transition: color 0.2s ease;
     }
 
     .cta-dropdown__copy:hover,
     .cta-dropdown__copy.is-copied {
-        background: #0d7a4e;
-        border-color: #0d7a4e;
-        color: #ffffff;
+        color: #00875A;
     }
 
     .cta-dropdown__addr {
+        margin: 8px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid #edf3ef;
         display: flex;
         align-items: flex-start;
         gap: 8px;
-        margin: 12px 0 0;
-        font-size: 12px;
+        font-size: 12.5px;
         line-height: 1.5;
-        color: #5b6b66;
+        color: #5a6b63;
     }
 
     .cta-dropdown__addr svg {
+        width: 17px;
+        height: 17px;
+        color: #00875A;
         flex-shrink: 0;
-        width: 15px;
-        height: 15px;
         margin-top: 2px;
-        color: #0d7a4e;
     }
 
     .cta-dropdown__footer {
+        margin-top: 16px;
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 8px;
-        margin-top: 14px;
-        padding-top: 12px;
-        border-top: 1px solid #e6eee9;
+        gap: 14px;
     }
 
     .cta-dropdown__cancel {
-        padding: 8px 14px;
-        border-radius: 999px;
-        border: 1px solid #d5e2db;
+        border: none;
         background: transparent;
+        padding: 8px 10px;
         font-family: 'Manrope', sans-serif;
-        font-size: 12.5px;
-        font-weight: 700;
-        color: #46534c;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #4f6259;
         cursor: pointer;
+        transition: color 0.2s ease;
+    }
+
+    .cta-dropdown__cancel:hover {
+        color: #0b2419;
     }
 
     .cta-dropdown__primary {
-        padding: 8px 16px;
-        border-radius: 999px;
-        background: #0d7a4e;
-        font-family: 'Manrope', sans-serif;
-        font-size: 12.5px;
-        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 18px;
+        border-radius: 10px;
+        background: #00875A;
         color: #ffffff !important;
-        text-decoration: none;
+        font-family: 'Manrope', sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    @media (max-width: 991px) {
+    .cta-dropdown__primary:hover {
+        background: #066d4a;
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 767px) {
         .program-cta-section {
-            padding: 36px 16px 72px;
+            padding: 48px 20px 72px;
         }
 
-        .program-cta-frame {
-            padding: 36px 24px 32px;
+        .program-cta__visual {
+            margin-bottom: 36px;
         }
 
         .program-cta__bottom {
-            flex-direction: column;
-            align-items: flex-start;
+            grid-template-columns: 1fr;
+            gap: 28px;
         }
 
         .program-cta__action {
             align-items: flex-start;
             text-align: left;
-            max-width: none;
+        }
+
+        .program-cta__subcopy {
+            max-width: 100%;
         }
 
         .cta-dropdown {
@@ -332,7 +355,7 @@
         <div class="program-cta__visual">
             <img class="program-cta__img"
                  src="{{ asset('website/assets/images/custom/cta-helping-halftone.png') }}"
-                 alt="Kolaborasi Kebaikan Graha Dhuafa Indonesia"
+                 alt="Ilustrasi saling membantu Graha Dhuafa Indonesia"
                  loading="lazy"/>
         </div>
 
@@ -343,7 +366,7 @@
 
             <div class="program-cta__action">
                 <p class="program-cta__subcopy">
-                    Jadilah bagian dari perubahan nyata. Dukung penyaluran amanah bersama kami.
+                    Mari bersinergi bersama Graha Dhuafa Indonesia menghadirkan manfaat yang berkelanjutan.
                 </p>
                 <div class="cta-dropdown" id="subCollabDropdown">
                     <button type="button"
@@ -351,14 +374,14 @@
                             id="subCollabDropdownBtn"
                             aria-expanded="false"
                             aria-controls="subCollabDropdownPanel">
-                        Mulai Kolaborasi
+                        <span>Hubungi Sekarang</span>
                         <svg class="program-cta__btn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </button>
 
                     <div class="cta-dropdown__panel" id="subCollabDropdownPanel" role="region" aria-label="Informasi kontak kemitraan">
-                        <p class="cta-dropdown__title">Hubungi Kami Melalui:</p>
+                        <p class="cta-dropdown__title">Hubungi Tim Kemitraan GDI:</p>
 
                         <div class="cta-dropdown__list">
                             @if($ctaTelp)
@@ -384,7 +407,7 @@
                                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                                         </svg>
                                         <span class="cta-dropdown__meta">
-                                            <span class="cta-dropdown__label">Email Resmi</span>
+                                            <span class="cta-dropdown__label">Email Kemitraan</span>
                                             <span class="cta-dropdown__val">{{ $ctaEmail }}</span>
                                         </span>
                                     </a>

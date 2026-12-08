@@ -1404,6 +1404,8 @@
     </div>
 </section>
 
+@include('website.partials.subprogram-timeline', ['timelineTitle' => 'Peace Qurban'])
+
 <!-- 3. TAHAPAN & AKSI NYATA PEACE QURBAN (SESUAI PROFIL LAZ GDI HAL. 09) -->
 <section class="pq-section" id="tahapan">
     <div class="pq-section__head">

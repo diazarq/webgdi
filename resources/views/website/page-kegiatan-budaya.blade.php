@@ -2356,6 +2356,8 @@
     </div>
 </section>
 
+@include('website.partials.subprogram-timeline', ['timelineTitle' => $item['brand'] ?? 'Program'])
+
 <!-- 3. TAHAPAN / RANGKAIAN KEGIATAN -->
 <section class="kb-section" id="tahapan" style="--kb-brand-bg: {{ $brandBg }};">
     <div class="kb-section__head">
