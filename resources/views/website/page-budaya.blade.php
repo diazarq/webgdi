@@ -280,6 +280,8 @@
         flex: 0 0 auto;
         display: flex;
         flex-direction: column;
+        border-radius: 20px;
+        overflow: hidden;
         cursor: grab;
         text-decoration: none !important;
         color: inherit !important;
@@ -287,6 +289,7 @@
     }
 
     .dok-item.is-center {
+        border-radius: 24px;
         cursor: pointer;
     }
 
@@ -294,9 +297,10 @@
         position: relative;
         width: var(--dok-side-w);
         height: var(--dok-side-h);
+        border-radius: 20px;
         overflow: hidden;
         background: #dcd7cf;
-        transition: filter 0.55s ease, opacity 0.55s ease;
+        transition: filter 0.55s ease, opacity 0.55s ease, border-radius 0.45s ease;
     }
 
     .dok-item:not(.is-center) .dok-item__media {
@@ -307,6 +311,7 @@
     .dok-item.is-center .dok-item__media {
         width: var(--dok-center-w);
         height: var(--dok-center-h);
+        border-radius: 24px;
         box-shadow: none;
         filter: blur(0) brightness(1);
         opacity: 1;
@@ -325,6 +330,7 @@
         position: absolute;
         inset: 0;
         z-index: 1;
+        border-radius: inherit;
         background: linear-gradient(to top, rgba(10, 28, 20, 0.82) 0%, rgba(10, 28, 20, 0.30) 42%, transparent 74%);
         pointer-events: none;
         transition: opacity 0.32s ease;
@@ -334,6 +340,7 @@
     .dok-grid-card__media img {
         width: 100%;
         height: 100%;
+        border-radius: inherit;
         object-fit: cover;
         object-position: center top;
         display: block;
@@ -575,6 +582,7 @@
         position: relative;
         width: 100%;
         aspect-ratio: 4 / 5;
+        border-radius: 18px;
         overflow: hidden;
         background: #dcd7cf;
     }
@@ -1693,21 +1701,28 @@
         position: relative;
         z-index: 30;
         background: #ffffff;
-        padding: 64px 24px 96px;
+        padding: 76px 24px 84px;
+        border-top: 1px solid #e5ebe7;
+        border-bottom: 1px solid #e5ebe7;
     }
 
     .program-cta-frame {
         position: relative;
         max-width: 1120px;
         margin: 0 auto;
-        padding: 0;
+        padding: 52px 56px;
+        background: #fbfdfb;
+        border: 1px solid #dce6e0;
+        border-radius: 24px;
+        box-shadow: 0 12px 34px -22px rgba(11, 36, 25, 0.14);
+        overflow: visible;
     }
 
     .program-cta__visual {
         position: relative;
         width: 100%;
         max-width: 680px;
-        margin: 0 auto 56px;
+        margin: 0 auto 40px;
         overflow: hidden;
     }
 
@@ -1729,6 +1744,8 @@
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
         align-items: end;
         gap: 40px;
+        padding-top: 36px;
+        border-top: 1px solid #e2ebe5;
     }
 
     .program-cta__headline {
@@ -1806,13 +1823,19 @@
             padding: 48px 20px 72px;
         }
 
+        .program-cta-frame {
+            padding: 32px 22px;
+            border-radius: 18px;
+        }
+
         .program-cta__visual {
-            margin-bottom: 36px;
+            margin-bottom: 28px;
         }
 
         .program-cta__bottom {
             grid-template-columns: 1fr;
             gap: 28px;
+            padding-top: 26px;
         }
 
         .program-cta__action {
@@ -2025,13 +2048,16 @@
     .faq-folder-section {
         position: relative;
         z-index: 10;
+        background: #f8faf8;
+        border-top: 1px solid #e5ebe7;
         padding: 80px 24px 92px;
     }
 
     .faq-folder-frame {
         max-width: 1120px;
         margin: 0 auto;
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #ffffff;
+        border: 1px solid #dce6e0;
         border-radius: 22px;
         padding: 64px 56px;
         display: grid;
@@ -2650,6 +2676,97 @@
     </div>
 </section>
 @endif
+
+<!-- ====== Sponsor Aktivitas (5-Card Fanned Spotlight) ====== -->
+@php
+    $sponsorItems = [
+        [
+            'name'  => 'Bank Syariah Indonesia',
+            'badge' => 'MITRA SYARIAH',
+            'sub'   => 'Dukungan Perbankan Syariah',
+            'logo'  => asset('images/payment/bsi.png'),
+        ],
+        [
+            'name'  => 'Bank Muamalat',
+            'badge' => 'SPONSOR UTAMA',
+            'sub'   => 'Mitra Penghimpunan ZIS',
+            'logo'  => asset('images/payment/muamalat.png'),
+        ],
+        [
+            'name'  => 'Bank Mandiri',
+            'badge' => 'MITRA KOLABORASI',
+            'sub'   => 'Sponsor Aktivitas Program',
+            'logo'  => asset('images/payment/Mandiri.svg'),
+        ],
+        [
+            'name'  => 'Bank BCA',
+            'badge' => 'MITRA PENYALURAN',
+            'sub'   => 'Dukungan Layanan Donasi',
+            'logo'  => asset('images/payment/bca.png'),
+        ],
+        [
+            'name'  => 'Bank BNI',
+            'badge' => 'MITRA KEBAIKAN',
+            'sub'   => 'Sinergi Program Sosial',
+            'logo'  => asset('images/payment/bni.png'),
+        ],
+    ];
+@endphp
+<section class="sponsor-fan-section" id="sponsor">
+    <div class="sponsor-fan__wrap">
+        <div class="sponsor-fan__head">
+            <span class="sponsor-fan__kicker">Didukung Oleh</span>
+            <h2 class="sponsor-fan__title">Sponsor Kami</h2>
+        </div>
+
+        <div class="sp-acc-track" id="sponsorAccordion">
+            @foreach($sponsorItems as $sIdx => $sp)
+                <div class="sp-acc-item {{ $sIdx === 0 ? 'is-active' : '' }}"
+                     data-sp-idx="{{ $sIdx }}"
+                     tabindex="0"
+                     role="button"
+                     aria-label="Sponsor {{ $sp['name'] }}">
+                    <div class="sp-acc-logo-wrap">
+                        <img class="sp-acc-logo" src="{{ $sp['logo'] }}" alt="Logo {{ $sp['name'] }}" loading="lazy" draggable="false"/>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- ====== FAQ Program ====== -->
+@if(count($faq))
+<section class="faq-folder-section" id="faq">
+    <div class="faq-folder-frame">
+        <h2 class="faq-folder-heading">
+            <span class="faq-folder-heading__muted">Pertanyaan</span>
+            <span class="faq-folder-heading__muted">Seputar</span>
+            <span class="faq-folder-heading__bright">{{ $pilar['title'] }}.</span>
+        </h2>
+
+        <div class="faq-folder-list" id="budayaFaqList">
+            @foreach($faq as $i => $q)
+                <div class="faq-folder">
+                    <div class="faq-folder__tab" aria-hidden="true"></div>
+                    <div class="faq-folder__shell">
+                        <div class="faq-folder__paper-wrap">
+                            <div class="faq-folder__paper">
+                                <div class="faq-folder__answer">{{ $q['answer'] }}</div>
+                            </div>
+                        </div>
+                        <button type="button" class="faq-folder__front" aria-expanded="false">
+                            <span>{{ $q['question'] }}</span>
+                            <iconify-icon icon="material-symbols:top-panel-open" class="faq-folder__plus"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <!-- ====== CTA Kolaborasi ====== -->
 @php
     $ctaContact = App\Helper::displayContact();
@@ -2735,96 +2852,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- ====== FAQ Program ====== -->
-@if(count($faq))
-<section class="faq-folder-section" id="faq">
-    <div class="faq-folder-frame">
-        <h2 class="faq-folder-heading">
-            <span class="faq-folder-heading__muted">Pertanyaan</span>
-            <span class="faq-folder-heading__muted">Seputar</span>
-            <span class="faq-folder-heading__bright">{{ $pilar['title'] }}.</span>
-        </h2>
-
-        <div class="faq-folder-list" id="budayaFaqList">
-            @foreach($faq as $i => $q)
-                <div class="faq-folder">
-                    <div class="faq-folder__tab" aria-hidden="true"></div>
-                    <div class="faq-folder__shell">
-                        <div class="faq-folder__paper-wrap">
-                            <div class="faq-folder__paper">
-                                <div class="faq-folder__answer">{{ $q['answer'] }}</div>
-                            </div>
-                        </div>
-                        <button type="button" class="faq-folder__front" aria-expanded="false">
-                            <span>{{ $q['question'] }}</span>
-                            <iconify-icon icon="material-symbols:top-panel-open" class="faq-folder__plus"></iconify-icon>
-                        </button>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
-
-<!-- ====== Sponsor Aktivitas (5-Card Fanned Spotlight) ====== -->
-@php
-    $sponsorItems = [
-        [
-            'name'  => 'Bank Syariah Indonesia',
-            'badge' => 'MITRA SYARIAH',
-            'sub'   => 'Dukungan Perbankan Syariah',
-            'logo'  => asset('images/payment/bsi.png'),
-        ],
-        [
-            'name'  => 'Bank Muamalat',
-            'badge' => 'SPONSOR UTAMA',
-            'sub'   => 'Mitra Penghimpunan ZIS',
-            'logo'  => asset('images/payment/muamalat.png'),
-        ],
-        [
-            'name'  => 'Bank Mandiri',
-            'badge' => 'MITRA KOLABORASI',
-            'sub'   => 'Sponsor Aktivitas Program',
-            'logo'  => asset('images/payment/Mandiri.svg'),
-        ],
-        [
-            'name'  => 'Bank BCA',
-            'badge' => 'MITRA PENYALURAN',
-            'sub'   => 'Dukungan Layanan Donasi',
-            'logo'  => asset('images/payment/bca.png'),
-        ],
-        [
-            'name'  => 'Bank BNI',
-            'badge' => 'MITRA KEBAIKAN',
-            'sub'   => 'Sinergi Program Sosial',
-            'logo'  => asset('images/payment/bni.png'),
-        ],
-    ];
-@endphp
-<section class="sponsor-fan-section" id="sponsor">
-    <div class="sponsor-fan__wrap">
-        <div class="sponsor-fan__head">
-            <span class="sponsor-fan__kicker">Didukung Oleh</span>
-            <h2 class="sponsor-fan__title">Sponsor Kami</h2>
-        </div>
-
-        <div class="sp-acc-track" id="sponsorAccordion">
-            @foreach($sponsorItems as $sIdx => $sp)
-                <div class="sp-acc-item {{ $sIdx === 0 ? 'is-active' : '' }}"
-                     data-sp-idx="{{ $sIdx }}"
-                     tabindex="0"
-                     role="button"
-                     aria-label="Sponsor {{ $sp['name'] }}">
-                    <div class="sp-acc-logo-wrap">
-                        <img class="sp-acc-logo" src="{{ $sp['logo'] }}" alt="Logo {{ $sp['name'] }}" loading="lazy" draggable="false"/>
-                    </div>
-                </div>
-            @endforeach
         </div>
     </div>
 </section>

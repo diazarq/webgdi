@@ -1499,7 +1499,9 @@
 </section>
 @endif
 
+@include('website.partials.subprogram-gallery-compare', ['galeri' => $galeri ?? [], 'galleryTitle' => 'Peace Qurban'])
 @include('website.partials.subprogram-testimoni', ['testimoni' => $testimoni ?? null])
+@include('website.partials.subprogram-faq', ['faq' => $faq ?? [], 'faqTitle' => 'Peace Qurban'])
 @include('website.partials.program-cta', ['ctaTitle' => 'Peace Qurban'])
 
 @endsection

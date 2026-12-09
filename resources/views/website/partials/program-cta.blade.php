@@ -20,21 +20,28 @@
         position: relative;
         z-index: 30;
         background: #ffffff;
-        padding: 64px 24px 96px;
+        padding: 76px 24px 84px;
+        border-top: 1px solid #e5ebe7;
+        border-bottom: 1px solid #e5ebe7;
     }
 
     .program-cta-frame {
         position: relative;
         max-width: 1120px;
         margin: 0 auto;
-        padding: 0;
+        padding: 52px 56px;
+        background: #fbfdfb;
+        border: 1px solid #dce6e0;
+        border-radius: 24px;
+        box-shadow: 0 12px 34px -22px rgba(11, 36, 25, 0.14);
+        overflow: visible;
     }
 
     .program-cta__visual {
         position: relative;
         width: 100%;
         max-width: 680px;
-        margin: 0 auto 56px;
+        margin: 0 auto 40px;
         overflow: hidden;
     }
 
@@ -56,6 +63,8 @@
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
         align-items: end;
         gap: 40px;
+        padding-top: 36px;
+        border-top: 1px solid #e2ebe5;
     }
 
     .program-cta__headline {
@@ -313,13 +322,19 @@
             padding: 48px 20px 72px;
         }
 
+        .program-cta-frame {
+            padding: 32px 22px;
+            border-radius: 18px;
+        }
+
         .program-cta__visual {
-            margin-bottom: 36px;
+            margin-bottom: 28px;
         }
 
         .program-cta__bottom {
             grid-template-columns: 1fr;
             gap: 28px;
+            padding-top: 26px;
         }
 
         .program-cta__action {

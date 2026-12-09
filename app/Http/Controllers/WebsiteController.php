@@ -813,6 +813,325 @@ class WebsiteController extends Controller
         ]);
     }
 
+    protected function resolveSubprogramFaq($programSlug, $slug, $dokumentasiId = null)
+    {
+        if ($dokumentasiId) {
+            $rows = ProgramFaq::where('program', $programSlug)
+                ->where('program_dokumentasi_id', $dokumentasiId)
+                ->orderBy('urutan')
+                ->orderBy('id')
+                ->get();
+
+            if ($rows->isNotEmpty()) {
+                return $rows->map(function ($row) {
+                    return [
+                        'question' => $row->pertanyaan,
+                        'answer'   => $row->jawaban,
+                    ];
+                })->all();
+            }
+        }
+
+        return $this->subprogramFaqCatalog($slug);
+    }
+
+    protected function subprogramFaqCatalog($slug)
+    {
+        $catalog = [
+            'wakaf-hibah' => [
+                [
+                    'question' => 'Bagaimana bentuk penyaluran Wakaf & Hibah di LAZ Graha Dhuafa Indonesia?',
+                    'answer'   => 'Dana dan aset Wakaf & Hibah dikelola secara amanah untuk menopang fasilitas dakwah, sarana pendidikan Al-Qur\'an, dan program pemberdayaan sosial yang manfaatnya terus mengalir bagi masyarakat dhuafa.',
+                ],
+                [
+                    'question' => 'Apakah wakaf bisa ditunaikan secara tunai atau patungan bersama keluarga?',
+                    'answer'   => 'Ya, Anda dapat berwakaf melalui wakaf tunai/uang dengan nominal yang fleksibel maupun berpatungan atas nama pribadi dan keluarga.',
+                ],
+                [
+                    'question' => 'Apakah tersedia laporan perkembangan dan dokumentasi pemanfaatan wakaf?',
+                    'answer'   => 'Setiap pewakaf dan donatur memperoleh informasi penyaluran serta dokumentasi kegiatan melalui layanan resmi Graha Dhuafa Indonesia secara transparan.',
+                ],
+                [
+                    'question' => 'Siapa saja penerima manfaat utama dari program Wakaf & Hibah ini?',
+                    'answer'   => 'Penerima manfaat meliputi masyarakat dhuafa, anak yatim, santri penghafal Al-Qur\'an, madrasah binaan, serta kelompok asnaf fisabilillah yang membutuhkan dukungan fasilitas.',
+                ],
+                [
+                    'question' => 'Bagaimana cara berdiskusi atau menyerahkan hibah barang/properti?',
+                    'answer'   => 'Anda dapat menghubungi tim LAZ Graha Dhuafa Indonesia melalui tombol Hubungi Kami atau menu ZIS & Wakaf untuk pendampingan akad serta survei lokasi.',
+                ],
+            ],
+            'peace-qurban' => [
+                [
+                    'question' => 'Ke mana saja daging dan olahan Peace Qurban disalurkan?',
+                    'answer'   => 'Penyaluran difokuskan ke wilayah pelosok nusantara, daerah 3T, serta kantong-kantong masyarakat dhuafa agar keberkahan Idul Adha dirasakan merata.',
+                ],
+                [
+                    'question' => 'Mengapa sebagian daging qurban diolah menjadi rendang atau bakso?',
+                    'answer'   => 'Pengolahan pangan bernutrisi seperti rendang dan bakso qurban menjaga ketahanan pangan lebih lama sehingga aman dikirim ke daerah terjauh dan langsung siap disantap.',
+                ],
+                [
+                    'question' => 'Bagaimana jaminan syarat sah penyembelihan hewan qurban?',
+                    'answer'   => 'Seluruh hewan dipilih sesuai kriteria kesehatan dan syariat (cukup umur dan bebas cacat) serta disembelih langsung sesuai ketentuan syariat pada hari Tasyrik.',
+                ],
+                [
+                    'question' => 'Apakah mudhohi (pequrban) akan mendapatkan dokumentasi atau laporan?',
+                    'answer'   => 'Ya, setelah proses pemotongan dan distribusi selesai, laporan beserta dokumentasi penyaluran dikirimkan kepada masing-masing mudhohi.',
+                ],
+                [
+                    'question' => 'Kapan pendaftaran Peace Qurban dibuka dan bagaimana cara daftarnya?',
+                    'answer'   => 'Pendaftaran dibuka sepanjang menjelang Idul Adha dengan pilihan paket hewan maupun qurban kolektif yang bisa dikonsultasikan langsung dengan tim kami.',
+                ],
+            ],
+            'hadiah-guru-ngaji' => [
+                [
+                    'question' => 'Siapa saja kriteria penerima manfaat Hadiah Guru Ngaji & Honorer?',
+                    'answer'   => 'Penerima manfaat adalah ustadz/ustadzah pengajar Al-Qur\'an di TPQ/TPA, majelis taklim, serta guru honorer prasejahtera di wilayah binaan maupun pelosok.',
+                ],
+                [
+                    'question' => 'Apa saja isi paket apresiasi yang diberikan kepada para pendidik?',
+                    'answer'   => 'Bantuan berupa paket sembako keluarga, bingkisan kebutuhan rumah tangga, perlengkapan ibadah, serta santunan kafalah untuk menunjang kesejahteraan guru.',
+                ],
+                [
+                    'question' => 'Bagaimana proses verifikasi guru ngaji yang berhak menerima?',
+                    'answer'   => 'Tim lapangan LAZ Graha Dhuafa Indonesia melakukan pendataan dan survei langsung ke lingkungan tempat mengajar untuk memastikan bantuan tepat sasaran.',
+                ],
+                [
+                    'question' => 'Bisakah saya mengusulkan guru ngaji di lingkungan sekitar saya?',
+                    'answer'   => 'Tentu, Anda dapat menghubungi tim kami dengan menyertakan profil singkat serta lokasi pengabdian guru tersebut untuk ditindaklanjuti verifikasinya.',
+                ],
+                [
+                    'question' => 'Apakah program ini berjalan rutin atau hanya pada momen tertentu?',
+                    'answer'   => 'Program berjalan berkelanjutan sepanjang tahun sebagai bentuk penghormatan rutin terhadap jasa para penjaga nilai Qur\'ani dan pendidikan anak bangsa.',
+                ],
+            ],
+            'sedekah-alquran' => [
+                [
+                    'question' => 'Jenis mushaf Al-Qur\'an apa yang disalurkan dalam program ini?',
+                    'answer'   => 'Kami menyalurkan mushaf Al-Qur\'an standar Kemenag dengan cetakan jelas dan kertas berkualitas, termasuk edisi tajwid dan Iqra untuk santri pemula.',
+                ],
+                [
+                    'question' => 'Ke lembaga apa saja Al-Qur\'an ini didistribusikan?',
+                    'answer'   => 'Mushaf disalurkan ke TPQ, rumah tahfidz, musholla, pesantren pelosok, serta komunitas pengajian yang masih kekurangan Al-Qur\'an layak pakai.',
+                ],
+                [
+                    'question' => 'Bisakah donasi Sedekah Al-Qur\'an diniatkan atas nama orang tua yang sudah wafat?',
+                    'answer'   => 'Ya, sedekah jariyah mushaf Al-Qur\'an sangat dianjurkan untuk diniatkan pahalanya bagi orang tua maupun keluarga tercinta.',
+                ],
+                [
+                    'question' => 'Bagaimana jika saya hanya mampu bersedekah tidak sebesar harga satu mushaf penuh?',
+                    'answer'   => 'Donasi dengan nominal berapa pun akan dihimpun dan digabungkan bersama donatur lain sehingga tetap berkontribusi mencetak dan menyalurkan mushaf.',
+                ],
+                [
+                    'question' => 'Apakah lembaga atau majelis saya bisa mengajukan permohonan Al-Qur\'an?',
+                    'answer'   => 'Lembaga pendidikan Al-Qur\'an maupun pengurus masjid yang membutuhkan dapat menghubungi tim kami untuk pendataan kebutuhan mushaf.',
+                ],
+            ],
+            'bandung-berdzikir' => [
+                [
+                    'question' => 'Apa fokus utama kegiatan dari program Bandung Berdzikir?',
+                    'answer'   => 'Bandung Berdzikir menghadirkan majelis dzikir, muhasabah, kajian keislaman, dan doa bersama yang dipadukan dengan aksi kepedulian sosial bagi masyarakat dhuafa.',
+                ],
+                [
+                    'question' => 'Apakah majelis ini terbuka untuk masyarakat umum di luar Bandung?',
+                    'answer'   => 'Sangat terbuka. Jamaah dari berbagai daerah dapat hadir langsung maupun ikut menyimak rangkaian syiar serta berpartisipasi dalam gerakan infaqnya.',
+                ],
+                [
+                    'question' => 'Bagaimana bentuk dampak sosial dari setiap agenda Bandung Berdzikir?',
+                    'answer'   => 'Setiap rangkaian acara disinergikan dengan santunan yatim, pembagian paket kebaikan, dan penghimpunan infaq bagi penerima manfaat di sekitar lokasi majelis.',
+                ],
+                [
+                    'question' => 'Di mana informasi jadwal dan lokasi agenda Bandung Berdzikir diumumkan?',
+                    'answer'   => 'Jadwal terbaru diinformasikan melalui halaman Program Budaya, KabarGDI, serta kanal komunikasi resmi LAZ Graha Dhuafa Indonesia.',
+                ],
+                [
+                    'question' => 'Bisakah komunitas atau masjid menjadi mitra penyelenggara Bandung Berdzikir?',
+                    'answer'   => 'Ya, DKM masjid, komunitas, maupun instansi dapat berkolaborasi menjadi tuan rumah atau sponsor kebaikan melalui tim program kami.',
+                ],
+            ],
+            'cinta-bersama' => [
+                [
+                    'question' => 'Bantuan apa saja yang difokuskan pada program Cinta Bersama?',
+                    'answer'   => 'Cinta Bersama memfokuskan bantuan kemanusiaan darurat, dukungan warga terdampak bencana, penyaluran logistik darurat, serta santunan warga prasejahtera yang sedang kesulitan.',
+                ],
+                [
+                    'question' => 'Seberapa cepat tim merespons kondisi darurat atau bencana?',
+                    'answer'   => 'Tim siaga kami berkoordinasi dengan relawan lapangan dan otoritas setempat untuk segera menyalurkan bantuan logistik dasar sesuai kebutuhan mendesak.',
+                ],
+                [
+                    'question' => 'Selain donasi dana, apakah bisa berkontribusi sebagai relawan?',
+                    'answer'   => 'Tentu. Kami membuka ruang partisipasi relawan kemanusiaan maupun kolaborasi komunitas untuk bersama-sama turun melayani warga terdampak.',
+                ],
+                [
+                    'question' => 'Bagaimana penyaluran bantuan dipastikan tepat kepada keluarga yang berhak?',
+                    'answer'   => 'Setiap penerima manfaat dicatat melalui asesmen lapangan agar distribusi kebutuhan pokok, perlengkapan keluarga, dan santunan tidak tumpang tindih.',
+                ],
+                [
+                    'question' => 'Apakah perusahaan atau komunitas dapat menyalurkan CSR lewat Cinta Bersama?',
+                    'answer'   => 'Ya, kami memfasilitasi program kolaborasi kemanusiaan bagi mitra korporasi dan komunitas lengkap dengan dokumentasi penyaluran.',
+                ],
+            ],
+            'cinta-bersatu' => [
+                [
+                    'question' => 'Apa tujuan utama pemberdayaan melalui program Cinta Bersatu?',
+                    'answer'   => 'Cinta Bersatu mendorong penguatan ukhuwah dan kemandirian warga lewat aksi bakti sosial kolaboratif, santunan keluarga, serta penguatan komunitas binaan.',
+                ],
+                [
+                    'question' => 'Siapa saja yang bisa terlibat dalam kegiatan Cinta Bersatu?',
+                    'answer'   => 'Komunitas lokal, organisasi pemuda, jamaah masjid, relawan, dan para donatur dapat bergandengan tangan dalam satu agenda kebaikan bersama.',
+                ],
+                [
+                    'question' => 'Kegiatan apa yang biasa dijalankan dalam aksi Cinta Bersatu?',
+                    'answer'   => 'Mulai dari layanan sosial warga, pembagian sembako terpadu, gotong royong fasilitas umum, hingga pendampingan warga rentan secara berkala.',
+                ],
+                [
+                    'question' => 'Apakah kegiatan ini menjangkau wilayah pinggiran kota maupun pedesaan?',
+                    'answer'   => 'Ya, kami memetakan kampung dan wilayah binaan yang minim akses bantuan agar sentuhan solidaritas sosial tersebar lebih adil.',
+                ],
+                [
+                    'question' => 'Bagaimana mekanisme pengajuan kolaborasi komunitas?',
+                    'answer'   => 'Cukup hubungi tim Graha Dhuafa Indonesia melalui tombol Hubungi Kami untuk mendiskusikan rencana aksi, kebutuhan lapangan, dan jadwal pelaksanaan.',
+                ],
+            ],
+            'cinta-bergerak' => [
+                [
+                    'question' => 'Program pemberdayaan apa saja yang tercakup dalam Cinta Bergerak?',
+                    'answer'   => 'Cinta Bergerak berfokus pada aksi gerak cepat kemanusiaan, layanan ambulans/kesehatan dhuafa, serta respon tanggap darurat di wilayah membutuhkan.',
+                ],
+                [
+                    'question' => 'Bagaimana kriteria masyarakat yang berhak mengakses layanan kesehatan dhuafa?',
+                    'answer'   => 'Masyarakat prasejahtera atau asnaf fakir dan miskin yang kesulitan mengakses layanan berobat atau mobilitas pasien ke fasilitas kesehatan.',
+                ],
+                [
+                    'question' => 'Apakah ada syarat administratif untuk pengajuan bantuan darurat?',
+                    'answer'   => 'Tim akan melakukan verifikasi ringkas data keluarga dan surat keterangan medis/darurat agar bantuan segera diproses tanpa birokrasi berbelit.',
+                ],
+                [
+                    'question' => 'Bagaimana donatur memantau aliran kebaikan dari program Cinta Bergerak?',
+                    'answer'   => 'Setiap aksi respon cepat dan penyaluran didokumentasikan serta dipublikasikan melalui laporan berkala dan KabarGDI.',
+                ],
+                [
+                    'question' => 'Bisakah donatur mendukung operasional armada dan logistik Cinta Bergerak?',
+                    'answer'   => 'Sangat bisa. Dukungan dana operasional kesehatan, obat-obatan, dan logistik darurat sangat membantu menjaga kesiapsiagaan tim setiap saat.',
+                ],
+            ],
+            'insan-kreatif' => [
+                [
+                    'question' => 'Siapa sasaran utama dari program pemberdayaan Insan Kreatif?',
+                    'answer'   => 'Pemuda dhuafa, keluarga prasejahtera, dan pelaku usaha mikro rintisan yang memiliki kemauan belajar dan potensi keterampilan untuk hidup lebih mandiri.',
+                ],
+                [
+                    'question' => 'Bentuk dukungan apa yang diberikan dalam program Insan Kreatif?',
+                    'answer'   => 'Peserta mendapatkan pelatihan keterampilan praktis, pendampingan usaha mikro, penguatan manajemen, serta dukungan modal/alat kerja produktif.',
+                ],
+                [
+                    'question' => 'Apakah peserta masih didampingi setelah pelatihan selesai?',
+                    'answer'   => 'Ya, tim melakukan pendampingan lanjutan dan pemantauan perkembangan usaha agar penerima manfaat benar-benar bertumbuh menuju kemandirian.',
+                ],
+                [
+                    'question' => 'Bagaimana proses seleksi peserta binaan Insan Kreatif?',
+                    'answer'   => 'Calon penerima manfaat melalui tahapan asesmen ekonomi keluarga dan wawancara minat usaha untuk memetakan bantuan yang paling tepat.',
+                ],
+                [
+                    'question' => 'Apakah mitra usaha atau praktisi bisa menjadi mentor dalam program ini?',
+                    'answer'   => 'Kami sangat menyambut praktisi, UMKM mitra, maupun mentor bisnis untuk berbagi ilmu dan membimbing para penerima manfaat Insan Kreatif.',
+                ],
+            ],
+            'senyum-bahagia' => [
+                [
+                    'question' => 'Apa fokus utama dari program Senyum Bahagia?',
+                    'answer'   => 'Senyum Bahagia menghadirkan kebahagiaan bagi anak yatim dan dhuafa melalui santunan berkala, belanja kebutuhan sekolah/sandang, serta eduwisata ceria.',
+                ],
+                [
+                    'question' => 'Kapan saja santunan dan kegiatan Senyum Bahagia dilaksanakan?',
+                    'answer'   => 'Dilaksanakan rutin pada momen-momen tematik kebaikan maupun agenda pembinaan anak yatim binaan LAZ Graha Dhuafa Indonesia.',
+                ],
+                [
+                    'question' => 'Siapa saja kategori anak yang menjadi penerima manfaat?',
+                    'answer'   => 'Anak yatim, piatu, serta anak dari keluarga dhuafa yang membutuhkan perhatian pemenuhan kebutuhan pendidikan, gizi, dan pendampingan psikososial.',
+                ],
+                [
+                    'question' => 'Bisakah donatur menjadi orang tua asuh atau sponsor penuh satu anak?',
+                    'answer'   => 'Ya, Anda dapat berpartisipasi lewat donasi berkala ataupun mengambil peran sponsor penuh untuk mendukung biaya kebutuhan anak binaan.',
+                ],
+                [
+                    'question' => 'Bagaimana cara berkolaborasi menggelar acara santunan bersama kantor atau komunitas?',
+                    'answer'   => 'Hubungi tim kami untuk menyusun konsep acara santunan anak yatim yang terstruktur, edukatif, dan penuh kehangatan.',
+                ],
+            ],
+            'senyum-taqwa' => [
+                [
+                    'question' => 'Kegiatan pembinaan apa yang dijalankan dalam program Senyum Taqwa?',
+                    'answer'   => 'Senyum Taqwa memfasilitasi beasiswa pendidikan karakter Qur\'ani, halaqah tahfidz, pembinaan akhlak, serta dukungan sarana belajar anak yatim dan dhuafa.',
+                ],
+                [
+                    'question' => 'Apakah program ini mencakup pendampingan sekolah formal?',
+                    'answer'   => 'Selain penguatan nilai agama dan Al-Qur\'an, penerima manfaat juga mendapat dukungan penunjang pendidikan agar tetap berprestasi di sekolahnya.',
+                ],
+                [
+                    'question' => 'Siapa tenaga pengajar atau pembina di Senyum Taqwa?',
+                    'answer'   => 'Anak-anak dibimbing oleh ustadz, mentor muda, dan pembina pendidikan berdedikasi yang memahami pendekatan ramah anak.',
+                ],
+                [
+                    'question' => 'Bagaimana transparansi penyaluran dana beasiswa bagi para donatur?',
+                    'answer'   => 'Perkembangan hafalan, kehadiran pembinaan, serta penyaluran fasilitas belajar dilaporkan secara berkala kepada para donatur pendukung.',
+                ],
+                [
+                    'question' => 'Bagaimana cara menyalurkan dukungan rutin untuk santri Senyum Taqwa?',
+                    'answer'   => 'Anda dapat memulai kontribusi rutin bulanan atau sekali salur dengan menghubungi layanan resmi Graha Dhuafa Indonesia.',
+                ],
+            ],
+            'jumat-berbagi' => [
+                [
+                    'question' => 'Apa saja rangkaian kegiatan pada program Jumat Berbagi?',
+                    'answer'   => 'Setiap hari Jumat, relawan menyambangi pondok yatim atau wilayah binaan untuk sesi storytelling akhlak, murojaah hafalan surat pendek, dan berbagi makanan serta bingkisan.',
+                ],
+                [
+                    'question' => 'Siapa penerima manfaat dari penyaluran Jumat Berbagi?',
+                    'answer'   => 'Anak yatim dhuafa, santri penghafal Al-Qur\'an, pekerja sektor informal harian, serta keluarga prasejahtera di titik penyaluran rutin.',
+                ],
+                [
+                    'question' => 'Apakah donatur bisa menitipkan makanan siap saji atau paket alat tulis?',
+                    'answer'   => 'Bisa sekali. Selain sedekah dana, donatur dapat berkoordinasi dengan tim kami untuk menyalurkan paket makanan bergizi, susu, maupun ATK anak.',
+                ],
+                [
+                    'question' => 'Di mana saja titik pelaksanaan Jumat Berbagi berlangsung?',
+                    'answer'   => 'Kegiatan bergilir di berbagai pondok yatim, rumah tahfidz, dan kantong pemukiman dhuafa di Bandung dan wilayah binaan lainnya.',
+                ],
+                [
+                    'question' => 'Bagaimana cara ikut menjadi relawan pada agenda Jumat Berbagi?',
+                    'answer'   => 'Anda dapat mendaftarkan diri lewat tombol Hubungi Kami untuk bergabung dalam jadwal aksi berbagi setiap pekannya.',
+                ],
+            ],
+        ];
+
+        if (isset($catalog[$slug])) {
+            return $catalog[$slug];
+        }
+
+        return [
+            [
+                'question' => 'Bagaimana cara berpartisipasi atau berdonasi pada program ini?',
+                'answer'   => 'Anda dapat menunaikan zakat, infaq, sedekah, maupun kolaborasi program melalui kanal resmi LAZ Graha Dhuafa Indonesia atau menghubungi tim kami langsung.',
+            ],
+            [
+                'question' => 'Siapa saja penerima manfaat utama program ini?',
+                'answer'   => 'Program ini diprioritaskan bagi asnaf yang berhak seperti fakir, miskin, yatim dhuafa, serta masyarakat terdampak yang membutuhkan dukungan berkelanjutan.',
+            ],
+            [
+                'question' => 'Bagaimana laporan penyaluran dana program disampaikan?',
+                'answer'   => 'Setiap penyaluran dicatat dan dipublikasikan secara berkala melalui laporan program dan informasi resmi kepada para donatur.',
+            ],
+            [
+                'question' => 'Bisakah perusahaan atau komunitas berkolaborasi dalam program ini?',
+                'answer'   => 'Tentu, kami membuka kemitraan bersama instansi, komunitas, dan perusahaan untuk memperluas jangkauan manfaat.',
+            ],
+            [
+                'question' => 'Ke mana saya dapat menghubungi jika membutuhkan konsultasi lebih lanjut?',
+                'answer'   => 'Silakan klik tombol Hubungi Kami untuk terhubung langsung dengan tim layanan donatur Graha Dhuafa Indonesia.',
+            ],
+        ];
+    }
+
     public function index_wakaf_hibah()
     {
         $programSlug = 'budaya';
@@ -830,10 +1149,7 @@ class WebsiteController extends Controller
         /* statistik & FAQ: data kegiatan dulu, lalu data level program */
         $statistik = $this->wakafProgramData(ProgramStatistik::class, $programSlug, $dokumentasiId);
 
-        $faq = $this->wakafProgramData(ProgramFaq::class, $programSlug, $dokumentasiId)
-            ->map(function ($row) {
-                return ['question' => $row->pertanyaan, 'answer' => $row->jawaban];
-            })->all();
+        $faq = $this->resolveSubprogramFaq($programSlug, 'wakaf-hibah', $dokumentasiId);
 
         /* manfaat: data kegiatan, level program, lalu teks bawaan halaman */
         $manfaat = $this->wakafProgramData(ProgramManfaat::class, $programSlug, $dokumentasiId)
@@ -932,6 +1248,7 @@ class WebsiteController extends Controller
 
         $landing = ProgramLanding::where('slug', 'peace-qurban')->where('status', 'A')->first();
         $testimoniCatalog = $this->subprogramTestimoniCatalog();
+        $faq = $this->resolveSubprogramFaq($programSlug, 'peace-qurban', $dokumentasiId);
 
         return view('website.page-peace-qurban', [
             'pageTitle'   => 'Peace Qurban — Graha Dhuafa Indonesia',
@@ -939,6 +1256,7 @@ class WebsiteController extends Controller
             'landing'     => $landing,
             'dokumentasi' => $dokumentasi,
             'testimoni'   => $testimoniCatalog['budaya']['peace-qurban'] ?? null,
+            'faq'         => $faq,
         ]);
     }
 
@@ -1616,6 +1934,7 @@ class WebsiteController extends Controller
         }
 
         $testimoniCatalog = $this->subprogramTestimoniCatalog();
+        $faq = $this->resolveSubprogramFaq($programSlug, $slug, $dokumentasi ? $dokumentasi->id : null);
 
         return view('website.page-kegiatan-budaya', [
             'pageTitle'   => $item['page_title'],
@@ -1623,6 +1942,7 @@ class WebsiteController extends Controller
             'galeri'      => $galeri->all(),
             'dokumentasi' => $dokumentasi,
             'testimoni'   => $testimoniCatalog[$programSlug][$slug] ?? null,
+            'faq'         => $faq,
         ]);
     }
 

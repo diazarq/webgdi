@@ -1547,7 +1547,9 @@
 </section>
 @endif
 
+@include('website.partials.subprogram-gallery-compare', ['galeri' => $galeri ?? [], 'galleryTitle' => 'Wakaf & Hibah'])
 @include('website.partials.subprogram-testimoni', ['testimoni' => $testimoni ?? null])
+@include('website.partials.subprogram-faq', ['faq' => $faq ?? [], 'faqTitle' => 'Wakaf & Hibah'])
 @include('website.partials.program-cta', ['ctaTitle' => 'Wakaf & Hibah'])
 
 @endsection

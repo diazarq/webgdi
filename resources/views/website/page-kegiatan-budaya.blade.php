@@ -2429,7 +2429,9 @@
 </section>
 @endif
 
+@include('website.partials.subprogram-gallery-compare', ['galeri' => $galeri ?? [], 'galleryTitle' => $item['brand'] ?? 'Program'])
 @include('website.partials.subprogram-testimoni', ['testimoni' => $testimoni ?? null])
+@include('website.partials.subprogram-faq', ['faq' => $faq ?? [], 'faqTitle' => $item['brand'] ?? 'Program'])
 @include('website.partials.program-cta', ['ctaTitle' => $item['brand'] ?? 'Program'])
 
 @endsection
