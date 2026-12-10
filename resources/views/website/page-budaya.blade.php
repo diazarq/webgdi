@@ -1696,75 +1696,54 @@
         }
     }
 
-    /* ================= CTA Kolaborasi (Editorial Halftone Hands) ================= */
+    /* ================= CTA Kolaborasi (Full-Bleed Banner) ================= */
     .program-cta-section {
         position: relative;
-        z-index: 30;
-        background: #ffffff;
-        padding: 76px 24px 84px;
-        border-top: 1px solid #e5ebe7;
-        border-bottom: 1px solid #e5ebe7;
-    }
-
-    .program-cta-frame {
-        position: relative;
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 52px 56px;
-        background: #fbfdfb;
-        border: 1px solid #dce6e0;
-        border-radius: 24px;
-        box-shadow: 0 12px 34px -22px rgba(11, 36, 25, 0.14);
-        overflow: visible;
-    }
-
-    .program-cta__visual {
-        position: relative;
-        width: 100%;
-        max-width: 680px;
-        margin: 0 auto 40px;
+        z-index: 20;
+        min-height: 500px;
+        display: flex;
+        align-items: center;
+        padding: 120px 24px;
+        background-color: #062115;
+        background-size: cover;
+        background-position: center;
         overflow: hidden;
+        font-family: 'Manrope', sans-serif;
     }
 
-    .program-cta__img {
-        display: block;
+    .program-cta-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+            95deg,
+            rgba(4, 24, 15, 0.86) 0%,
+            rgba(4, 24, 15, 0.72) 55%,
+            rgba(4, 24, 15, 0.62) 100%
+        );
+    }
+
+    .program-cta-inner {
+        position: relative;
+        z-index: 2;
         width: 100%;
-        height: auto;
-        mix-blend-mode: multiply;
-        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-        will-change: transform;
-    }
-
-    .program-cta-frame:hover .program-cta__img {
-        transform: scale(1.025);
-    }
-
-    .program-cta__bottom {
+        max-width: 1140px;
+        margin: 0 auto;
         display: grid;
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        align-items: end;
-        gap: 40px;
-        padding-top: 36px;
-        border-top: 1px solid #e2ebe5;
+        align-items: center;
+        gap: 48px;
     }
 
     .program-cta__headline {
         margin: 0;
         font-family: 'Manrope', sans-serif;
-        font-size: clamp(28px, 3.6vw, 44px);
+        font-size: clamp(32px, 4vw, 50px);
         font-weight: 700;
         line-height: 1.22;
         letter-spacing: -0.025em;
-        color: #0b2419;
-    }
-
-    .program-cta__headline-accent {
-        font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-        font-style: italic;
-        font-weight: 500;
-        font-size: 1.18em;
-        letter-spacing: -0.01em;
-        color: #00875A;
+        color: #ffffff;
     }
 
     .program-cta__action {
@@ -1772,16 +1751,16 @@
         flex-direction: column;
         align-items: flex-end;
         text-align: right;
-        gap: 20px;
+        gap: 18px;
     }
 
     .program-cta__subcopy {
         margin: 0;
-        max-width: 340px;
+        max-width: 400px;
         font-family: 'Manrope', sans-serif;
         font-size: 14.5px;
-        line-height: 1.6;
-        color: #5a6b63;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.86);
     }
 
     .program-cta__btn {
@@ -1789,53 +1768,67 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        padding: 14px 28px;
-        background: #0b2419;
+        padding: 13px 28px;
+        background: #00875A;
         color: #ffffff !important;
         font-family: 'Manrope', sans-serif;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 0.01em;
         text-decoration: none !important;
         border: none;
-        border-radius: 4px;
+        border-radius: 999px;
         cursor: pointer;
+        box-shadow: 0 14px 28px -10px rgba(0, 135, 90, 0.55);
         transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .program-cta__btn-chev {
-        font-size: 18px;
-        transition: transform 0.25s ease;
-    }
-
-    .cta-dropdown.is-open .program-cta__btn-chev {
-        transform: rotate(180deg);
-    }
-
     .program-cta__btn:hover {
-        background: #00875A;
+        background: #079b69;
         transform: translateY(-2px);
-        box-shadow: 0 12px 24px -10px rgba(0, 135, 90, 0.45);
+        box-shadow: 0 18px 34px -10px rgba(0, 135, 90, 0.65);
+    }
+
+    .program-cta__contacts {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px 20px;
+        margin-top: 2px;
+    }
+
+    .program-cta__contact-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.82) !important;
+        text-decoration: none !important;
+        transition: color 0.2s ease;
+    }
+
+    .program-cta__contact-link:hover {
+        color: #6ee7b7 !important;
+    }
+
+    .program-cta__contact-link iconify-icon {
+        font-size: 16px;
+        color: #6ee7b7;
+        flex-shrink: 0;
     }
 
     @media (max-width: 767px) {
         .program-cta-section {
-            padding: 48px 20px 72px;
+            min-height: 0;
+            padding: 64px 20px;
         }
 
-        .program-cta-frame {
-            padding: 32px 22px;
-            border-radius: 18px;
-        }
-
-        .program-cta__visual {
-            margin-bottom: 28px;
-        }
-
-        .program-cta__bottom {
+        .program-cta-inner {
             grid-template-columns: 1fr;
-            gap: 28px;
-            padding-top: 26px;
+            gap: 24px;
         }
 
         .program-cta__action {
@@ -1843,223 +1836,25 @@
             text-align: left;
         }
 
+        .program-cta__contacts {
+            justify-content: flex-start;
+        }
+
         .program-cta__subcopy {
             max-width: 100%;
         }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-        .program-cta__img {
-            transform: none !important;
-            transition: none !important;
-        }
-    }
-
-    /* ================= Dropdown Kontak Kolaborasi ================= */
-    .cta-dropdown {
-        position: relative;
-        display: inline-flex;
-        flex-direction: column;
-        align-items: flex-end;
-    }
-
-    .cta-dropdown__panel {
-        position: absolute;
-        top: calc(100% + 12px);
-        right: 0;
-        z-index: 40;
-        width: 370px;
-        max-width: calc(100vw - 40px);
-        background: #ffffff;
-        border: 1px solid #d9e5de;
-        border-radius: 20px;
-        padding: 20px 22px 18px;
-        box-shadow: 0 22px 48px -14px rgba(11, 36, 25, 0.18);
-        text-align: left;
-        font-family: 'Manrope', sans-serif;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-8px) scale(0.98);
-        transform-origin: top right;
-        transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s ease;
-    }
-
-    .cta-dropdown.is-open .cta-dropdown__panel {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0) scale(1);
-    }
-
-    .cta-dropdown__title {
-        margin: 0 0 12px;
-        font-size: 14.5px;
-        font-weight: 700;
-        color: #0b2419;
-    }
-
-    .cta-dropdown__list {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-    }
-
-    .cta-dropdown__item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 8px 0;
-    }
-
-    .cta-dropdown__link {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        text-decoration: none !important;
-        color: #0b2419;
-        transition: color 0.2s ease;
-    }
-
-    .cta-dropdown__link:hover {
-        color: #00875A;
-    }
-
-    .cta-dropdown__icon {
-        font-size: 19px;
-        color: #00875A;
-        flex-shrink: 0;
-    }
-
-    .cta-dropdown__meta {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-    }
-
-    .cta-dropdown__label {
-        font-size: 11.5px;
-        font-weight: 600;
-        color: #6a7c73;
-    }
-
-    .cta-dropdown__val {
-        font-size: 14px;
-        font-weight: 700;
-        color: inherit;
-        overflow-wrap: anywhere;
-    }
-
-    .cta-dropdown__copy {
-        border: none;
-        background: transparent;
-        padding: 4px 6px;
-        font-family: 'Manrope', sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        color: #5a6b63;
-        cursor: pointer;
-        flex-shrink: 0;
-        transition: color 0.2s ease;
-    }
-
-    .cta-dropdown__copy:hover,
-    .cta-dropdown__copy.is-copied {
-        color: #00875A;
-    }
-
-    .cta-dropdown__addr {
-        margin-top: 8px;
-        padding-top: 10px;
-        border-top: 1px solid #edf3ef;
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-        font-size: 12.5px;
-        line-height: 1.5;
-        color: #5a6b63;
-    }
-
-    .cta-dropdown__addr iconify-icon {
-        font-size: 17px;
-        color: #00875A;
-        flex-shrink: 0;
-        margin-top: 2px;
-    }
-
-    .cta-dropdown__footer {
-        margin-top: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 14px;
-    }
-
-    .cta-dropdown__cancel {
-        border: none;
-        background: transparent;
-        padding: 8px 10px;
-        font-family: 'Manrope', sans-serif;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: #4f6259;
-        cursor: pointer;
-        transition: color 0.2s ease;
-    }
-
-    .cta-dropdown__cancel:hover {
-        color: #0b2419;
-    }
-
-    .cta-dropdown__primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 9px 18px;
-        border-radius: 10px;
-        background: #00875A;
-        color: #ffffff !important;
-        font-family: 'Manrope', sans-serif;
-        font-size: 13.5px;
-        font-weight: 700;
-        text-decoration: none !important;
-        transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .cta-dropdown__primary:hover {
-        background: #066d4a;
-        transform: translateY(-1px);
-    }
-
-    @media (max-width: 767px) {
-        .cta-dropdown {
-            align-items: flex-start;
-        }
-
-        .cta-dropdown__panel {
-            right: auto;
-            left: 0;
-            transform-origin: top left;
-        }
-    }
-
     /* ================= FAQ (Interactive Folder + Sliding Paper) ================= */
     .faq-folder-section {
         position: relative;
         z-index: 10;
-        background: #f8faf8;
-        border-top: 1px solid #e5ebe7;
+        background: white;
         padding: 80px 24px 92px;
     }
 
     .faq-folder-frame {
         max-width: 1120px;
         margin: 0 auto;
-        background: #ffffff;
-        border: 1px solid #dce6e0;
-        border-radius: 22px;
-        padding: 64px 56px;
         display: grid;
         grid-template-columns: 280px minmax(0, 1fr);
         gap: 56px;
@@ -2772,7 +2567,6 @@
     $ctaContact = App\Helper::displayContact();
     $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? ''));
     $ctaEmail = trim((string) ($ctaContact['inst_email'] ?? ''));
-    $ctaAddr = trim((string) ($ctaContact['inst_addr'] ?? ''));
     $waDigits = preg_replace('/\D+/', '', $ctaTelp);
     if (substr($waDigits, 0, 1) === '0') {
         $waDigits = '62' . substr($waDigits, 1);
@@ -2780,82 +2574,46 @@
     $waText = rawurlencode('Halo Tim Graha Dhuafa Indonesia, saya ingin berkolaborasi pada Program ' . ($pilar['title'] ?? '') . '.');
     $ctaWaUrl = $waDigits ? ('https://wa.me/' . $waDigits . '?text=' . $waText) : '#';
     $ctaMailUrl = $ctaEmail ? ('mailto:' . $ctaEmail . '?subject=' . rawurlencode('Kolaborasi Program ' . ($pilar['title'] ?? ''))) : '#';
+    $ctaBgUrl = !empty($dokItems[0]['src']) ? $dokItems[0]['src'] : asset('website/assets/images/backgrounds/page-header-bg-3.jpeg');
 @endphp
-<section class="program-cta-section" id="kolaborasi">
-    <div class="program-cta-frame">
-        <div class="program-cta__visual">
-            <img class="program-cta__img"
-                 src="{{ asset('website/assets/images/custom/cta-helping-halftone.png') }}"
-                 alt="Ilustrasi saling membantu Graha Dhuafa Indonesia"
-                 loading="lazy"/>
-        </div>
+<section class="program-cta-section"
+         id="kolaborasi"
+         style="background-image: url('{{ $ctaBgUrl }}');">
+    <div class="program-cta-inner">
+        <h2 class="program-cta__headline">
+            Kebaikan besar dimulai<br/>dari satu uluran tangan.
+        </h2>
 
-        <div class="program-cta__bottom">
-            <h2 class="program-cta__headline">
-                <span class="program-cta__headline-accent">Kebaikan besar</span> dimulai<br/>dari satu uluran tangan.
-            </h2>
+        <div class="program-cta__action">
+            <p class="program-cta__subcopy">
+                Mari bersinergi bersama Graha Dhuafa Indonesia menghadirkan manfaat yang berkelanjutan.
+            </p>
 
-            <div class="program-cta__action">
-                <p class="program-cta__subcopy">
-                    Mari bersinergi bersama Graha Dhuafa Indonesia menghadirkan manfaat yang berkelanjutan.
-                </p>
-                <div class="cta-dropdown" id="collabDropdown">
-                    <button type="button"
-                            class="program-cta__btn"
-                            id="collabDropdownBtn"
-                            aria-expanded="false"
-                            aria-controls="collabDropdownPanel">
-                        <span>Ajukan Kolaborasi</span>
-                        <iconify-icon icon="mdi:chevron-down" class="program-cta__btn-chev" aria-hidden="true"></iconify-icon>
-                    </button>
+            <a href="{{ $ctaWaUrl }}"
+               @if($ctaWaUrl !== '#') target="_blank" rel="noopener" @endif
+               class="program-cta__btn">
+                Hubungi Sekarang
+            </a>
 
-                    <div class="cta-dropdown__panel" id="collabDropdownPanel" role="region" aria-label="Informasi kontak kemitraan">
-                        <p class="cta-dropdown__title">Hubungi Kami Melalui: </p>
-
-                        <div class="cta-dropdown__list">
-                            @if($ctaTelp)
-                                <div class="cta-dropdown__item">
-                                    <a href="{{ $ctaWaUrl }}" target="_blank" rel="noopener" class="cta-dropdown__link">
-                                        <iconify-icon icon="mdi:whatsapp" class="cta-dropdown__icon" aria-hidden="true"></iconify-icon>
-                                        <span class="cta-dropdown__meta">
-                                            <span class="cta-dropdown__label">WhatsApp Resmi</span>
-                                            <span class="cta-dropdown__val">{{ $ctaTelp }}</span>
-                                        </span>
-                                    </a>
-                                    <button type="button" class="cta-dropdown__copy" data-copy="{{ $ctaTelp }}">Salin</button>
-                                </div>
-                            @endif
-
-                            @if($ctaEmail)
-                                <div class="cta-dropdown__item">
-                                    <a href="{{ $ctaMailUrl }}" class="cta-dropdown__link">
-                                        <iconify-icon icon="mdi:email-outline" class="cta-dropdown__icon" aria-hidden="true"></iconify-icon>
-                                        <span class="cta-dropdown__meta">
-                                            <span class="cta-dropdown__label">Email Resmi</span>
-                                            <span class="cta-dropdown__val">{{ $ctaEmail }}</span>
-                                        </span>
-                                    </a>
-                                    <button type="button" class="cta-dropdown__copy" data-copy="{{ $ctaEmail }}">Salin</button>
-                                </div>
-                            @endif
-                        </div>
-
-
-                        <div class="cta-dropdown__footer">
-                            <button type="button" class="cta-dropdown__cancel" id="collabDropdownClose">Tutup</button>
-                            @if($ctaTelp)
-                                <a href="{{ $ctaWaUrl }}" target="_blank" rel="noopener" class="cta-dropdown__primary">Chat WhatsApp</a>
-                            @elseif($ctaEmail)
-                                <a href="{{ $ctaMailUrl }}" class="cta-dropdown__primary">Kirim Email</a>
-                            @endif
-                        </div>
-                    </div>
+            @if($ctaTelp || $ctaEmail)
+                <div class="program-cta__contacts">
+                    @if($ctaTelp)
+                        <a href="tel:{{ preg_replace('/\s+/', '', $ctaTelp) }}" class="program-cta__contact-link">
+                            <iconify-icon icon="mdi:phone-outline" aria-hidden="true"></iconify-icon>
+                            <span>{{ $ctaTelp }}</span>
+                        </a>
+                    @endif
+                    @if($ctaEmail)
+                        <a href="{{ $ctaMailUrl }}" class="program-cta__contact-link">
+                            <iconify-icon icon="mdi:email-outline" aria-hidden="true"></iconify-icon>
+                            <span>{{ $ctaEmail }}</span>
+                        </a>
+                    @endif
                 </div>
-            </div>
+            @endif
         </div>
     </div>
 </section>
-
 @endsection
 
 @push('script')
@@ -2880,67 +2638,6 @@
         });
     }
 
-    var collabDropdown = document.getElementById('collabDropdown');
-    var collabDropdownBtn = document.getElementById('collabDropdownBtn');
-    if (collabDropdown && collabDropdownBtn) {
-        var collabCloseBtn = document.getElementById('collabDropdownClose');
-
-        function setDropdownOpen(isOpen) {
-            collabDropdown.classList.toggle('is-open', isOpen);
-            collabDropdownBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        }
-
-        collabDropdownBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            setDropdownOpen(!collabDropdown.classList.contains('is-open'));
-        });
-
-        if (collabCloseBtn) {
-            collabCloseBtn.addEventListener('click', function () {
-                setDropdownOpen(false);
-            });
-        }
-
-        document.addEventListener('click', function (e) {
-            if (!collabDropdown.contains(e.target)) {
-                setDropdownOpen(false);
-            }
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && collabDropdown.classList.contains('is-open')) {
-                setDropdownOpen(false);
-            }
-        });
-
-        collabDropdown.querySelectorAll('[data-copy]').forEach(function (copyBtn) {
-            copyBtn.addEventListener('click', function () {
-                var val = copyBtn.getAttribute('data-copy');
-                if (!val) return;
-                var done = function () {
-                    copyBtn.textContent = 'Tersalin!';
-                    copyBtn.classList.add('is-copied');
-                    setTimeout(function () {
-                        copyBtn.textContent = 'Salin';
-                        copyBtn.classList.remove('is-copied');
-                    }, 1800);
-                };
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(val).then(done).catch(done);
-                } else {
-                    var ta = document.createElement('textarea');
-                    ta.value = val;
-                    ta.style.position = 'fixed';
-                    ta.style.opacity = '0';
-                    document.body.appendChild(ta);
-                    ta.select();
-                    try { document.execCommand('copy'); } catch (err) {}
-                    document.body.removeChild(ta);
-                    done();
-                }
-            });
-        });
-    }
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
