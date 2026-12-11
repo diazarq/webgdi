@@ -1741,9 +1741,74 @@
         font-family: 'Manrope', sans-serif;
         font-size: clamp(32px, 4vw, 50px);
         font-weight: 700;
-        line-height: 1.22;
+        line-height: 1.24;
         letter-spacing: -0.025em;
         color: #ffffff;
+    }
+
+    .program-cta__line {
+        display: block;
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .program-cta__line:nth-child(2) {
+        transition-delay: 0.14s;
+    }
+
+    .program-cta__headline.is-visible .program-cta__line {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .program-cta__accent-wrap {
+        position: relative;
+        display: inline-block;
+        padding-bottom: 6px;
+    }
+
+    @font-face {
+        font-family: 'TanFont';
+        src: url('{{ asset('website/assets/fonts/tan.otf') }}') format('opentype');
+    }
+
+    .program-cta__accent-text {
+        position: relative;
+        z-index: 1;
+        font-family: 'TanFont', serif;
+        font-style: italic;
+        font-weight: 300;
+        font-size: 56px;
+        color: #fd7f4b;
+        text-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    .program-cta__underline {
+        position: absolute;
+        left: 0;
+        bottom: -5px;
+        width: 100%;
+        height: 15px;
+        pointer-events: none;
+        overflow: visible;
+        filter: drop-shadow(0 4px 10px rgba(255, 255, 255, 0.45));
+        transition: filter 0.3s ease;
+    }
+
+    .program-cta__underline path {
+        stroke-dasharray: 280;
+        stroke-dashoffset: 280;
+        transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+    }
+
+    .program-cta__headline.is-visible .program-cta__underline path {
+        stroke-dashoffset: 0;
+    }
+
+    .program-cta__headline:hover .program-cta__underline {
+        filter: drop-shadow(0 4px 16px rgba(52, 211, 153, 0.75));
     }
 
     .program-cta__action {
@@ -1801,7 +1866,6 @@
     .program-cta__contact-link {
         display: inline-flex;
         align-items: center;
-        gap: 7px;
         font-family: 'Manrope', sans-serif;
         font-size: 13px;
         font-weight: 600;
@@ -1814,10 +1878,12 @@
         color: #6ee7b7 !important;
     }
 
-    .program-cta__contact-link iconify-icon {
-        font-size: 16px;
+    .program-cta__contact-link .ikon {
+        width: 20px;
+        height: 20px;
         color: #6ee7b7;
         flex-shrink: 0;
+        align-content: center;
     }
 
     @media (max-width: 767px) {
@@ -2576,12 +2642,21 @@
     $ctaMailUrl = $ctaEmail ? ('mailto:' . $ctaEmail . '?subject=' . rawurlencode('Kolaborasi Program ' . ($pilar['title'] ?? ''))) : '#';
     $ctaBgUrl = !empty($dokItems[0]['src']) ? $dokItems[0]['src'] : asset('website/assets/images/backgrounds/page-header-bg-3.jpeg');
 @endphp
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&display=swap">
 <section class="program-cta-section"
          id="kolaborasi"
          style="background-image: url('{{ $ctaBgUrl }}');">
     <div class="program-cta-inner">
-        <h2 class="program-cta__headline">
-            Kebaikan besar dimulai<br/>dari satu uluran tangan.
+        <h2 class="program-cta__headline" data-cta-reveal>
+            <span class="program-cta__line">Kebaikan besar dimulai</span>
+            <span class="program-cta__line">dari
+                <span class="program-cta__accent-wrap">
+                    <span class="program-cta__accent-text">Satu Uluran Tangan.</span>
+                    <svg class="program-cta__underline" viewBox="0 0 260 16" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M3 11.5C68 3.5 186 2.5 257 9.5" stroke="#34D399" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </span>
+            </span>
         </h2>
 
         <div class="program-cta__action">
@@ -2599,13 +2674,13 @@
                 <div class="program-cta__contacts">
                     @if($ctaTelp)
                         <a href="tel:{{ preg_replace('/\s+/', '', $ctaTelp) }}" class="program-cta__contact-link">
-                            <iconify-icon icon="mdi:phone-outline" aria-hidden="true"></iconify-icon>
+                            <iconify-icon icon="subway:call" class="ikon"></iconify-icon>
                             <span>{{ $ctaTelp }}</span>
                         </a>
                     @endif
                     @if($ctaEmail)
                         <a href="{{ $ctaMailUrl }}" class="program-cta__contact-link">
-                            <iconify-icon icon="mdi:email-outline" aria-hidden="true"></iconify-icon>
+                            <iconify-icon icon="ic:round-mail" class="ikon"></iconify-icon>
                             <span>{{ $ctaEmail }}</span>
                         </a>
                     @endif
@@ -2636,6 +2711,23 @@
                 btn.setAttribute('aria-expanded', 'true');
             }
         });
+    }
+
+    var ctaHeadlines = document.querySelectorAll('[data-cta-reveal]');
+    if (ctaHeadlines.length) {
+        if (!('IntersectionObserver' in window)) {
+            ctaHeadlines.forEach(function (el) { el.classList.add('is-visible'); });
+        } else {
+            var ctaIo = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        ctaIo.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.25 });
+            ctaHeadlines.forEach(function (el) { ctaIo.observe(el); });
+        }
     }
 
 })();

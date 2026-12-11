@@ -4,6 +4,15 @@
 
 @section('style')
 <style>
+    @font-face {
+        font-family: 'Handflair';
+        src: url('{{ asset("website/assets/fonts/Handflair.ttf") }}') format('truetype');
+    }
+
+    @font-face {
+        font-family: 'TanFont';
+        src: url('{{ asset("website/assets/fonts/tan.otf") }}') format('opentype');
+    }
     html {
         scroll-behavior: smooth;
     }
@@ -128,30 +137,44 @@
     .pq-hero__brand {
         position: relative;
         display: inline-block;
-        padding: 10px 24px;
-        border-radius: 18px;
-        background: #0b4f26;
-        color: #ffffff;
-        font-size: clamp(28px, 3.2vw, 40px);
-        font-weight: 800;
-        line-height: 1.08;
-        letter-spacing: -0.015em;
-        box-shadow: 0 14px 30px rgba(11, 79, 38, 0.24);
-        margin-bottom: 18px;
+        transform: rotate(-1.5deg);
+        font-family: var(--pq-brand-font, 'Handflair', cursive);
+        font-size: clamp(28px, 3vw, 38px);
+        font-weight: 400;
+        font-style: normal;
+        line-height: 1.15;
+        letter-spacing: 0.01em;
+        color: var(--pq-accent-color, #1a8b4c);
+        margin-bottom: 14px;
+    }
+
+    .pq-hero__brand-sparkle {
+        position: absolute;
+        top: -12px;
+        right: -28px;
+        display: inline-flex;
+        color: var(--pq-sparkle-color, #f59e0b);
+        transform: rotate(12deg);
+    }
+
+    .pq-hero__brand-sparkle svg {
+        width: 22px;
+        height: 22px;
     }
 
     .pq-hero__tagline {
         display: inline-flex;
         align-items: center;
         gap: 9px;
-        padding: 10px 20px;
+        padding: 10px 22px;
         border-radius: 12px;
         background: #eef5ea;
         border: 1px solid #dcead8;
         color: #2f7d3b;
-        font-size: 16px;
+        font-size: 17px;
         font-weight: 700;
-        margin-bottom: 18px;
+        font-style: italic;
+        margin-bottom: 20px;
     }
 
     .pq-hero__tagline svg {
@@ -162,32 +185,32 @@
     }
 
     .pq-hero__title {
-        font-size: clamp(36px, 4.4vw, 54px);
+        font-size: clamp(38px, 4.8vw, 60px);
         font-weight: 800;
-        line-height: 1.14;
-        color: #18221d;
-        margin-bottom: 20px;
+        line-height: 1.12;
+        color: #20242b;
+        margin-bottom: 22px;
     }
 
     .pq-hero__title-accent {
         position: relative;
         display: inline-block;
-        color: #1a8b4c;
+        color: var(--pq-accent-color, #1a8b4c);
     }
 
     .pq-hero__squiggle {
         position: absolute;
         left: 0;
-        bottom: -12px;
+        bottom: -14px;
         width: 100%;
-        height: 11px;
+        height: 12px;
     }
 
     .pq-hero__desc {
-        font-size: 17px;
+        font-size: 17.5px;
         line-height: 1.8;
         color: #46534c;
-        max-width: 540px;
+        max-width: 520px;
         margin-bottom: 26px;
     }
 
@@ -1178,13 +1201,29 @@
         'users'      => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
         'truck'      => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
     ];
+
+    $pqHeroThemes = [
+        ['accent' => '#1a8b4c', 'shadow' => 'rgba(45, 212, 167, 0.26)', 'sparkle' => '#f59e0b', 'font' => "'Handflair', cursive"],
+        ['accent' => '#e05a2b', 'shadow' => 'rgba(253, 127, 75, 0.25)', 'sparkle' => '#1a8b4c', 'font' => "'TanFont', serif"],
+        ['accent' => '#0d7490', 'shadow' => 'rgba(45, 212, 191, 0.26)', 'sparkle' => '#f59e0b', 'font' => "'Handflair', cursive"],
+        ['accent' => '#b45309', 'shadow' => 'rgba(245, 158, 11, 0.28)', 'sparkle' => '#1a8b4c', 'font' => "'TanFont', serif"],
+        ['accent' => '#3730a3', 'shadow' => 'rgba(129, 140, 248, 0.25)', 'sparkle' => '#f59e0b', 'font' => "'Handflair', cursive"],
+        ['accent' => '#be185d', 'shadow' => 'rgba(244, 114, 182, 0.25)', 'sparkle' => '#f59e0b', 'font' => "'TanFont', serif"],
+        ['accent' => '#166534', 'shadow' => 'rgba(74, 222, 128, 0.26)', 'sparkle' => '#e05a2b', 'font' => "'Handflair', cursive"],
+    ];
+    $pqHeroTheme = $pqHeroThemes[array_rand($pqHeroThemes)];
 @endphp
 
 <!-- 1. HERO PEACE QURBAN (STICKY PANEL) -->
-<section class="pq-hero pq-stack-panel" data-pq-hero-sticky>
+<section class="pq-hero pq-stack-panel" data-pq-hero-sticky style="--pq-accent-color: {{ $pqHeroTheme['accent'] }}; --pq-accent-shadow: {{ $pqHeroTheme['shadow'] }}; --pq-sparkle-color: {{ $pqHeroTheme['sparkle'] }}; --pq-brand-font: {{ $pqHeroTheme['font'] }};">
     <div class="pq-hero__inner">
         <div class="pq-hero__content">
-            <div class="pq-hero__brand">Peace Qurban</div>
+            <div class="pq-hero__brand">
+                Peace Qurban
+                <span class="pq-hero__brand-sparkle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </span>
+            </div>
 
             <h1 class="pq-hero__title">
                 {{ $heroTitle }}
@@ -1192,7 +1231,7 @@
                     Siap Saji
                     <svg class="pq-hero__squiggle" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
                         <path d="M3 9 Q 16 3 29 9 T 55 9 T 81 9 T 107 9 T 133 9 T 159 9 T 185 9 T 211 9"
-                              fill="none" stroke="#2eaf5e" stroke-width="5" stroke-linecap="round"/>
+                              fill="none" stroke="{{ $pqHeroTheme['accent'] }}" stroke-width="5" stroke-linecap="round"/>
                     </svg>
                 </span>
             </h1>

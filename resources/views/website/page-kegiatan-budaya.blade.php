@@ -4,6 +4,15 @@
 
 @section('style')
 <style>
+    @font-face {
+        font-family: 'Handflair';
+        src: url('{{ asset("website/assets/fonts/Handflair.ttf") }}') format('truetype');
+    }
+
+    @font-face {
+        font-family: 'TanFont';
+        src: url('{{ asset("website/assets/fonts/tan.otf") }}') format('opentype');
+    }
     html {
         scroll-behavior: smooth;
     }
@@ -123,31 +132,46 @@
     }
 
     .kb-hero__brand {
+        position: relative;
         display: inline-block;
-        padding: 10px 24px;
-        border-radius: 18px;
-        background: var(--kb-brand-bg, #0b4f26);
-        color: #ffffff;
-        font-size: clamp(22px, 2.7vw, 34px);
-        font-weight: 800;
+        transform: rotate(-1.5deg);
+        font-family: var(--kb-brand-font, 'Handflair', cursive);
+        font-size: clamp(50px, 5vw, 38px);
+        font-weight: 400;
+        font-style: normal;
         line-height: 1.15;
-        letter-spacing: -0.015em;
-        box-shadow: 0 14px 30px rgba(15, 41, 30, 0.22);
-        margin-bottom: 18px;
+        letter-spacing: 0.01em;
+        color: var(--kb-accent-color, #1a8b4c);
+        margin-bottom: 14px;
+    }
+
+    .kb-hero__brand-sparkle {
+        position: absolute;
+        top: -12px;
+        right: -28px;
+        display: inline-flex;
+        color: var(--kb-sparkle-color, #f59e0b);
+        transform: rotate(12deg);
+    }
+
+    .kb-hero__brand-sparkle svg {
+        width: 22px;
+        height: 22px;
     }
 
     .kb-hero__tagline {
         display: inline-flex;
         align-items: center;
         gap: 9px;
-        padding: 10px 20px;
+        padding: 10px 22px;
         border-radius: 12px;
         background: #eef5ea;
         border: 1px solid #dcead8;
         color: #2f7d3b;
-        font-size: 15.5px;
+        font-size: 17px;
         font-weight: 700;
-        margin-bottom: 18px;
+        font-style: italic;
+        margin-bottom: 20px;
     }
 
     .kb-hero__tagline svg {
@@ -158,32 +182,32 @@
     }
 
     .kb-hero__title {
-        font-size: clamp(34px, 4.3vw, 52px);
+        font-size: clamp(38px, 4.8vw, 60px);
         font-weight: 800;
-        line-height: 1.14;
-        color: #18221d;
-        margin-bottom: 20px;
+        line-height: 1.12;
+        color: #20242b;
+        margin-bottom: 22px;
     }
 
     .kb-hero__title-accent {
         position: relative;
         display: inline-block;
-        color: #1a8b4c;
+        color: var(--kb-accent-color, #1a8b4c);
     }
 
     .kb-hero__squiggle {
         position: absolute;
         left: 0;
-        bottom: -12px;
+        bottom: -14px;
         width: 100%;
-        height: 11px;
+        height: 12px;
     }
 
     .kb-hero__desc {
-        font-size: 17px;
+        font-size: 17.5px;
         line-height: 1.8;
         color: #46534c;
-        max-width: 540px;
+        max-width: 520px;
         margin-bottom: 26px;
     }
 
@@ -1388,13 +1412,29 @@
     $tujuanText = @$dokumentasi->tujuan ?: $item['tujuan'];
     $sasaranText = @$dokumentasi->sasaran ?: $item['sasaran'];
     $ashnafText = @$dokumentasi->ashnaf ?: $item['ashnaf'];
+
+    $heroThemes = [
+        ['accent' => '#1a8b4c', 'shadow' => 'rgba(45, 212, 167, 0.26)', 'sparkle' => '#f59e0b', 'font' => "'Handflair', cursive"],
+        ['accent' => '#e05a2b', 'shadow' => 'rgba(253, 127, 75, 0.25)', 'sparkle' => '#1a8b4c', 'font' => "'TanFont', serif"],
+        ['accent' => '#0d7490', 'shadow' => 'rgba(45, 212, 191, 0.26)', 'sparkle' => '#f59e0b', 'font' => "'Handflair', cursive"],
+        ['accent' => '#b45309', 'shadow' => 'rgba(245, 158, 11, 0.28)', 'sparkle' => '#1a8b4c', 'font' => "'TanFont', serif"],
+        ['accent' => '#3730a3', 'shadow' => 'rgba(129, 140, 248, 0.25)', 'sparkle' => '#f59e0b', 'font' => "'Handflair', cursive"],
+        ['accent' => '#be185d', 'shadow' => 'rgba(244, 114, 182, 0.25)', 'sparkle' => '#f59e0b', 'font' => "'TanFont', serif"],
+        ['accent' => '#166534', 'shadow' => 'rgba(74, 222, 128, 0.26)', 'sparkle' => '#e05a2b', 'font' => "'Handflair', cursive"],
+    ];
+    $heroTheme = $heroThemes[array_rand($heroThemes)];
 @endphp
 
 <!-- 1. HERO (STICKY PANEL) -->
-<section class="kb-hero kb-stack-panel" data-kb-hero-sticky style="--kb-brand-bg: {{ $brandBg }};">
+<section class="kb-hero kb-stack-panel" data-kb-hero-sticky style="--kb-brand-bg: {{ $brandBg }}; --kb-accent-color: {{ $heroTheme['accent'] }}; --kb-accent-shadow: {{ $heroTheme['shadow'] }}; --kb-sparkle-color: {{ $heroTheme['sparkle'] }}; --kb-brand-font: {{ $heroTheme['font'] }};">
     <div class="kb-hero__inner">
         <div class="kb-hero__content">
-            <div class="kb-hero__brand">{{ $item['brand'] }}</div>
+            <div class="kb-hero__brand">
+                {{ $item['brand'] }}
+                <span class="kb-hero__brand-sparkle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </span>
+            </div>
 
             <h1 class="kb-hero__title">
                 {{ $item['title_main'] }}
@@ -1402,7 +1442,7 @@
                     {{ $item['title_accent'] }}
                     <svg class="kb-hero__squiggle" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
                         <path d="M3 9 Q 16 3 29 9 T 55 9 T 81 9 T 107 9 T 133 9 T 159 9 T 185 9 T 211 9"
-                              fill="none" stroke="#2eaf5e" stroke-width="5" stroke-linecap="round"/>
+                              fill="none" stroke="{{ $heroTheme['accent'] }}" stroke-width="5" stroke-linecap="round"/>
                     </svg>
                 </span>
             </h1>
