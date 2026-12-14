@@ -1496,57 +1496,6 @@
     </div>
 </section>
 
-{{-- ====== Galeri Penyaluran Wakaf & Hibah (Stack Card Carousel, 1 Teks per Foto) ====== --}}
-@if(count($galeri))
-<section class="wakaf-section wakaf-section--alt wakaf-gallery-section" id="galeri">
-    <div class="wakaf-section__head">
-        <h2 class="wakaf-section__title">Galeri Penyaluran Wakaf &amp; Hibah</h2>
-    </div>
-
-    <div class="wakaf-stack-wrap" id="wakafStackCarousel">
-        <div class="wakaf-stack" data-wakaf-stack>
-            @foreach($galeri as $gIdx => $g)
-                @php
-                    $singleText = !empty($g['judul']) ? $g['judul'] : ($g['caption'] ?? '');
-                @endphp
-                <div class="wakaf-stack__card" data-stack-index="{{ $gIdx }}" data-pos="hidden">
-                    <img src="{{ $g['src'] }}" alt="{{ $singleText ?: ($g['alt'] ?? 'Galeri Wakaf & Hibah') }}" draggable="false"/>
-                    <span class="wakaf-stack__counter">{{ str_pad($gIdx + 1, 2, '0', STR_PAD_LEFT) }} / {{ str_pad(count($galeri), 2, '0', STR_PAD_LEFT) }}</span>
-                    @if($singleText !== '')
-                        <p class="wakaf-stack__caption">{{ $singleText }}</p>
-                    @endif
-                </div>
-            @endforeach
-        </div>
-
-        @if(count($galeri) > 1)
-        <div class="wakaf-stack__controls">
-            <button type="button" class="wakaf-stack__btn" data-stack-prev aria-label="Foto sebelumnya">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="15 18 9 12 15 6"/>
-                </svg>
-            </button>
-
-            <div class="wakaf-stack__dots" role="tablist" aria-label="Navigasi galeri">
-                @foreach($galeri as $gIdx => $g)
-                    <button type="button"
-                            class="wakaf-stack__dot {{ $gIdx === 0 ? 'is-active' : '' }}"
-                            data-stack-dot="{{ $gIdx }}"
-                            aria-label="Foto {{ $gIdx + 1 }}"></button>
-                @endforeach
-            </div>
-
-            <button type="button" class="wakaf-stack__btn" data-stack-next aria-label="Foto berikutnya">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"/>
-                </svg>
-            </button>
-        </div>
-        @endif
-    </div>
-</section>
-@endif
-
 @include('website.partials.subprogram-gallery-compare', ['galeri' => $galeri ?? [], 'galleryTitle' => 'Wakaf & Hibah'])
 @include('website.partials.subprogram-testimoni', ['testimoni' => $testimoni ?? null])
 @include('website.partials.subprogram-faq', ['faq' => $faq ?? [], 'faqTitle' => 'Wakaf & Hibah'])

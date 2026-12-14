@@ -1487,57 +1487,6 @@
     </div>
 </section>
 
-<!-- 4. GALERI PENYALURAN PEACE QURBAN (STACK CARD CAROUSEL, 1 TEKS PER FOTO) -->
-@if(!empty($galeri))
-<section class="pq-section pq-section--alt pq-gallery-section" id="galeri">
-    <div class="pq-section__head">
-        <h2 class="pq-section__title">Galeri Penyaluran Peace Qurban</h2>
-    </div>
-
-    <div class="pq-stack-wrap" id="pqStackCarousel">
-        <div class="pq-stack" data-pq-stack>
-            @foreach($galeri as $gIdx => $g)
-                @php
-                    $singleText = !empty($g['judul']) ? $g['judul'] : ($g['caption'] ?? '');
-                @endphp
-                <div class="pq-stack__card" data-stack-index="{{ $gIdx }}" data-pos="hidden">
-                    <img src="{{ $g['src'] }}" alt="{{ $singleText ?: ($g['alt'] ?? 'Galeri Peace Qurban') }}" draggable="false"/>
-                    <span class="pq-stack__counter">{{ str_pad($gIdx + 1, 2, '0', STR_PAD_LEFT) }} / {{ str_pad(count($galeri), 2, '0', STR_PAD_LEFT) }}</span>
-                    @if($singleText !== '')
-                        <p class="pq-stack__caption">{{ $singleText }}</p>
-                    @endif
-                </div>
-            @endforeach
-        </div>
-
-        @if(count($galeri) > 1)
-        <div class="pq-stack__controls">
-            <button type="button" class="pq-stack__btn" data-stack-prev aria-label="Foto sebelumnya">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="15 18 9 12 15 6"/>
-                </svg>
-            </button>
-
-            <div class="pq-stack__dots" role="tablist" aria-label="Navigasi galeri">
-                @foreach($galeri as $gIdx => $g)
-                    <button type="button"
-                            class="pq-stack__dot {{ $gIdx === 0 ? 'is-active' : '' }}"
-                            data-stack-dot="{{ $gIdx }}"
-                            aria-label="Foto {{ $gIdx + 1 }}"></button>
-                @endforeach
-            </div>
-
-            <button type="button" class="pq-stack__btn" data-stack-next aria-label="Foto berikutnya">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"/>
-                </svg>
-            </button>
-        </div>
-        @endif
-    </div>
-</section>
-@endif
-
 @include('website.partials.subprogram-gallery-compare', ['galeri' => $galeri ?? [], 'galleryTitle' => 'Peace Qurban'])
 @include('website.partials.subprogram-testimoni', ['testimoni' => $testimoni ?? null])
 @include('website.partials.subprogram-faq', ['faq' => $faq ?? [], 'faqTitle' => 'Peace Qurban'])

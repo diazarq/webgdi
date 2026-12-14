@@ -2,14 +2,26 @@
     $ctaTitleVal = $ctaTitle ?? 'Graha Dhuafa Indonesia';
     $ctaBgUrl = $ctaBg ?? asset('website/assets/images/backgrounds/page-header-bg-3.jpeg');
     $ctaContact = App\Helper::displayContact();
-    $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? ''));
+    $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? '')) ?: '(022) 8730 4000';
     $ctaEmail = trim((string) ($ctaContact['inst_email'] ?? ''));
-    $waDigits = preg_replace('/\D+/', '', $ctaTelp);
-    if (strpos($waDigits, '0') === 0) {
-        $waDigits = '62' . substr($waDigits, 1);
+    $ctaTelHref = 'tel:' . preg_replace('/\s+/', '', $ctaTelp);
+    $ctaIgHandle = '@grahadhuafaid';
+    $ctaIgUrl = 'https://instagram.com/grahadhuafaid';
+
+    $dummyPicMap = [
+        'Wakaf & Hibah' => ['name' => 'PJ Wakaf & Hibah', 'phone' => '0812-3456-7891'],
+        'Peace Qurban'  => ['name' => 'PJ Peace Qurban',  'phone' => '0812-3456-7892'],
+        'Guru Ngaji'    => ['name' => 'PJ Guru Ngaji',    'phone' => '0812-3456-7893'],
+    ];
+    $picFallback = $dummyPicMap[$ctaTitleVal] ?? ['name' => 'PJ ' . $ctaTitleVal, 'phone' => '0812-3456-7890'];
+    $ctaPicName = $picName ?? $picFallback['name'];
+    $ctaPicPhone = $picPhone ?? $picFallback['phone'];
+    $picWaDigits = preg_replace('/\D+/', '', $ctaPicPhone);
+    if (strpos($picWaDigits, '0') === 0) {
+        $picWaDigits = '62' . substr($picWaDigits, 1);
     }
-    $waText = rawurlencode('Halo Tim Graha Dhuafa Indonesia, saya ingin berkolaborasi pada Program ' . $ctaTitleVal . '.');
-    $ctaWaUrl = $waDigits ? ('https://wa.me/' . $waDigits . '?text=' . $waText) : '#';
+    $picWaText = rawurlencode('Halo ' . $ctaPicName . ', saya ingin bertanya terkait Program ' . $ctaTitleVal . ' Graha Dhuafa Indonesia.');
+    $ctaPicWaUrl = $picWaDigits ? ('https://wa.me/' . $picWaDigits . '?text=' . $picWaText) : '#';
     $ctaMailUrl = $ctaEmail ? ('mailto:' . $ctaEmail . '?subject=' . rawurlencode('Kolaborasi Program ' . $ctaTitleVal)) : '#';
 @endphp
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&display=swap">
@@ -145,12 +157,21 @@
         color: rgba(255, 255, 255, 0.86);
     }
 
+    .program-cta__btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
     .program-cta__btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        padding: 13px 28px;
+        gap: 10px;
+        min-height: 50px;
+        padding: 9px 22px;
         background: #00875A;
         color: #ffffff !important;
         font-family: 'Manrope', sans-serif;
@@ -158,6 +179,7 @@
         font-weight: 700;
         letter-spacing: 0.01em;
         text-decoration: none !important;
+        text-align: left;
         border: none;
         border-radius: 999px;
         cursor: pointer;
@@ -169,6 +191,52 @@
         background: #079b69;
         transform: translateY(-2px);
         box-shadow: 0 18px 34px -10px rgba(0, 135, 90, 0.65);
+    }
+
+    .program-cta__btn--secondary {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .program-cta__btn--secondary:hover {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(110, 231, 183, 0.75);
+        box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .program-cta__btn-icon {
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .program-cta__btn--secondary .program-cta__btn-icon {
+        color: #6ee7b7;
+    }
+
+    .program-cta__btn-meta {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.22;
+    }
+
+    .program-cta__btn-kicker {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.82);
+    }
+
+    .program-cta__btn-label {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-top: 1px;
     }
 
     .program-cta__contacts {
@@ -183,7 +251,7 @@
     .program-cta__contact-link {
         display: inline-flex;
         align-items: center;
-        gap: 3px;
+        gap: 5px;
         font-family: 'Manrope', sans-serif;
         font-size: 13px;
         font-weight: 600;
@@ -197,11 +265,15 @@
     }
 
     .program-cta__contact-link .ikon {
-        width: 20px;
-        height: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        height: auto;
+        font-size: 15px;
+        line-height: 1;
         color: #6ee7b7;
         flex-shrink: 0;
-        align-content: center;
     }
 
     @media (max-width: 767px) {
@@ -218,6 +290,10 @@
         .program-cta__action {
             align-items: flex-start;
             text-align: left;
+        }
+
+        .program-cta__btn-group {
+            justify-content: flex-start;
         }
 
         .program-cta__contacts {
@@ -251,28 +327,38 @@
                 Mari bersinergi bersama Graha Dhuafa Indonesia menghadirkan manfaat yang berkelanjutan.
             </p>
 
-            <a href="{{ $ctaWaUrl }}"
-               @if($ctaWaUrl !== '#') target="_blank" rel="noopener" @endif
-               class="program-cta__btn">
-                Hubungi Sekarang
-            </a>
+            <div class="program-cta__btn-group">
+                <a href="{{ $ctaTelHref }}" class="program-cta__btn">
+                    <iconify-icon icon="subway:call" class="program-cta__btn-icon" aria-hidden="true"></iconify-icon>
+                    <span class="program-cta__btn-meta">
+                        <span class="program-cta__btn-kicker">Kantor Yayasan</span>
+                        <span class="program-cta__btn-label">{{ $ctaTelp }}</span>
+                    </span>
+                </a>
 
-            @if($ctaTelp || $ctaEmail)
-                <div class="program-cta__contacts">
-                    @if($ctaTelp)
-                        <a href="tel:{{ preg_replace('/\s+/', '', $ctaTelp) }}" class="program-cta__contact-link">
-                            <iconify-icon icon="subway:call" class="ikon"></iconify-icon>
-                            <span>{{ $ctaTelp }}</span>
-                        </a>
-                    @endif
-                    @if($ctaEmail)
-                        <a href="{{ $ctaMailUrl }}" class="program-cta__contact-link">
-                            <iconify-icon icon="ic:round-mail" class="ikon"></iconify-icon>
-                            <span>{{ $ctaEmail }}</span>
-                        </a>
-                    @endif
-                </div>
-            @endif
+                <a href="{{ $ctaPicWaUrl }}"
+                   @if($ctaPicWaUrl !== '#') target="_blank" rel="noopener" @endif
+                   class="program-cta__btn program-cta__btn--secondary">
+                    <iconify-icon icon="ic:baseline-whatsapp" class="program-cta__btn-icon" aria-hidden="true"></iconify-icon>
+                    <span class="program-cta__btn-meta">
+                        <span class="program-cta__btn-kicker">{{ $ctaPicName }}</span>
+                        <span class="program-cta__btn-label">{{ $ctaPicPhone }}</span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="program-cta__contacts">
+                <a href="{{ $ctaIgUrl }}" target="_blank" rel="noopener" class="program-cta__contact-link">
+                    <iconify-icon icon="mdi:instagram" class="ikon" aria-hidden="true"></iconify-icon>
+                    <span>{{ $ctaIgHandle }}</span>
+                </a>
+                @if($ctaEmail)
+                    <a href="{{ $ctaMailUrl }}" class="program-cta__contact-link">
+                        <iconify-icon icon="ic:round-mail" class="ikon" aria-hidden="true"></iconify-icon>
+                        <span>{{ $ctaEmail }}</span>
+                    </a>
+                @endif
+            </div>
         </div>
     </div>
 </section>

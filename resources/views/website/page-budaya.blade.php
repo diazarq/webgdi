@@ -262,95 +262,79 @@
         display: none !important;
     }
 
-    .dok-side-nav {
-        position: absolute;
-        top: 50%;
-        z-index: 8;
-        width: 50px;
-        height: 50px;
+    /* Navigasi Pill Kanan-Atas Referensi: (<-) 1 dari 5 (->) */
+    .dok-pill-nav-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 24px;
+        padding: 0 16px;
+    }
+
+    .dok-pill-nav {
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding: 5px;
+        border-radius: 999px;
+        background: #f2f5f3;
+        border: 1px solid #e3ebe6;
+    }
+
+    .dok-pill-nav__btn {
+        width: 38px;
+        height: 38px;
         border-radius: 50%;
-        border: 1px solid rgba(11, 43, 30, 0.14);
-        background: rgba(255, 255, 255, 0.94);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        color: #06301f;
+        border: none;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        box-shadow: 0 12px 28px -10px rgba(6, 48, 31, 0.24);
-        transition:
-            background 0.25s ease,
-            border-color 0.25s ease,
-            color 0.25s ease,
-            box-shadow 0.25s ease,
-            transform 0.25s ease;
+        flex-shrink: 0;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .dok-side-nav svg {
-        width: 22px;
-        height: 22px;
-        display: block;
+    .dok-pill-nav__btn--prev {
+        background: #ffffff;
+        color: #111827;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
 
-    .dok-side-nav--prev {
-        left: clamp(14px, 3vw, 40px);
-        transform: translateY(-50%);
-        animation: dokNudgeLeft 2.4s ease-in-out infinite;
-    }
-
-    .dok-side-nav--next {
-        right: clamp(14px, 3vw, 40px);
-        transform: translateY(-50%);
-        animation: dokNudgeRight 2.4s ease-in-out infinite;
-    }
-
-    .dok-side-nav:hover,
-    .dok-side-nav:focus-visible {
-        animation-play-state: paused;
-        background: #00875A;
-        border-color: #00875A;
-        color: #ffffff;
-        box-shadow: 0 14px 30px -10px rgba(0, 135, 90, 0.45);
-        transform: translateY(-50%) scale(1.06);
+    .dok-pill-nav__btn--prev:hover,
+    .dok-pill-nav__btn--prev:focus-visible {
+        background: #e8f5ee;
+        color: #00875A;
+        transform: translateY(-1px);
         outline: none;
     }
 
-    @keyframes dokNudgeLeft {
-        0%, 100% { transform: translate(0, -50%); }
-        50% { transform: translate(-5px, -50%); }
+    .dok-pill-nav__btn--next {
+        background: #00875A;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 135, 90, 0.28);
     }
 
-    @keyframes dokNudgeRight {
-        0%, 100% { transform: translate(0, -50%); }
-        50% { transform: translate(5px, -50%); }
+    .dok-pill-nav__btn--next:hover,
+    .dok-pill-nav__btn--next:focus-visible {
+        background: #066e49;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(0, 135, 90, 0.36);
+        outline: none;
     }
 
-    @media (max-width: 575px) {
-        .dok-side-nav {
-            width: 40px;
-            height: 40px;
-        }
-
-        .dok-side-nav--prev {
-            left: 10px;
-        }
-
-        .dok-side-nav--next {
-            right: 10px;
-        }
-
-        .dok-side-nav svg {
-            width: 19px;
-            height: 19px;
-        }
+    .dok-pill-nav__btn svg {
+        width: 16px;
+        height: 16px;
+        display: block;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        .dok-side-nav--prev,
-        .dok-side-nav--next {
-            animation: none !important;
-        }
+    .dok-pill-nav__count {
+        font-family: 'Manrope', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: #374151;
+        padding: 0 4px;
+        user-select: none;
     }
 
     .dok-carousel-track {
@@ -617,32 +601,6 @@
         color: #ffffff;
         transform: translateY(-2px);
         box-shadow: 0 8px 18px rgba(0, 135, 90, 0.22);
-    }
-
-    .dok-dots {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-    }
-
-    .dok-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 999px;
-        border: none;
-        padding: 0;
-        background: #cbd5e1;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .dok-dot:hover {
-        background: #6ee7b7;
-    }
-
-    .dok-dot.is-active {
-        width: 28px;
-        background: linear-gradient(90deg, #06301f, #00875A);
     }
 
     /* Cards Grid Mode */
@@ -1919,12 +1877,21 @@
         color: rgba(255, 255, 255, 0.86);
     }
 
+    .program-cta__btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
     .program-cta__btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
-        padding: 13px 28px;
+        gap: 10px;
+        min-height: 50px;
+        padding: 9px 22px;
         background: #00875A;
         color: #ffffff !important;
         font-family: 'Manrope', sans-serif;
@@ -1932,6 +1899,7 @@
         font-weight: 700;
         letter-spacing: 0.01em;
         text-decoration: none !important;
+        text-align: left;
         border: none;
         border-radius: 999px;
         cursor: pointer;
@@ -1943,6 +1911,52 @@
         background: #079b69;
         transform: translateY(-2px);
         box-shadow: 0 18px 34px -10px rgba(0, 135, 90, 0.65);
+    }
+
+    .program-cta__btn--secondary {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .program-cta__btn--secondary:hover {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: rgba(110, 231, 183, 0.75);
+        box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .program-cta__btn-icon {
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .program-cta__btn--secondary .program-cta__btn-icon {
+        color: #6ee7b7;
+    }
+
+    .program-cta__btn-meta {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.22;
+    }
+
+    .program-cta__btn-kicker {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.82);
+    }
+
+    .program-cta__btn-label {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-top: 1px;
     }
 
     .program-cta__contacts {
@@ -1957,6 +1971,7 @@
     .program-cta__contact-link {
         display: inline-flex;
         align-items: center;
+        gap: 5px;
         font-family: 'Manrope', sans-serif;
         font-size: 13px;
         font-weight: 600;
@@ -1970,11 +1985,15 @@
     }
 
     .program-cta__contact-link .ikon {
-        width: 20px;
-        height: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        height: auto;
+        font-size: 15px;
+        line-height: 1;
         color: #6ee7b7;
         flex-shrink: 0;
-        align-content: center;
     }
 
     @media (max-width: 767px) {
@@ -1991,6 +2010,10 @@
         .program-cta__action {
             align-items: flex-start;
             text-align: left;
+        }
+
+        .program-cta__btn-group {
+            justify-content: flex-start;
         }
 
         .program-cta__contacts {
@@ -2249,22 +2272,28 @@
     @if(count($dokItems))
         <!-- Mode 1: Full-Bleed Center-Spotlight Carousel -->
         <div class="dok-carousel-viewport" id="dokCarouselViewport">
-            @if(count($dokItems) > 1)
-                <button type="button" class="dok-side-nav dok-side-nav--prev" id="dokPrevBtn" aria-label="Geser ke kiri">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="15 18 9 12 15 6"/>
-                    </svg>
-                </button>
-            @endif
             <div class="dok-carousel-track" id="dokCarouselTrack"></div>
-            @if(count($dokItems) > 1)
-                <button type="button" class="dok-side-nav dok-side-nav--next" id="dokNextBtn" aria-label="Geser ke kanan">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="9 18 15 12 9 6"/>
-                    </svg>
-                </button>
-            @endif
         </div>
+
+        @if(count($dokItems) > 1)
+            <div class="dok-pill-nav-wrap">
+                <div class="dok-pill-nav">
+                    <button type="button" class="dok-pill-nav__btn dok-pill-nav__btn--prev" id="dokPrevBtn" aria-label="Geser ke kiri">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+                        </svg>
+                    </button>
+
+                    <span class="dok-pill-nav__count" id="dokPillCount">1 dari {{ count($dokItems) }}</span>
+
+                    <button type="button" class="dok-pill-nav__btn dok-pill-nav__btn--next" id="dokNextBtn" aria-label="Geser ke kanan">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        @endif
 
         <!-- Mode 2: Editorial Cards Grid -->
         <div class="dok-cards-grid" id="dokCardsGrid" hidden>
@@ -2422,6 +2451,12 @@
     </div>
 </section>
 @endif
+
+@include('website.partials.program-stack-gallery', [
+    'dokItems'     => $dokItems ?? [],
+    'programTitle' => $pilar['title'] ?? 'Program',
+    'galleryTitle' => 'Galeri Program ' . ($pilar['title'] ?? ''),
+])
 
 <!-- ====== Manfaat Program ====== -->
 @if(count($manfaat))
@@ -2736,15 +2771,21 @@
 <!-- ====== CTA Kolaborasi ====== -->
 @php
     $ctaContact = App\Helper::displayContact();
-    $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? ''));
+    $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? '')) ?: '(022) 8730 4000';
     $ctaEmail = trim((string) ($ctaContact['inst_email'] ?? ''));
-    $waDigits = preg_replace('/\D+/', '', $ctaTelp);
-    if (substr($waDigits, 0, 1) === '0') {
-        $waDigits = '62' . substr($waDigits, 1);
+    $ctaTelHref = 'tel:' . preg_replace('/\s+/', '', $ctaTelp);
+    $ctaIgHandle = '@grahadhuafaid';
+    $ctaIgUrl = 'https://instagram.com/grahadhuafaid';
+    $ctaTitleVal = trim((string) ($pilar['title'] ?? 'Program'));
+    $ctaPicName = 'PJ ' . $ctaTitleVal;
+    $ctaPicPhone = '0812-3456-7890';
+    $picWaDigits = preg_replace('/\D+/', '', $ctaPicPhone);
+    if (substr($picWaDigits, 0, 1) === '0') {
+        $picWaDigits = '62' . substr($picWaDigits, 1);
     }
-    $waText = rawurlencode('Halo Tim Graha Dhuafa Indonesia, saya ingin berkolaborasi pada Program ' . ($pilar['title'] ?? '') . '.');
-    $ctaWaUrl = $waDigits ? ('https://wa.me/' . $waDigits . '?text=' . $waText) : '#';
-    $ctaMailUrl = $ctaEmail ? ('mailto:' . $ctaEmail . '?subject=' . rawurlencode('Kolaborasi Program ' . ($pilar['title'] ?? ''))) : '#';
+    $picWaText = rawurlencode('Halo ' . $ctaPicName . ', saya ingin bertanya terkait Program ' . $ctaTitleVal . ' Graha Dhuafa Indonesia.');
+    $ctaPicWaUrl = $picWaDigits ? ('https://wa.me/' . $picWaDigits . '?text=' . $picWaText) : '#';
+    $ctaMailUrl = $ctaEmail ? ('mailto:' . $ctaEmail . '?subject=' . rawurlencode('Kolaborasi Program ' . $ctaTitleVal)) : '#';
     $ctaBgUrl = !empty($dokItems[0]['src']) ? $dokItems[0]['src'] : asset('website/assets/images/backgrounds/page-header-bg-3.jpeg');
 @endphp
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&display=swap">
@@ -2769,28 +2810,38 @@
                 Mari bersinergi bersama Graha Dhuafa Indonesia menghadirkan manfaat yang berkelanjutan.
             </p>
 
-            <a href="{{ $ctaWaUrl }}"
-               @if($ctaWaUrl !== '#') target="_blank" rel="noopener" @endif
-               class="program-cta__btn">
-                Hubungi Sekarang
-            </a>
+            <div class="program-cta__btn-group">
+                <a href="{{ $ctaTelHref }}" class="program-cta__btn">
+                    <iconify-icon icon="subway:call" class="program-cta__btn-icon" aria-hidden="true"></iconify-icon>
+                    <span class="program-cta__btn-meta">
+                        <span class="program-cta__btn-kicker">Kantor Yayasan</span>
+                        <span class="program-cta__btn-label">{{ $ctaTelp }}</span>
+                    </span>
+                </a>
 
-            @if($ctaTelp || $ctaEmail)
-                <div class="program-cta__contacts">
-                    @if($ctaTelp)
-                        <a href="tel:{{ preg_replace('/\s+/', '', $ctaTelp) }}" class="program-cta__contact-link">
-                            <iconify-icon icon="subway:call" class="ikon"></iconify-icon>
-                            <span>{{ $ctaTelp }}</span>
-                        </a>
-                    @endif
-                    @if($ctaEmail)
-                        <a href="{{ $ctaMailUrl }}" class="program-cta__contact-link">
-                            <iconify-icon icon="ic:round-mail" class="ikon"></iconify-icon>
-                            <span>{{ $ctaEmail }}</span>
-                        </a>
-                    @endif
-                </div>
-            @endif
+                <a href="{{ $ctaPicWaUrl }}"
+                   @if($ctaPicWaUrl !== '#') target="_blank" rel="noopener" @endif
+                   class="program-cta__btn program-cta__btn--secondary">
+                    <iconify-icon icon="ic:baseline-whatsapp" class="program-cta__btn-icon" aria-hidden="true"></iconify-icon>
+                    <span class="program-cta__btn-meta">
+                        <span class="program-cta__btn-kicker">{{ $ctaPicName }}</span>
+                        <span class="program-cta__btn-label">{{ $ctaPicPhone }}</span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="program-cta__contacts">
+                <a href="{{ $ctaIgUrl }}" target="_blank" rel="noopener" class="program-cta__contact-link">
+                    <iconify-icon icon="mdi:instagram" class="ikon" aria-hidden="true"></iconify-icon>
+                    <span>{{ $ctaIgHandle }}</span>
+                </a>
+                @if($ctaEmail)
+                    <a href="{{ $ctaMailUrl }}" class="program-cta__contact-link">
+                        <iconify-icon icon="ic:round-mail" class="ikon" aria-hidden="true"></iconify-icon>
+                        <span>{{ $ctaEmail }}</span>
+                    </a>
+                @endif
+            </div>
         </div>
     </div>
 </section>
@@ -2997,6 +3048,7 @@
     var prevBtn = document.getElementById('dokPrevBtn');
     var nextBtn = document.getElementById('dokNextBtn');
     var dotsEl = document.getElementById('dokDots');
+    var pillCountEl = document.getElementById('dokPillCount');
     var lightbox = document.getElementById('dokLightbox');
     var lightboxImg = document.getElementById('dokLightboxImg');
     var lightboxTitle = document.getElementById('dokLightboxTitle');
@@ -3084,8 +3136,11 @@
         var m = metrics();
         var dur = instant ? 0 : 0.7;
 
+        var activeMod = ((activeIndex % n) + n) % n;
+        if (pillCountEl) {
+            pillCountEl.textContent = (activeMod + 1) + ' dari ' + n;
+        }
         if (dotsEl) {
-            var activeMod = ((activeIndex % n) + n) % n;
             var dotBtns = dotsEl.children;
             for (var di = 0; di < dotBtns.length; di++) {
                 dotBtns[di].classList.toggle('is-active', di === activeMod);
