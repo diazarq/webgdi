@@ -262,6 +262,97 @@
         display: none !important;
     }
 
+    .dok-side-nav {
+        position: absolute;
+        top: 50%;
+        z-index: 8;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 1px solid rgba(11, 43, 30, 0.14);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #06301f;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 12px 28px -10px rgba(6, 48, 31, 0.24);
+        transition:
+            background 0.25s ease,
+            border-color 0.25s ease,
+            color 0.25s ease,
+            box-shadow 0.25s ease,
+            transform 0.25s ease;
+    }
+
+    .dok-side-nav svg {
+        width: 22px;
+        height: 22px;
+        display: block;
+    }
+
+    .dok-side-nav--prev {
+        left: clamp(14px, 3vw, 40px);
+        transform: translateY(-50%);
+        animation: dokNudgeLeft 2.4s ease-in-out infinite;
+    }
+
+    .dok-side-nav--next {
+        right: clamp(14px, 3vw, 40px);
+        transform: translateY(-50%);
+        animation: dokNudgeRight 2.4s ease-in-out infinite;
+    }
+
+    .dok-side-nav:hover,
+    .dok-side-nav:focus-visible {
+        animation-play-state: paused;
+        background: #00875A;
+        border-color: #00875A;
+        color: #ffffff;
+        box-shadow: 0 14px 30px -10px rgba(0, 135, 90, 0.45);
+        transform: translateY(-50%) scale(1.06);
+        outline: none;
+    }
+
+    @keyframes dokNudgeLeft {
+        0%, 100% { transform: translate(0, -50%); }
+        50% { transform: translate(-5px, -50%); }
+    }
+
+    @keyframes dokNudgeRight {
+        0%, 100% { transform: translate(0, -50%); }
+        50% { transform: translate(5px, -50%); }
+    }
+
+    @media (max-width: 575px) {
+        .dok-side-nav {
+            width: 40px;
+            height: 40px;
+        }
+
+        .dok-side-nav--prev {
+            left: 10px;
+        }
+
+        .dok-side-nav--next {
+            right: 10px;
+        }
+
+        .dok-side-nav svg {
+            width: 19px;
+            height: 19px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .dok-side-nav--prev,
+        .dok-side-nav--next {
+            animation: none !important;
+        }
+    }
+
     .dok-carousel-track {
         display: flex;
         align-items: flex-end;
@@ -2158,7 +2249,21 @@
     @if(count($dokItems))
         <!-- Mode 1: Full-Bleed Center-Spotlight Carousel -->
         <div class="dok-carousel-viewport" id="dokCarouselViewport">
+            @if(count($dokItems) > 1)
+                <button type="button" class="dok-side-nav dok-side-nav--prev" id="dokPrevBtn" aria-label="Geser ke kiri">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                </button>
+            @endif
             <div class="dok-carousel-track" id="dokCarouselTrack"></div>
+            @if(count($dokItems) > 1)
+                <button type="button" class="dok-side-nav dok-side-nav--next" id="dokNextBtn" aria-label="Geser ke kanan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            @endif
         </div>
 
         <!-- Mode 2: Editorial Cards Grid -->
@@ -3072,7 +3177,13 @@
         clickedCard = clickedOpenBtn = null;
     });
 
-    /* Tombol Prev & Next */
+    /* Tombol Prev & Next + Hint Geser */
+    [prevBtn, nextBtn].forEach(function (navBtn) {
+        if (!navBtn) return;
+        navBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+        navBtn.addEventListener('mouseenter', function () { isHovered = true; });
+        navBtn.addEventListener('mouseleave', function () { isHovered = false; });
+    });
     if (prevBtn) prevBtn.addEventListener('click', function () { goTo(activeIndex - 1, false); scheduleAuto(); });
     if (nextBtn) nextBtn.addEventListener('click', function () { goTo(activeIndex + 1, false); scheduleAuto(); });
 
