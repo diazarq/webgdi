@@ -2543,7 +2543,20 @@
             ['metric' => 'AMANAH', 'unit' => 'TRANSPARAN',       'title' => 'Dampak Nyata & Terukur', 'desc' => 'Capaian program terdokumentasi rapi sebagai wujud akuntabilitas kepada seluruh sahabat kebaikan.'],
         ],
     ];
-    $timelineItems = $timelineDummyMap[$timelineSlug] ?? $timelineDummyMap['default'];
+    $timelineItems = [];
+    if (!empty($timelines) && $timelines->count()) {
+        $timelineItems = $timelines->map(function ($t) {
+            return [
+                'metric'    => $t->metric,
+                'unit'      => $t->unit,
+                'title'     => $t->title,
+                'desc'      => $t->desc,
+                'photo_url' => ($t->photo_url && file_exists(public_path($t->photo_url))) ? asset($t->photo_url) : null,
+            ];
+        })->all();
+    } else {
+        $timelineItems = $timelineDummyMap[$timelineSlug] ?? $timelineDummyMap['default'];
+    }
     $timelineRealPhotos = collect($dokItems ?? [])->pluck('src')->filter()->values()->all();
     if (empty($timelineRealPhotos)) {
         $timelineRealPhotos = [
@@ -2554,7 +2567,7 @@
         ];
     }
     foreach ($timelineItems as $tIdx => $tVal) {
-        $timelineItems[$tIdx]['img'] = $timelineRealPhotos[$tIdx % count($timelineRealPhotos)];
+        $timelineItems[$tIdx]['img'] = !empty($tVal['photo_url']) ? $tVal['photo_url'] : $timelineRealPhotos[$tIdx % count($timelineRealPhotos)];
     }
     $timelineTotal = count($timelineItems);
 @endphp
@@ -2680,38 +2693,51 @@
 
 <!-- ====== Sponsor Aktivitas (5-Card Fanned Spotlight) ====== -->
 @php
-    $sponsorItems = [
-        [
-            'name'  => 'Bank Syariah Indonesia',
-            'badge' => 'MITRA SYARIAH',
-            'sub'   => 'Dukungan Perbankan Syariah',
-            'logo'  => asset('images/payment/bsi.png'),
-        ],
-        [
-            'name'  => 'Bank Muamalat',
-            'badge' => 'SPONSOR UTAMA',
-            'sub'   => 'Mitra Penghimpunan ZIS',
-            'logo'  => asset('images/payment/muamalat.png'),
-        ],
-        [
-            'name'  => 'Bank Mandiri',
-            'badge' => 'MITRA KOLABORASI',
-            'sub'   => 'Sponsor Aktivitas Program',
-            'logo'  => asset('images/payment/Mandiri.svg'),
-        ],
-        [
-            'name'  => 'Bank BCA',
-            'badge' => 'MITRA PENYALURAN',
-            'sub'   => 'Dukungan Layanan Donasi',
-            'logo'  => asset('images/payment/bca.png'),
-        ],
-        [
-            'name'  => 'Bank BNI',
-            'badge' => 'MITRA KEBAIKAN',
-            'sub'   => 'Sinergi Program Sosial',
-            'logo'  => asset('images/payment/bni.png'),
-        ],
-    ];
+    if (!empty($sponsors) && $sponsors->count()) {
+        $sponsorItems = $sponsors->map(function ($sp) {
+            return [
+                'name'  => $sp->name,
+                'badge' => $sp->badge ?: 'MITRA PROGRAM',
+                'sub'   => $sp->sub ?: '',
+                'logo'  => ($sp->logo_url && file_exists(public_path($sp->logo_url)))
+                    ? asset($sp->logo_url)
+                    : asset('images/payment/bsi.png'),
+            ];
+        })->all();
+    } else {
+        $sponsorItems = [
+            [
+                'name'  => 'Bank Syariah Indonesia',
+                'badge' => 'MITRA SYARIAH',
+                'sub'   => 'Dukungan Perbankan Syariah',
+                'logo'  => asset('images/payment/bsi.png'),
+            ],
+            [
+                'name'  => 'Bank Muamalat',
+                'badge' => 'SPONSOR UTAMA',
+                'sub'   => 'Mitra Penghimpunan ZIS',
+                'logo'  => asset('images/payment/muamalat.png'),
+            ],
+            [
+                'name'  => 'Bank Mandiri',
+                'badge' => 'MITRA KOLABORASI',
+                'sub'   => 'Sponsor Aktivitas Program',
+                'logo'  => asset('images/payment/Mandiri.svg'),
+            ],
+            [
+                'name'  => 'Bank BCA',
+                'badge' => 'MITRA PENYALURAN',
+                'sub'   => 'Dukungan Layanan Donasi',
+                'logo'  => asset('images/payment/bca.png'),
+            ],
+            [
+                'name'  => 'Bank BNI',
+                'badge' => 'MITRA KEBAIKAN',
+                'sub'   => 'Sinergi Program Sosial',
+                'logo'  => asset('images/payment/bni.png'),
+            ],
+        ];
+    }
 @endphp
 <section class="sponsor-fan-section" id="sponsor">
     <div class="sponsor-fan__wrap">

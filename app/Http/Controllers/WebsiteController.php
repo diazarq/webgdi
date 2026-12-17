@@ -12,6 +12,9 @@ use App\Models\ProgramFaq;
 use App\Models\ProgramManfaat;
 use App\Models\ProgramGaleri;
 use App\Models\ProgramRealisasi;
+use App\Models\ProgramTimeline;
+use App\Models\ProgramSponsor;
+use App\Models\ProgramTestimoni;
 use App\Models\Blog;
 use App\Models\Message;
 use App\Models\Widget;
@@ -592,127 +595,34 @@ class WebsiteController extends Controller
     }
 
     /**
-     * Katalog testimoni / kisah penerima manfaat dari masing-masing sub-program
-     * per pilar (Budaya, Cinta, Senyum) untuk halaman sub-program & gabungan di halaman pilar.
+     * Ambil daftar testimoni penerima manfaat aktif untuk halaman pilar program.
      */
-    protected function subprogramTestimoniCatalog()
+    protected function getPilarTestimoniList($programSlug)
     {
-        return [
-            'budaya' => [
-                'wakaf-hibah' => [
-                    'slug'         => 'wakaf-hibah',
-                    'program_name' => 'Wakaf & Hibah',
-                    'quote'        => 'Alhamdulillah, wakaf produktif dan hibah sarana pendidikan yang disalurkan melalui LAZ Graha Dhuafa Indonesia membuat majelis taklim kami kini jauh lebih layak dan nyaman untuk belajar anak-anak sekitar.',
-                    'name'         => 'Ustadz Hendra Kurniawan',
-                    'role'         => 'Pengurus Majelis & Madrasah Binaan Bandung',
-                    'photo'        => asset('website/assets/images/testimonial/testimonial-two-client-img-1.jpg'),
-                    'url'          => url('/wakaf-hibah'),
-                ],
-                'peace-qurban' => [
-                    'slug'         => 'peace-qurban',
-                    'program_name' => 'Peace Qurban',
-                    'quote'        => 'Di kampung kami jarang sekali masyarakat bisa mencicipi daging qurban. Hadirnya paket rendang dan bakso siap saji dari Peace Qurban benar-benar menghadirkan kebahagiaan sampai ke pelosok.',
-                    'name'         => 'Ibu Siti Aminah',
-                    'role'         => 'Warga Penerima Manfaat Daerah Pelosok',
-                    'photo'        => asset('website/assets/images/testimonial/testimonial-two-client-img-2.jpg'),
-                    'url'          => url('/peace-qurban'),
-                ],
-                'hadiah-guru-ngaji' => [
-                    'slug'         => 'hadiah-guru-ngaji',
-                    'program_name' => 'Hadiah Guru Ngaji & Honorer',
-                    'quote'        => 'Perhatian serta paket hadiah sembako dan santunan ini sangat menguatkan langkah kami. Rasanya perjuangan mengajar anak-anak mengaji setiap sore benar-benar dihargai dan diperhatikan.',
-                    'name'         => 'Ustadz Abdul Rohman',
-                    'role'         => 'Guru Ngaji TPQ / Madrasah Pelosok',
-                    'photo'        => asset('website/assets/images/team/team-1-1.jpg'),
-                    'url'          => url('/hadiah-guru-ngaji'),
-                ],
-                'sedekah-alquran' => [
-                    'slug'         => 'sedekah-alquran',
-                    'program_name' => "Sedekah Al-Qur'an",
-                    'quote'        => 'Sebelumnya banyak mushaf di musholla kami yang sudah sobek dan lapuk. Setelah menerima mushaf baru dari program Sedekah Al-Qur\'an, para santri semakin bersemangat menghafal setiap hari.',
-                    'name'         => 'Ibu Nurhayati',
-                    'role'         => 'Pembina Rumah Mengaji Desa Binaan',
-                    'photo'        => asset('website/assets/images/testimonial/testimonial-two-client-img-3.jpg'),
-                    'url'          => url('/sedekah-alquran'),
-                ],
-                'bandung-berdzikir' => [
-                    'slug'         => 'bandung-berdzikir',
-                    'program_name' => 'Bandung Berdzikir',
-                    'quote'        => 'Acara Bandung Berdzikir menjadi malam pergantian tahun paling menenteramkan hati bagi keluarga kami—mengganti hiruk pikuk dengan dzikir akbar, muhasabah, dan kepedulian sosial.',
-                    'name'         => 'Bapak Ridwan Fauzi',
-                    'role'         => 'Jamaah Bandung Berdzikir',
-                    'photo'        => asset('website/assets/images/team/team-1-2.jpg'),
-                    'url'          => url('/bandung-berdzikir'),
-                ],
-            ],
-            'cinta' => [
-                'cinta-bersama' => [
-                    'slug'         => 'cinta-bersama',
-                    'program_name' => 'Cinta Bersama',
-                    'quote'        => 'Melihat senyum mereka kembali merekah adalah pengalaman yang tidak bisa dibeli dengan apa pun. Saya sudah merasakan sendiri betapa hangatnya berbagi dan turun tangan langsung di sini. Mereka tidak membutuhkan kita yang sempurna, mereka hanya butuh kita yang peduli. Mari ulurkan tangan dan satukan langkah. Karena bersama, kita bisa jadi alasan seseorang tersenyum hari ini.',
-                    'name'         => 'Sir Lewis Carl Davidson Hamilton',
-                    'role'         => 'Pembalap Mobil Britania Raya',
-                    'photo'        => asset('website/assets/images/testimonial/testimonial-two-client-img-2.jpg'),
-                    'url'          => url('/cinta-bersama'),
-                ],
-                'cinta-bersatu' => [
-                    'slug'         => 'cinta-bersatu',
-                    'program_name' => 'Cinta Bersatu',
-                    'quote'        => 'Ketika banjir melanda lingkungan kami, relawan Cinta Bersatu menjadi yang paling sigap datang membawa logistik darurat, air bersih, dan paket kebutuhan keluarga terdampak.',
-                    'name'         => 'Bapak Dadan Darmawan',
-                    'role'         => 'Warga Penyintas Bencana Banjir',
-                    'photo'        => asset('website/assets/images/testimonial/testimonial-two-client-img-1.jpg'),
-                    'url'          => url('/cinta-bersatu'),
-                ],
-                'cinta-bergerak' => [
-                    'slug'         => 'cinta-bergerak',
-                    'program_name' => 'Cinta Bergerak',
-                    'quote'        => 'Paket sembako dari Cinta Bergerak selalu datang di saat yang tepat dan membantu meringankan kebutuhan dapur kami para lansia dan keluarga prasejahtera.',
-                    'name'         => 'Bapak Ahmad Suryana',
-                    'role'         => 'Penerima Manfaat Sembako Dhuafa',
-                    'photo'        => asset('website/assets/images/team/team-1-2.jpg'),
-                    'url'          => url('/cinta-bergerak'),
-                ],
-                'insan-kreatif' => [
-                    'slug'         => 'insan-kreatif',
-                    'program_name' => 'Insan Kreatif',
-                    'quote'        => 'Bantuan gerobak usaha, modal kerja, dan pembinaan rutin dari Insan Kreatif mengubah penghasilan harian kami menjadi jauh lebih stabil untuk memenuhi kebutuhan anak sekolah.',
-                    'name'         => 'Bapak Sutarman',
-                    'role'         => 'Mitra Binaan UMKM Insan Kreatif',
-                    'photo'        => asset('website/assets/images/testimonial/testimonial-two-client-img-4.jpg'),
-                    'url'          => url('/insan-kreatif'),
-                ],
-            ],
-            'senyum' => [
-                'senyum-bahagia' => [
-                    'slug'         => 'senyum-bahagia',
-                    'program_name' => 'Senyum Bahagia',
-                    'quote'        => 'Berkat bantuan pendidikan, kesehatan, dan bingkisan dari Senyum Bahagia, adik-adik yatim binaan kami bisa terus bersekolah dengan perlengkapan layak dan penuh percaya diri.',
-                    'name'         => 'Ibu Rahmawati',
-                    'role'         => 'Pendamping Anak Yatim Dhuafa',
-                    'photo'        => asset('website/assets/images/team/team-1-3.jpg'),
-                    'url'          => url('/senyum-bahagia'),
-                ],
-                'senyum-taqwa' => [
-                    'slug'         => 'senyum-taqwa',
-                    'program_name' => 'Senyum Taqwa',
-                    'quote'        => 'Program Senyum Taqwa memberi perhatian besar bagi santri tahfidz—dari nutrisi sehat hingga kebutuhan belajar—sehingga anak-anak bisa fokus menjaga hafalan Al-Qur\'annya.',
-                    'name'         => 'Ustadzah Halimah',
-                    'role'         => 'Pengasuh Pondok Tahfidz Yatim',
-                    'photo'        => asset('website/assets/images/testimonial/testimonial-two-client-img-3.jpg'),
-                    'url'          => url('/senyum-taqwa'),
-                ],
-                'jumat-berbagi' => [
-                    'slug'         => 'jumat-berbagi',
-                    'program_name' => 'Jumat Berbagi',
-                    'quote'        => 'Setiap hari Jumat menjadi momen yang paling ditunggu anak-anak. Sesi storytelling, murojaah hafalan surat, makanan hangat, serta paket ATK membuat mereka ceria dan termotivasi.',
-                    'name'         => 'Kak Fajar Nugraha',
-                    'role'         => 'Koordinator Relawan Jumat Berbagi',
-                    'photo'        => asset('website/assets/images/team/team-1-1.jpg'),
-                    'url'          => url('/jumat-berbagi'),
-                ],
-            ],
-        ];
+        return ProgramTestimoni::where('program', $programSlug)
+            ->where('status', 'A')
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->get()
+            ->map(function ($row) {
+                return $row->toWebsiteArray();
+            })
+            ->all();
+    }
+
+    /**
+     * Ambil satu testimoni penerima manfaat aktif untuk halaman sub-program.
+     */
+    protected function getSubprogramTestimoni($programSlug, $subprogramSlug)
+    {
+        $row = ProgramTestimoni::where('program', $programSlug)
+            ->where('subprogram_slug', $subprogramSlug)
+            ->where('status', 'A')
+            ->orderBy('urutan')
+            ->orderBy('id')
+            ->first();
+
+        return $row ? $row->toWebsiteArray() : null;
     }
 
     /**
@@ -799,7 +709,16 @@ class WebsiteController extends Controller
         }
 
         $config['slug'] = $slug;
-        $testimoniCatalog = $this->subprogramTestimoniCatalog();
+
+        $timelines = ProgramTimeline::where('program', $slug)
+            ->where('status', 'A')
+            ->orderBy('urutan')->orderBy('id')
+            ->get();
+
+        $sponsors = ProgramSponsor::whereIn('program', [$slug, 'all'])
+            ->where('status', 'A')
+            ->orderBy('urutan')->orderBy('id')
+            ->get();
 
         return view('website.page-budaya', [
             'pageTitle'     => $config['title'] . ' — Graha Dhuafa Indonesia',
@@ -809,7 +728,9 @@ class WebsiteController extends Controller
             'statistik'     => $statistik,
             'manfaat'       => $manfaat,
             'faq'           => $faq,
-            'testimoniList' => array_values($testimoniCatalog[$slug] ?? []),
+            'testimoniList' => $this->getPilarTestimoniList($slug),
+            'timelines'     => $timelines,
+            'sponsors'      => $sponsors,
         ]);
     }
 
@@ -1176,8 +1097,6 @@ class WebsiteController extends Controller
         /* hero landing dari database (dikelola di menu admin: Program > Hero Landing) */
         $landing = ProgramLanding::where('slug', 'wakaf-hibah')->where('status', 'A')->first();
 
-        $testimoniCatalog = $this->subprogramTestimoniCatalog();
-
         return view('website.page-wakaf-hibah', [
             'pageTitle'    => 'Wakaf & Hibah — Graha Dhuafa Indonesia',
             'manfaat'      => $manfaat,
@@ -1187,7 +1106,7 @@ class WebsiteController extends Controller
             'statistik'    => $statistik,
             'faq'          => $faq,
             'dokumentasi'  => $dokumentasi,
-            'testimoni'    => $testimoniCatalog['budaya']['wakaf-hibah'] ?? null,
+            'testimoni'    => $this->getSubprogramTestimoni($programSlug, 'wakaf-hibah'),
         ]);
     }
 
@@ -1247,7 +1166,6 @@ class WebsiteController extends Controller
         }
 
         $landing = ProgramLanding::where('slug', 'peace-qurban')->where('status', 'A')->first();
-        $testimoniCatalog = $this->subprogramTestimoniCatalog();
         $faq = $this->resolveSubprogramFaq($programSlug, 'peace-qurban', $dokumentasiId);
 
         return view('website.page-peace-qurban', [
@@ -1255,7 +1173,7 @@ class WebsiteController extends Controller
             'galeri'      => $galeri->all(),
             'landing'     => $landing,
             'dokumentasi' => $dokumentasi,
-            'testimoni'   => $testimoniCatalog['budaya']['peace-qurban'] ?? null,
+            'testimoni'   => $this->getSubprogramTestimoni($programSlug, 'peace-qurban'),
             'faq'         => $faq,
         ]);
     }
@@ -1933,7 +1851,6 @@ class WebsiteController extends Controller
             $galeri = collect($item['galeri']);
         }
 
-        $testimoniCatalog = $this->subprogramTestimoniCatalog();
         $faq = $this->resolveSubprogramFaq($programSlug, $slug, $dokumentasi ? $dokumentasi->id : null);
 
         return view('website.page-kegiatan-budaya', [
@@ -1941,7 +1858,7 @@ class WebsiteController extends Controller
             'item'        => $item,
             'galeri'      => $galeri->all(),
             'dokumentasi' => $dokumentasi,
-            'testimoni'   => $testimoniCatalog[$programSlug][$slug] ?? null,
+            'testimoni'   => $this->getSubprogramTestimoni($programSlug, $slug),
             'faq'         => $faq,
         ]);
     }

@@ -23,6 +23,9 @@ use App\Http\Controllers\ProgramStatistikController;
 use App\Http\Controllers\ProgramFaqController;
 use App\Http\Controllers\ProgramManfaatController;
 use App\Http\Controllers\ProgramGaleriController;
+use App\Http\Controllers\ProgramTimelineController;
+use App\Http\Controllers\ProgramSponsorController;
+use App\Http\Controllers\ProgramTestimoniController;
 use App\Http\Controllers\WebsiteController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Kernel;
@@ -299,6 +302,29 @@ Route::group(['prefix'=>'admin', 'middleware'=>['auth']], function(){
     Route::post('/program/galeri/upload', [ProgramGaleriController::class, 'upload']);
     Route::post('/program/galeri/{id}/update', [ProgramGaleriController::class, 'update']);
     Route::get('/program/galeri/{id}/delete', [ProgramGaleriController::class, 'delete']);
+
+    /* PROGRAM: TIMELINE DAMPAK */
+    Route::get('/program/timeline', [ProgramTimelineController::class, 'index']);
+    Route::get('/program/timeline/table', [ProgramTimelineController::class, 'table']);
+    Route::get('/program/timeline/add', [ProgramTimelineController::class, 'form']);
+    Route::get('/program/timeline/{id}/edit', [ProgramTimelineController::class, 'form']);
+    Route::get('/program/timeline/{id}/delete', [ProgramTimelineController::class, 'delete']);
+    Route::post('/program/timeline/add', [ProgramTimelineController::class, 'store']);
+
+    /* PROGRAM: SPONSOR */
+    Route::get('/program/sponsor', [ProgramSponsorController::class, 'index']);
+    Route::get('/program/sponsor/table', [ProgramSponsorController::class, 'table']);
+    Route::get('/program/sponsor/add', [ProgramSponsorController::class, 'form']);
+    Route::get('/program/sponsor/{id}/edit', [ProgramSponsorController::class, 'form']);
+    Route::get('/program/sponsor/{id}/delete', [ProgramSponsorController::class, 'delete']);
+    Route::post('/program/sponsor/add', [ProgramSponsorController::class, 'store']);
+
+    /* PROGRAM: TESTIMONI PENERIMA MANFAAT */
+    Route::get('/program/testimoni', [ProgramTestimoniController::class, 'index']);
+    Route::get('/program/testimoni/add', [ProgramTestimoniController::class, 'form']);
+    Route::get('/program/testimoni/{id}/edit', [ProgramTestimoniController::class, 'form']);
+    Route::get('/program/testimoni/{id}/delete', [ProgramTestimoniController::class, 'delete']);
+    Route::post('/program/testimoni/add', [ProgramTestimoniController::class, 'store']);
 
     Route::get('/program/rekapitulasi', [ProgramController::class, 'index_recap']);
     Route::get('/program/rekapitulasi/donatur', [ProgramController::class, 'index_recap_donatur']);
