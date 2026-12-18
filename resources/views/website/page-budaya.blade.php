@@ -2800,8 +2800,8 @@
     $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? '')) ?: '(022) 8730 4000';
     $ctaEmail = trim((string) ($ctaContact['inst_email'] ?? ''));
     $ctaTelHref = 'tel:' . preg_replace('/\s+/', '', $ctaTelp);
-    $ctaIgHandle = '@grahadhuafaid';
-    $ctaIgUrl = 'https://instagram.com/grahadhuafaid';
+    $ctaIgHandle = '@grahadhuafaorg';
+    $ctaIgUrl = 'https://instagram.com/grahadhuafaorg';
     $ctaTitleVal = trim((string) ($pilar['title'] ?? 'Program'));
     $ctaPicName = 'PJ ' . $ctaTitleVal;
     $ctaPicPhone = '0812-3456-7890';
