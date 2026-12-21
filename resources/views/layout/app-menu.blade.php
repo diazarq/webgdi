@@ -60,6 +60,7 @@
                 <ul class="cs-menu-dropdown-item {{ @$ProgActive ? 'mm-collapse mm-show' : ''}}">
                     <li><a href="/admin/program" class="{{ @$ProgMngActive }}">Kelola Program</a></li>
                     <li><a href="/admin/program/implementasi" class="{{ @$ProgImplActive }}">Program Implementasi</a></li>
+                    <li><a href="/admin/program/subprogram" class="{{ @$ProgSubActive }}">Sub-Program</a></li>
                     <li><a href="/admin/program/timeline" class="{{ @$ProgTimelineActive }}">Timeline Dampak</a></li>
                     <li><a href="/admin/program/sponsor" class="{{ @$ProgSponsorActive }}">Sponsor Program</a></li>
                     <li><a href="/admin/program/testimoni" class="{{ @$ProgTestimoniActive }}">Testimoni Program</a></li>

@@ -2783,7 +2783,7 @@
                         </div>
                         <button type="button" class="faq-folder__front" aria-expanded="false">
                             <span>{{ $q['question'] }}</span>
-                            <iconify-icon icon="material-symbols:top-panel-open" class="faq-folder__plus"></iconify-icon>
+                            <iconify-icon icon="material-symbols:arrow-drop-down-rounded" class="faq-folder__plus"></iconify-icon>
                         </button>
                     </div>
                 </div>

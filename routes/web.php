@@ -26,6 +26,7 @@ use App\Http\Controllers\ProgramGaleriController;
 use App\Http\Controllers\ProgramTimelineController;
 use App\Http\Controllers\ProgramSponsorController;
 use App\Http\Controllers\ProgramTestimoniController;
+use App\Http\Controllers\ProgramSubprogramController;
 use App\Http\Controllers\WebsiteController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Kernel;
@@ -325,6 +326,13 @@ Route::group(['prefix'=>'admin', 'middleware'=>['auth']], function(){
     Route::get('/program/testimoni/{id}/edit', [ProgramTestimoniController::class, 'form']);
     Route::get('/program/testimoni/{id}/delete', [ProgramTestimoniController::class, 'delete']);
     Route::post('/program/testimoni/add', [ProgramTestimoniController::class, 'store']);
+
+    /* PROGRAM: WORKSPACE SUB-PROGRAM */
+    Route::get('/program/subprogram', [ProgramSubprogramController::class, 'index'])->name('admin.program.subprogram.index');
+    Route::get('/program/subprogram/{id}/workspace', [ProgramSubprogramController::class, 'workspace'])->name('admin.program.subprogram.workspace');
+    Route::post('/program/subprogram/{id}/info', [ProgramSubprogramController::class, 'saveInfo'])->name('admin.program.subprogram.info');
+    Route::post('/program/subprogram/{id}/galeri', [ProgramSubprogramController::class, 'uploadGaleri'])->name('admin.program.subprogram.galeri.upload');
+    Route::get('/program/subprogram/{id}/galeri/{galeriId}/delete', [ProgramSubprogramController::class, 'deleteGaleri'])->name('admin.program.subprogram.galeri.delete');
 
     Route::get('/program/rekapitulasi', [ProgramController::class, 'index_recap']);
     Route::get('/program/rekapitulasi/donatur', [ProgramController::class, 'index_recap_donatur']);
