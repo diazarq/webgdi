@@ -89,14 +89,17 @@
         @yield('homeProgram')
         <!--Project TWo End-->
 
-        <!--Ready One Start-->
-        @yield('homeAds')
-        <!--Ready One End-->
-
         <!--News One Start-->
         @yield('homeBlog')
         <!--News One End-->
 
+        <!--Ready One Start-->
+        @yield('homeAds')
+        <!--Ready One End-->
+
+        <!--Home CTA Start-->
+        @yield('homeCta')
+        <!--Home CTA End-->
 
         <!--Site Footer Start-->
         <footer class="site-footer">

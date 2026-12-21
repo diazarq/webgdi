@@ -29,13 +29,39 @@
         return mb_strlen($bersih) > $panjang ? mb_substr($bersih, 0, $panjang) . '...' : $bersih;
     };
 
-    /* ---- Data demo bertema Islami/donasi (melengkapi bila data DB kurang) ---- */
+    /* ---- Encoder URL gambar (aman untuk spasi/karakter khusus seperti "download (4).jpeg") ---- */
+    $encodeImgUrl = function ($rawPath) {
+        if (empty($rawPath)) {
+            return asset('images/blog/sedekah-ramadhan.jpg');
+        }
+        $clean = ltrim(str_replace('\\', '/', $rawPath), '/');
+        if (preg_match('#^https?://#i', $clean)) {
+            return $clean;
+        }
+        return asset(implode('/', array_map('rawurlencode', explode('/', $clean))));
+    };
+
+    /* ---- Resolver rubrik KabarGDI (gdinews / gdijourney / gdisalam) ---- */
+    $resolveRubric = function ($item) {
+        $j = strtolower(trim((string) ($item->jenis ?? '')));
+        $k = strtolower(trim((string) ($item->kategori ?? '')));
+        if (in_array($j, ['gdijourney', 'lazjourney', 'journey']) || strpos($k, 'journey') !== false) {
+            return ['slug' => 'gdijourney', 'label' => 'GDIJourney'];
+        }
+        if (in_array($j, ['gdisalam', 'lazsalam', 'salam', 'edukasi']) || strpos($k, 'salam') !== false) {
+            return ['slug' => 'gdisalam', 'label' => 'GDISalam'];
+        }
+        return ['slug' => 'gdinews', 'label' => 'GDINews'];
+    };
+
+    /* ---- Data demo bertema Islami/donasi (fallback bila DB kosong) ---- */
     $beritaDemo = collect([
         (object) [
             'title'        => 'Program Pemberdayaan Desa Binaan',
             'slug'         => null,
             'featured_img' => 'images/blog/sedekah-ramadhan.jpg',
-            'kategori'     => 'Program',
+            'jenis'        => 'gdinews',
+            'kategori'     => 'GDINews',
             'date_publish' => '2026-04-25',
             'content'      => 'Pelatihan keterampilan dan pemberian modal usaha mikro bagi keluarga dhuafa di desa binaan agar mampu berdiri sendiri secara ekonomi.',
         ],
@@ -43,7 +69,8 @@
             'title'        => 'Laporan Penyaluran Zakat',
             'slug'         => null,
             'featured_img' => 'images/blog/panas.jpg',
-            'kategori'     => 'Berita',
+            'jenis'        => 'gdinews',
+            'kategori'     => 'GDINews',
             'date_publish' => '2026-04-18',
             'content'      => 'Transparansi penyaluran zakat, infak, dan sedekah para donatur kepada delapan asnaf di berbagai wilayah sepanjang triwulan ini.',
         ],
@@ -51,7 +78,8 @@
             'title'        => 'Santunan Anak Yatim & Dhuafa',
             'slug'         => null,
             'featured_img' => 'images/blog/2e10e7a278d7e5b7b0bf939a2399f97a.jpg',
-            'kategori'     => 'Donasi',
+            'jenis'        => 'gdijourney',
+            'kategori'     => 'GDIJourney',
             'date_publish' => '2026-04-10',
             'content'      => 'Program santunan rutin untuk anak yatim dan dhuafa sebagai wujud kepedulian bersama dalam merangkul serta meringankan beban saudara kita.',
         ],
@@ -59,7 +87,8 @@
             'title'        => 'Kajian: Zakat Penghapus Dosa',
             'slug'         => null,
             'featured_img' => 'images/blog/qiyamullail.jpg',
-            'kategori'     => 'Kajian',
+            'jenis'        => 'gdisalam',
+            'kategori'     => 'GDISalam',
             'date_publish' => '2026-04-05',
             'content'      => 'Membahas hikmah zakat dan kedudukannya sebagai pembersih harta sekaligus penghapus dosa dalam menumbuhkan ketenangan jiwa.',
         ],
@@ -67,15 +96,17 @@
             'title'        => 'Ekspedisi Tebar Al-Quran untuk Pedalaman',
             'slug'         => null,
             'featured_img' => 'images/blog/rice-learnreliggions-com.jpg',
-            'kategori'     => 'Program',
+            'jenis'        => 'gdijourney',
+            'kategori'     => 'GDIJourney',
             'date_publish' => '2026-03-30',
             'content'      => 'Menyalurkan ratusan mushaf Al-Quran ke wilayah pedalaman sebagai langkah menumbuhkan generasi Quran yang tinggi ilmu dan akhlaknya.',
         ],
         (object) [
-            'title'        => 'Wakaf Sumur Bersih untuk Desa Tercisolasi',
+            'title'        => 'Wakaf Sumur Bersih untuk Desa Terisolasi',
             'slug'         => null,
             'featured_img' => 'images/blog/8a0b575bfeb8b0ea7a2cf1fc2eecec38.jpg',
-            'kategori'     => 'Donasi',
+            'jenis'        => 'gdijourney',
+            'kategori'     => 'GDIJourney',
             'date_publish' => '2026-03-21',
             'content'      => 'Wakaf sumur bor memberikan akses air bersih bagi warga desa terpencil, memudahkan ibadah sekaligus memenuhi kebutuhan harian.',
         ],
@@ -83,15 +114,17 @@
             'title'        => 'Jumat Berkah: Berbagi 500 Nasi Kotak',
             'slug'         => null,
             'featured_img' => 'images/blog/cat.jpg',
-            'kategori'     => 'Program',
+            'jenis'        => 'gdijourney',
+            'kategori'     => 'GDIJourney',
             'date_publish' => '2026-03-14',
-            'content'      => 'Setiap Jumat, relawan membagikan nasi kotak gratis kepada kaca dan pemulung di sekitar kota sebagai amal jariah yang berkesinambungan.',
+            'content'      => 'Setiap Jumat, relawan membagikan nasi kotak gratis kepada pekerja harian dan dhuafa di sekitar kota sebagai amal jariyah yang berkesinambungan.',
         ],
         (object) [
             'title'        => 'Beasiswa Pendidikan Anak Yatim',
             'slug'         => null,
             'featured_img' => 'images/blog/download (4).jpeg',
-            'kategori'     => 'Edukasi',
+            'jenis'        => 'gdisalam',
+            'kategori'     => 'GDISalam',
             'date_publish' => '2026-03-07',
             'content'      => 'Program beasiswa pendidikan dari jenjang SD hingga SMA bagi anak yatim berprestasi agar tetap semangat meraih cita-cita tinggi.',
         ],
@@ -99,23 +132,26 @@
             'title'        => 'Qurban Tahunan: Daging Sampai ke Pelosok',
             'slug'         => null,
             'featured_img' => 'images/blog/wow.jpeg',
-            'kategori'     => 'Berita',
+            'jenis'        => 'gdinews',
+            'kategori'     => 'GDINews',
             'date_publish' => '2026-02-28',
-            'content'      => 'Penyaluran daging qurban ke desa-desa terpencil yang jarang mendapat jatah qurban, dibagikan tepat pada hari raya idul adha.',
+            'content'      => 'Penyaluran daging qurban ke desa-desa terpencil yang jarang mendapat jatah qurban, dibagikan tepat pada hari raya Idul Adha.',
         ],
         (object) [
             'title'        => 'Pembangunan Mushaf Al-Quran Desa',
             'slug'         => null,
             'featured_img' => 'images/blog/qiyamullail.jpg',
-            'kategori'     => 'Edukasi',
+            'jenis'        => 'gdisalam',
+            'kategori'     => 'GDISalam',
             'date_publish' => '2026-02-20',
-            'content'      => 'Pembangunan mushala dan tpa untuk menghidupkan kembali semangat belajar Al-Quran di lingkungan desa binaan yayasan.',
+            'content'      => 'Pembangunan mushala dan TPA untuk menghidupkan kembali semangat belajar Al-Quran di lingkungan desa binaan yayasan.',
         ],
         (object) [
             'title'        => 'Pelatihan Menjahit untuk Ibu Rumah Tangga',
             'slug'         => null,
             'featured_img' => 'images/blog/sedekah-ramadhan.jpg',
-            'kategori'     => 'Program',
+            'jenis'        => 'gdijourney',
+            'kategori'     => 'GDIJourney',
             'date_publish' => '2026-02-12',
             'content'      => 'Pelatihan keterampilan menjahit bagi ibu-ibu dhuafa agar mampu menghasilkan pemasukan tambahan bagi keluarga di rumah.',
         ],
@@ -123,7 +159,8 @@
             'title'        => 'Donasi Alat Tulis ke Sekolah Dhuafa',
             'slug'         => null,
             'featured_img' => 'images/blog/rice-learnreliggions-com.jpg',
-            'kategori'     => 'Donasi',
+            'jenis'        => 'gdinews',
+            'kategori'     => 'GDINews',
             'date_publish' => '2026-02-05',
             'content'      => 'Pengadaan buku, alat tulis, dan tas sekolah bagi siswa-siswi dhuafa agar semangat belajar mereka tidak pernah padam.',
         ],
@@ -131,7 +168,8 @@
             'title'        => 'Kajian Bulanan: Sabar dan Syukur',
             'slug'         => null,
             'featured_img' => 'images/blog/qiyamullail.jpg',
-            'kategori'     => 'Kajian',
+            'jenis'        => 'gdisalam',
+            'kategori'     => 'GDISalam',
             'date_publish' => '2026-01-28',
             'content'      => 'Kajian rutin bulanan membedah makna sabar dan syukur sebagai kunci ketenangan hati dalam menghadapi lika-liku kehidupan.',
         ],
@@ -139,7 +177,8 @@
             'title'        => 'Buka Puasa Bersama Anak Yatim',
             'slug'         => null,
             'featured_img' => 'images/blog/cat.jpg',
-            'kategori'     => 'Program',
+            'jenis'        => 'gdisalam',
+            'kategori'     => 'GDISalam',
             'date_publish' => '2026-01-20',
             'content'      => 'Menghadirkan kebersamaan berbuka puasa dan tausiyah hangat bersama anak-anak yatim binaan di bulan penuh berkah.',
         ],
@@ -147,7 +186,8 @@
             'title'        => 'Lomba Tahfiz Anak Berprestasi',
             'slug'         => null,
             'featured_img' => 'images/blog/download (4).jpeg',
-            'kategori'     => 'Edukasi',
+            'jenis'        => 'gdisalam',
+            'kategori'     => 'GDISalam',
             'date_publish' => '2026-01-13',
             'content'      => 'Ajang kompetisi hafalan Al-Quran juz 30 bagi anak-anak dalam rangka memotivasi generasi cinta Al-Quran.',
         ],
@@ -155,7 +195,8 @@
             'title'        => 'Hidroponik untuk Ketahanan Pangan',
             'slug'         => null,
             'featured_img' => 'images/blog/wow.jpeg',
-            'kategori'     => 'Program',
+            'jenis'        => 'gdijourney',
+            'kategori'     => 'GDIJourney',
             'date_publish' => '2026-01-06',
             'content'      => 'Pembuatan kebun hidroponik sederhana untuk keluarga dhuafa sebagai sumber sayur sehat dan nilai ekonomi baru.',
         ],
@@ -163,7 +204,8 @@
             'title'        => 'Bantuan Korban Bencana Alam',
             'slug'         => null,
             'featured_img' => 'images/blog/8a0b575bfeb8b0ea7a2cf1fc2eecec38.jpg',
-            'kategori'     => 'Donasi',
+            'jenis'        => 'gdinews',
+            'kategori'     => 'GDINews',
             'date_publish' => '2025-12-29',
             'content'      => 'Respon cepat penyaluran bantuan logistik, sandang, dan layanan dapur umum bagi warga terdampak bencana.',
         ],
@@ -171,19 +213,29 @@
             'title'        => 'Ambulance Gratis 24 Jam',
             'slug'         => null,
             'featured_img' => 'images/blog/panas.jpg',
-            'kategori'     => 'Program',
+            'jenis'        => 'gdinews',
+            'kategori'     => 'GDINews',
             'date_publish' => '2025-12-21',
             'content'      => 'Layanan ambulance gratis siap sedia 24 jam untuk memudahkan akses kesehatan bagi masyarakat yang membutuhkan.',
         ],
     ]);
 
-    /* ---- Semua berita: DB (terbaru) + demo, total 18 kartu ----
-       Pagination standard: setiap halaman menampilkan $perHalaman kartu
-       berdampingan (mis. halaman 1 = kartu 1-6, halaman 2 = kartu 7-12,
-       halaman 3 = kartu 13-18). Prev/Next & nomor halaman sinkron. */
-    $semuaBerita = collect(@$blogHome ?? [])->take(18)->values();
-    if ($semuaBerita->count() < 18) {
-        $semuaBerita = $semuaBerita->merge($beritaDemo->take(18 - $semuaBerita->count()));
+    /* ---- Semua berita: seluruh artikel terbit dari DB (fallback ke demo jika DB kosong) ---- */
+    $semuaBerita = collect(@$blogHome ?? [])->values();
+    if ($semuaBerita->isEmpty()) {
+        $semuaBerita = $beritaDemo;
+    }
+    $rubricTotals = [
+        'all'        => $semuaBerita->count(),
+        'gdinews'    => 0,
+        'gdijourney' => 0,
+        'gdisalam'   => 0,
+    ];
+    foreach ($semuaBerita as $sbItem) {
+        $rSlug = $resolveRubric($sbItem)['slug'];
+        if (isset($rubricTotals[$rSlug])) {
+            $rubricTotals[$rSlug]++;
+        }
     }
     $perHalaman = 6;  /* jumlah kartu per halaman */
     $totalBerita = $semuaBerita->count();
@@ -220,22 +272,36 @@
 
         <!-- Layout: Kiri (grid berita) + Kanan (sidebar Popular posts) -->
         <div class="blog-layout">
-            <!-- ======= Bagian Kiri: Grid kartu berita besar (2 kolom per baris) =======
-                 Mengalir normal mengikuti scroll halaman (natural flow). -->
+            <!-- ======= Bagian Kiri: Filter rubrik + Grid kartu berita besar (2 kolom per baris) ======= -->
             <div class="blog-layout__main">
                 <div class="blog-layout__main-sticky">
+                    <div class="blog-rubric-tabs" id="blogRubricTabs" role="tablist" aria-label="Filter rubrik KabarGDI">
+                        <button type="button" class="blog-rubric-tab is-active" data-rubric-filter="all" role="tab" aria-selected="true">
+                            Semua <span class="blog-rubric-tab__count">{{ $rubricTotals['all'] }}</span>
+                        </button>
+                        <button type="button" class="blog-rubric-tab" data-rubric-filter="gdinews" role="tab" aria-selected="false">
+                            GDINews <span class="blog-rubric-tab__count">{{ $rubricTotals['gdinews'] }}</span>
+                        </button>
+                        <button type="button" class="blog-rubric-tab" data-rubric-filter="gdijourney" role="tab" aria-selected="false">
+                            GDIJourney <span class="blog-rubric-tab__count">{{ $rubricTotals['gdijourney'] }}</span>
+                        </button>
+                        <button type="button" class="blog-rubric-tab" data-rubric-filter="gdisalam" role="tab" aria-selected="false">
+                            GDISalam <span class="blog-rubric-tab__count">{{ $rubricTotals['gdisalam'] }}</span>
+                        </button>
+                    </div>
+
                     <div class="news-grid" id="news-grid">
                     @foreach($semuaBerita as $dt)
                         @php
-                            $urlDetail = !empty($dt->slug) ? '/blog/' . $dt->slug : '/blog';
+                            $rubric = $resolveRubric($dt);
+                            $urlDetail = !empty($dt->slug) ? '/blog/' . $dt->slug : '/blog/jenis/' . $rubric['slug'];
                             $excerpt = $potongExcerpt($dt->content ?? '');
                             $idxBerita = $loop->index;
-                            /* Kartu di luar rentang halaman aktif disembunyikan (ditampilkan via JS saat pindah halaman) */
                             $diLuarHalaman = $idxBerita < $mulaiData || $idxBerita >= $akhirData;
                         @endphp
-                        <article class="news-card{{ $diLuarHalaman ? ' news-card--hidden' : '' }}" data-news-index="{{ $idxBerita }}">
+                        <article class="news-card{{ $diLuarHalaman ? ' news-card--hidden' : '' }}" data-news-index="{{ $idxBerita }}" data-rubric="{{ $rubric['slug'] }}">
                             <a href="{{ $urlDetail }}" class="news-card__image">
-                                <img src="{{ asset($dt->featured_img) }}" alt="{{ $dt->title }}" loading="lazy">
+                                <img src="{{ $encodeImgUrl($dt->featured_img ?? '') }}" alt="{{ $dt->title }}" loading="lazy">
                             </a>
                             <div class="news-card__body">
                                 <h3 class="news-card__title">
@@ -244,7 +310,7 @@
                                 <div class="news-card__meta">
                                     <span>{{ $formatTanggal($dt->date_publish) }}</span>
                                     <span class="news-card__dot"></span>
-                                    <span>{{ $dt->kategori ?? 'Berita' }}</span>
+                                    <a href="{{ url('/blog/jenis/' . $rubric['slug']) }}" class="news-card__rubric-link">{{ $rubric['label'] }}</a>
                                 </div>
                                 <p class="news-card__excerpt">
                                     {{ $excerpt !== '' ? $excerpt : 'Baca selengkapnya kabar kebaikan program zakat, infak, sedekah, dan wakaf bersama Yayasan Graha Dhuafa Indonesia.' }}
@@ -257,55 +323,13 @@
                     @endforeach
                     </div>
 
-                    <!-- Penghitung jumlah berita tampil (berubah tiap Next/Prev) -->
+                    <!-- Penghitung jumlah berita tampil (berubah tiap filter / Next / Prev) -->
                     <p class="news-counter" id="news-counter">Menampilkan <strong>{{ $dariTampil }} - {{ $sampaiTampil }}</strong> dari {{ $totalBerita }} berita</p>
 
                     <!-- Pagination: Prev / nomor halaman / Next -->
-                    @if($totalHalaman > 1)
-                        @php
-                            /* Kumpulan query string saat ini (mis. ?search=...) agar tetap terbawa saat pindah halaman */
-                            $qs = array_merge($_GET, []);
-                            $urlHalaman = function ($no) use ($qs) {
-                                $qs['halaman'] = $no;
-                                /* #berita-blog-homepage: setelah pindah halaman, halaman langsung
-                                   diposisikan ke section berita (bukan kembali ke atas) */
-                                return '?' . http_build_query($qs) . '#berita-blog-homepage';
-                            };
-                            /* Jendela nomor halaman: maksimal 5 nomor, selalu memuat halaman aktif */
-                            $mulai = max(1, $halamanAktif - 2);
-                            $akhir = min($totalHalaman, $mulai + 4);
-                            $mulai = max(1, $akhir - 4);
-                        @endphp
-                        <nav class="blog-pagination" aria-label="Navigasi halaman berita">
-                            <ul class="blog-pagination__list">
-                                <li class="blog-pagination__item{{ $halamanAktif <= 1 ? ' blog-pagination__item--disabled' : '' }}">
-                                    <a class="blog-pagination__link" data-page="prev" href="{{ $urlHalaman($halamanAktif - 1) }}"
-                                       aria-label="Halaman sebelumnya"{{ $halamanAktif <= 1 ? ' tabindex="-1"' : '' }}>&#10094; Prev</a>
-                                </li>
-                                @if($mulai > 1)
-                                    <li class="blog-pagination__item">
-                                        <a class="blog-pagination__link" data-page="1" href="{{ $urlHalaman(1) }}">1</a>
-                                    </li>
-                                    <li class="blog-pagination__item blog-pagination__item--gap"><span>...</span></li>
-                                @endif
-                                @for($no = $mulai; $no <= $akhir; $no++)
-                                    <li class="blog-pagination__item{{ $no === $halamanAktif ? ' blog-pagination__item--active' : '' }}">
-                                        <a class="blog-pagination__link" data-page="{{ $no }}" href="{{ $urlHalaman($no) }}"{{ $no === $halamanAktif ? ' aria-current="page"' : '' }}>{{ $no }}</a>
-                                    </li>
-                                @endfor
-                                @if($akhir < $totalHalaman)
-                                    <li class="blog-pagination__item blog-pagination__item--gap"><span>...</span></li>
-                                    <li class="blog-pagination__item">
-                                        <a class="blog-pagination__link" data-page="{{ $totalHalaman }}" href="{{ $urlHalaman($totalHalaman) }}">{{ $totalHalaman }}</a>
-                                    </li>
-                                @endif
-                                <li class="blog-pagination__item{{ $halamanAktif >= $totalHalaman ? ' blog-pagination__item--disabled' : '' }}">
-                                    <a class="blog-pagination__link" data-page="next" href="{{ $urlHalaman($halamanAktif + 1) }}"
-                                       aria-label="Halaman berikutnya"{{ $halamanAktif >= $totalHalaman ? ' tabindex="-1"' : '' }}>Next &#10095;</a>
-                                </li>
-                            </ul>
-                        </nav>
-                    @endif
+                    <nav class="blog-pagination" id="blog-pagination" aria-label="Navigasi halaman berita"{{ $totalHalaman <= 1 ? ' hidden' : '' }}>
+                        <ul class="blog-pagination__list" id="blog-pagination-list"></ul>
+                    </nav>
                 </div>
             </div>
 
@@ -321,7 +345,7 @@
                             @endphp
                             <div class="popular-post">
                                 <a href="{{ $urlDetailPopuler }}" class="popular-post__image">
-                                    <img src="{{ asset($dt->featured_img) }}" alt="{{ $dt->title }}" loading="lazy">
+                                    <img src="{{ $encodeImgUrl($dt->featured_img ?? '') }}" alt="{{ $dt->title }}" loading="lazy">
                                 </a>
                                 <div class="popular-post__content">
                                     <h4><a href="{{ $urlDetailPopuler }}">{{ $dt->title }}</a></h4>
@@ -339,112 +363,134 @@
 </section>
 
 <script>
-/* ===== Pagination tanpa reload (mode standard) =====
-   Semua kartu sudah ada di DOM. currentPage menentukan rentang kartu
-   yang ditampilkan (6 kartu per halaman). Klik nomor / Prev / Next
-   mengubah currentPage lalu menyinkronkan: tampilan kartu, teks
-   penghitung "Menampilkan X - Y dari Z berita", highlight angka aktif,
-   dan status disabled Prev/Next. Posisi scroll halaman tidak bergerak. */
+/* ===== Filter rubrik + Pagination tanpa reload ===== */
 (function () {
     var grid = document.getElementById('news-grid');
-    var nav = document.querySelector('.blog-pagination');
+    var nav = document.getElementById('blog-pagination');
+    var navList = document.getElementById('blog-pagination-list');
     var counter = document.getElementById('news-counter');
-    if (!grid || !nav || !counter) return;
+    var tabsWrap = document.getElementById('blogRubricTabs');
+    if (!grid || !nav || !navList || !counter) return;
 
     var perHalaman = {{ $perHalaman }};
-    var total = grid.querySelectorAll('.news-card').length;
-    var totalHalaman = Math.max(1, Math.ceil(total / perHalaman));
+    var allCards = Array.from(grid.querySelectorAll('.news-card'));
+    var currentRubric = 'all';
+    var currentPage = parseInt((window.location.search.match(/halaman=(\d+)/) || [])[1], 10) || 1;
 
     function clamp(no, min, max) {
         return Math.min(Math.max(no, min), max);
     }
 
-    /* State halaman aktif — satu sumber kebenaran untuk semua pembaruan */
-    var currentPage = clamp(parseInt((window.location.search.match(/halaman=(\d+)/) || [])[1], 10) || 1, 1, totalHalaman);
+    function getFilteredCards() {
+        if (currentRubric === 'all') return allCards;
+        return allCards.filter(function (card) {
+            return card.getAttribute('data-rubric') === currentRubric;
+        });
+    }
 
-    function tampilHalaman(no) {
-        /* Update state dulu, baru sinkronkan seluruh tampilan */
+    function buildPagination(totalHalaman) {
+        if (totalHalaman <= 1) {
+            nav.hidden = true;
+            navList.innerHTML = '';
+            return;
+        }
+        nav.hidden = false;
+        var mulai = Math.max(1, currentPage - 2);
+        var akhir = Math.min(totalHalaman, mulai + 4);
+        mulai = Math.max(1, akhir - 4);
+
+        var html = '';
+        html += '<li class="blog-pagination__item' + (currentPage <= 1 ? ' blog-pagination__item--disabled' : '') + '">'
+             + '<a class="blog-pagination__link" data-page="prev" href="#berita-blog-homepage" aria-label="Halaman sebelumnya"'
+             + (currentPage <= 1 ? ' tabindex="-1"' : '') + '>&#10094; Prev</a></li>';
+
+        if (mulai > 1) {
+            html += '<li class="blog-pagination__item"><a class="blog-pagination__link" data-page="1" href="#berita-blog-homepage">1</a></li>';
+            html += '<li class="blog-pagination__item blog-pagination__item--gap"><span>...</span></li>';
+        }
+        for (var no = mulai; no <= akhir; no++) {
+            html += '<li class="blog-pagination__item' + (no === currentPage ? ' blog-pagination__item--active' : '') + '">'
+                 + '<a class="blog-pagination__link" data-page="' + no + '" href="#berita-blog-homepage"'
+                 + (no === currentPage ? ' aria-current="page"' : '') + '>' + no + '</a></li>';
+        }
+        if (akhir < totalHalaman) {
+            html += '<li class="blog-pagination__item blog-pagination__item--gap"><span>...</span></li>';
+            html += '<li class="blog-pagination__item"><a class="blog-pagination__link" data-page="' + totalHalaman + '" href="#berita-blog-homepage">' + totalHalaman + '</a></li>';
+        }
+        html += '<li class="blog-pagination__item' + (currentPage >= totalHalaman ? ' blog-pagination__item--disabled' : '') + '">'
+             + '<a class="blog-pagination__link" data-page="next" href="#berita-blog-homepage" aria-label="Halaman berikutnya"'
+             + (currentPage >= totalHalaman ? ' tabindex="-1"' : '') + '>Next &#10095;</a></li>';
+
+        navList.innerHTML = html;
+    }
+
+    function render(no, updateUrl) {
+        var filtered = getFilteredCards();
+        var total = filtered.length;
+        var totalHalaman = Math.max(1, Math.ceil(total / perHalaman));
         currentPage = clamp(no, 1, totalHalaman);
+
         var mulai = (currentPage - 1) * perHalaman;
         var akhir = Math.min(mulai + perHalaman, total);
 
-        /* 1) Tampilkan kartu dalam rentang halaman aktif */
-        grid.querySelectorAll('.news-card').forEach(function (card) {
-            var idx = parseInt(card.getAttribute('data-news-index'), 10);
-            var tampil = (idx >= mulai && idx < akhir);
-            card.classList.toggle('news-card--hidden', !tampil);
-            if (tampil) {
-                card.classList.remove('news-card--show');
-                void card.offsetWidth; /* restart animasi CSS */
+        allCards.forEach(function (card) {
+            card.classList.add('news-card--hidden');
+            card.classList.remove('news-card--show');
+        });
+
+        filtered.forEach(function (card, idx) {
+            if (idx >= mulai && idx < akhir) {
+                card.classList.remove('news-card--hidden');
+                void card.offsetWidth;
                 card.classList.add('news-card--show');
-            } else {
-                card.classList.remove('news-card--show');
             }
         });
 
-        /* 2) Perbarui teks penghitung "Menampilkan X - Y dari Z berita" */
         var dariN = total > 0 ? mulai + 1 : 0;
         var sampaiN = total > 0 ? akhir : 0;
         counter.innerHTML = 'Menampilkan <strong>' + dariN + ' - ' + sampaiN + '</strong> dari ' + total + ' berita';
+        buildPagination(totalHalaman);
 
-        /* 3) Highlight angka halaman aktif */
-        nav.querySelectorAll('.blog-pagination__link').forEach(function (a) {
-            var li = a.closest('.blog-pagination__item');
-            if (!li) return;
-            if (a.getAttribute('data-page') === String(currentPage) && li.classList.contains('blog-pagination__item--gap') === false) {
-                li.classList.add('blog-pagination__item--active');
-                a.setAttribute('aria-current', 'page');
-            } else {
-                li.classList.remove('blog-pagination__item--active');
-                a.removeAttribute('aria-current');
-            }
-        });
-
-        /* 4) Prev/Next nonaktif di ujung halaman */
-        nav.querySelectorAll('.blog-pagination__link[data-page="prev"], .blog-pagination__link[data-page="next"]').forEach(function (a) {
-            var li = a.closest('.blog-pagination__item');
-            if (!li) return;
-            var nonaktif = a.getAttribute('data-page') === 'prev' ? currentPage <= 1 : currentPage >= totalHalaman;
-            li.classList.toggle('blog-pagination__item--disabled', nonaktif);
-            if (nonaktif) a.setAttribute('tabindex', '-1');
-            else a.removeAttribute('tabindex');
-        });
-
-        /* 5) Perbarui URL tanpa reload (?halaman=N) */
-        if (window.history && history.pushState) {
+        if (updateUrl && window.history && history.pushState) {
             var url = new URL(window.location.href);
             url.searchParams.set('halaman', currentPage);
             history.pushState({}, '', url);
         }
     }
 
-    /* Satu delegasi event untuk SELURUH tombol pagination */
+    if (tabsWrap) {
+        tabsWrap.addEventListener('click', function (e) {
+            var tab = e.target.closest('[data-rubric-filter]');
+            if (!tab) return;
+            currentRubric = tab.getAttribute('data-rubric-filter') || 'all';
+            tabsWrap.querySelectorAll('[data-rubric-filter]').forEach(function (b) {
+                var isAct = b === tab;
+                b.classList.toggle('is-active', isAct);
+                b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+            });
+            render(1, true);
+        });
+    }
+
     nav.addEventListener('click', function (e) {
         var a = e.target.closest('a.blog-pagination__link');
         if (!a) return;
         var li = a.closest('.blog-pagination__item');
         if (li && li.classList.contains('blog-pagination__item--disabled')) return;
 
-        e.preventDefault(); /* cegah reload & lompatan anchor */
-
+        e.preventDefault();
         var page = a.getAttribute('data-page');
-        if (page === 'prev') {
-            tampilHalaman(currentPage - 1);
-        } else if (page === 'next') {
-            tampilHalaman(currentPage + 1);
-        } else {
-            tampilHalaman(parseInt(page, 10));
-        }
+        if (page === 'prev') render(currentPage - 1, true);
+        else if (page === 'next') render(currentPage + 1, true);
+        else render(parseInt(page, 10), true);
     });
 
-    /* Dukung tombol back/forward browser: baca dari URL */
     window.addEventListener('popstate', function () {
         var m = window.location.search.match(/halaman=(\d+)/);
-        tampilHalaman(m ? parseInt(m[1], 10) : 1);
+        render(m ? parseInt(m[1], 10) : 1, false);
     });
 
-    /* Sinkronkan keadaan awal (jika URL membawa ?halaman=N, mis. saat refresh) */
-    tampilHalaman(currentPage);
+    render(currentPage, false);
 })();
 </script>
 
@@ -811,6 +857,71 @@
 .popular-post__meta {
     font-size: 0.76rem;
     color: #8a94a6;
+}
+
+/* ===== Filter Rubrik Tabs ===== */
+.blog-rubric-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.blog-rubric-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid #d5e2db;
+    background: #ffffff;
+    color: #1e2a3a;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.blog-rubric-tab:hover {
+    border-color: #00875A;
+    color: #00875A;
+}
+
+.blog-rubric-tab.is-active {
+    background: #00875A;
+    border-color: #00875A;
+    color: #ffffff;
+    box-shadow: 0 8px 18px -8px rgba(0, 135, 90, 0.45);
+}
+
+.blog-rubric-tab__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+.blog-rubric-tab.is-active .blog-rubric-tab__count {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+}
+
+.news-card__rubric-link {
+    color: #00875A;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.news-card__rubric-link:hover {
+    color: #FF6B35;
 }
 
 /* ===== Responsive ===== */

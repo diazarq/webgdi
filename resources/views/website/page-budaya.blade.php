@@ -1635,8 +1635,7 @@
         font-family: 'Manrope', sans-serif;
         font-size: clamp(28px, 3.4vw, 44px);
         font-weight: 800;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        letter-spacing: -0.02em;
         color: #0b2419;
         line-height: 1.12;
     }

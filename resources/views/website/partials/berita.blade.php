@@ -178,11 +178,6 @@
     </div>
 </section>
 
-{{-- Section Berita Homepage: grid berita + sidebar Categories & Popular posts --}}
-@include('website.partials.berita-homepage')
-
-
-
     <!-- CSS Styling -->
     <style>
     /* Image Container */

@@ -103,18 +103,19 @@ class WebsiteController extends Controller
                             ->groupBy('kategori')
                             ->get();
                         $totalAllPosts = Blog::where('status', 'publish')->count();
+                        $blogHome = Blog::where('status', 'publish')->orderBy('date_publish', 'desc')->get();
                         $rubricCounts = [
                             'laznews' => Blog::where('status', 'publish')->where(function ($q) {
-                                $q->whereIn('jenis', ['laznews', 'kegiatan', 'news', 'berita'])
+                                $q->whereIn('jenis', ['gdinews', 'laznews', 'kegiatan', 'news', 'berita'])
                                   ->orWhere('kategori', 'like', '%news%')
                                   ->orWhere('kategori', 'like', '%kegiatan%');
                             })->count(),
                             'lazjourney' => Blog::where('status', 'publish')->where(function ($q) {
-                                $q->whereIn('jenis', ['lazjourney', 'journey'])
+                                $q->whereIn('jenis', ['gdijourney', 'lazjourney', 'journey'])
                                   ->orWhere('kategori', 'like', '%journey%');
                             })->count(),
                             'lazsalam' => Blog::where('status', 'publish')->where(function ($q) {
-                                $q->whereIn('jenis', ['lazsalam', 'salam', 'edukasi'])
+                                $q->whereIn('jenis', ['gdisalam', 'lazsalam', 'salam', 'edukasi'])
                                   ->orWhere('kategori', 'like', '%salam%');
                             })->count(),
                         ];
@@ -124,6 +125,8 @@ class WebsiteController extends Controller
                             'blog' => $blog,
                             'featuredBlog' => $featuredBlog,
                             'blogLatest' => $blogLatest,
+                            'blogHome' => $blogHome,
+                            'blogHomePopular' => $blogLatest,
                             'category' => $kategori,
                             'totalAllPosts' => $totalAllPosts,
                             'rubricCounts' => $rubricCounts,

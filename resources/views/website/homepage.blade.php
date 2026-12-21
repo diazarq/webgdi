@@ -42,6 +42,15 @@
         position: relative;
     }
 
+    .gdi-hero__swiper .swiper-wrapper {
+        display: flex;
+        align-items: stretch;
+    }
+
+    .gdi-hero__swiper .swiper-slide.gdi-hero__slide {
+        height: auto !important;
+    }
+
     .gdi-hero__slide {
         position: relative;
         display: flex;
@@ -65,6 +74,8 @@
         right: 0;
         bottom: 0;
         left: 0;
+        width: 100%;
+        height: 100%;
         z-index: 1;
         background-repeat: no-repeat;
         background-size: cover;
@@ -313,6 +324,11 @@
         .gdi-hero__desc {
             font-size: 15px;
         }
+    }
+
+    .ready-one {
+        padding: 64px 0;
+        background-color: #ffffff;
     }
 </style>
 @endsection
@@ -874,6 +890,12 @@
     </div>
 </section>
 @endif
+@endsection
+
+@section('homeCta')
+    @include('website.partials.program-cta', [
+        'ctaTitle' => 'Graha Dhuafa Indonesia',
+    ])
 @endsection
 
 @section('homeInfo')

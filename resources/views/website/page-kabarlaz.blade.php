@@ -951,6 +951,11 @@
 
     </div>
 </section>
+
+@include('website.partials.berita-homepage', [
+    'blogHome' => $blogHome ?? collect(),
+    'blogHomePopular' => $blogHomePopular ?? collect(),
+])
 @endsection
 
 @push('script')
