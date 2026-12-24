@@ -1,44 +1,58 @@
-<!-- ====== Slider Pilar Program (Scroll-Snap + Tombol) ====== -->
+<!-- ====== Slider Pilar Program (Dinamis dari Database) ====== -->
+@php
+    $sliderCards = collect();
+    try {
+        if (\Illuminate\Support\Facades\Schema::hasTable('program_implementasi')) {
+            $implRows = \App\Models\ProgramImplementasi::where(function ($q) {
+                $q->where('status', 'A')->orWhereNull('status');
+            })->orderBy('id')->get();
+
+            foreach ($implRows as $row) {
+                $imgPath = ($row->cover_image && file_exists(public_path($row->cover_image)))
+                    ? $row->cover_image
+                    : (($row->logo_image && file_exists(public_path($row->logo_image))) ? $row->logo_image : null);
+                if ($imgPath) {
+                    $rawUrl = trim((string) ($row->url_program ?: ('/' . ($row->slug ?: \Illuminate\Support\Str::slug($row->nama_program)))));
+                    $sliderCards->push([
+                        'img'   => asset($imgPath),
+                        'title' => $row->nama_program,
+                        'url'   => (preg_match('#^https?://#i', $rawUrl) || substr($rawUrl, 0, 1) === '/') ? url($rawUrl) : url('/' . $rawUrl),
+                    ]);
+                }
+            }
+        }
+
+        if (\Illuminate\Support\Facades\Schema::hasTable('program_dokumentasi')) {
+            $dokRows = \App\Models\ProgramDokumentasi::whereNotNull('gambar_url')
+                ->orderBy('urutan')->orderBy('id')->take(6)->get();
+
+            foreach ($dokRows as $d) {
+                if ($d->gambar_url && file_exists(public_path($d->gambar_url))) {
+                    $rawLink = trim((string) ($d->link_detail ?? ''));
+                    $sliderCards->push([
+                        'img'   => asset($d->gambar_url),
+                        'title' => $d->judul_kegiatan,
+                        'url'   => $rawLink !== '' ? ((preg_match('#^https?://#i', $rawLink) || substr($rawLink, 0, 1) === '/') ? url($rawLink) : url('/' . $rawLink)) : null,
+                    ]);
+                }
+            }
+        }
+    } catch (\Throwable $e) {
+        $sliderCards = collect();
+    }
+@endphp
+@if($sliderCards->isNotEmpty())
 <div class="container program-slider-section">
   <div class="program-slider">
     <div class="program-slider__viewport">
       <div class="program-slider__track">
-        <!-- Kartu 1 -->
+        @foreach($sliderCards as $card)
         <div class="program-slider__slide">
-          <div class="pilar-card">
-            <img src="https://www.dompetdhuafa.org/wp-content/uploads/2024/04/Arwan-Angkat-Derajat-Keluarga_2.jpg" alt="Pendidikan">
+          <div class="pilar-card" @if(!empty($card['url'])) onclick="window.location.href='{{ $card['url'] }}'" style="cursor:pointer;" @endif>
+            <img src="{{ $card['img'] }}" alt="{{ $card['title'] }}">
           </div>
         </div>
-        <!-- Kartu 2 -->
-        <div class="program-slider__slide">
-          <div class="pilar-card">
-            <img src="https://www.dompetdhuafa.org/wp-content/uploads/2022/03/Dakwah-dan-Budaya-ilustrasi.jpeg" alt="Dakwah & Budaya">
-          </div>
-        </div>
-        <!-- Kartu 3 -->
-        <div class="program-slider__slide">
-          <div class="pilar-card">
-            <img src="https://www.dompetdhuafa.org/wp-content/uploads/2022/11/IMG-20221107-WA0016-01.jpeg" alt="Ekonomi">
-          </div>
-        </div>
-        <!-- Kartu 4 -->
-        <div class="program-slider__slide">
-          <div class="pilar-card">
-            <img src="https://donasi.dompetdhuafa.org/wp-content/uploads/2019/08/kesehatan-dhuafa-1.jpg" alt="Kesehatan">
-          </div>
-        </div>
-        <!-- Kartu 5 -->
-        <div class="program-slider__slide">
-          <div class="pilar-card">
-            <img src="https://storage.googleapis.com/pyd-upload/website/page/1703914398526_bantuan-lansia-dhuafa.jpg" alt="Sosial & Kemanusiaan">
-          </div>
-        </div>
-        <!-- Kartu 6 -->
-        <div class="program-slider__slide">
-          <div class="pilar-card">
-            <img src="https://storage.googleapis.com/pyd-upload/website/page/1703908868132_hibah.jpg" alt="Wakaf & Hibah">
-          </div>
-        </div>
+        @endforeach
       </div>
     </div>
 
@@ -51,6 +65,7 @@
     </button>
   </div>
 </div>
+@endif
 <!-- ====== End Slider ====== -->
 
 <style>

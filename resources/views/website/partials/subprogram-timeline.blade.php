@@ -1,55 +1,40 @@
 @php
     $subtlTitle = $timelineTitle ?? 'Program';
     $subtlKey = \Illuminate\Support\Str::slug($subtlTitle);
-    $subtlMap = [
-        'wakaf-hibah' => [
-            ['date' => '05 MAR 2026', 'title' => 'Survei & Verifikasi Kebutuhan Aset Wakaf', 'desc' => 'Peninjauan lokasi madrasah, masjid, dan sarana sosial yang membutuhkan dukungan wakaf & hibah produktif.'],
-            ['date' => '20 APR 2026', 'title' => 'Akad Wakaf & Penghimpunan Dana Mitra', 'desc' => 'Pembukaan partisipasi wakaf tunai maupun aset bersama para wakif dan mitra lembaga secara transparan.'],
-            ['date' => '15 MEI 2026', 'title' => 'Pembangunan & Pengadaan Sarana Manfaat', 'desc' => 'Realisasi fisik renovasi fasilitas, pengadaan sarana belajar, dan penunjang operasional program dakwah.'],
-            ['date' => '10 JUN 2026', 'title' => 'Serah Terima & Laporan Pemanfaatan Wakif', 'desc' => 'Peresmian aset wakaf kepada pengelola setempat disertai laporan dokumentasi berkala untuk para wakif.'],
-        ],
-        'peace-qurban' => [
-            ['date' => '18 MEI 2026', 'title' => 'Seleksi Hewan Qurban & Kesiapan Mitra Daerah', 'desc' => 'Pemeriksaan kesehatan, bobot, dan kelayakan syariat hewan qurban di peternak binaan wilayah prioritas.'],
-            ['date' => '06 JUN 2026', 'title' => 'Penyembelihan Sesuai Syariat & Higienis', 'desc' => 'Proses penyembelihan hewan qurban pada hari Tasyrik oleh tim jagal tersertifikasi dengan pengawasan langsung.'],
-            ['date' => '08 JUN 2026', 'title' => 'Pengolahan & Pengemasan Daging Siap Saji', 'desc' => 'Pengolahan sebagian daging menjadi paket rendang dan bakso tahan lama agar menjangkau wilayah terjauh.'],
-            ['date' => '12 JUN 2026', 'title' => 'Distribusi ke Pelosok & Laporan Pekurban', 'desc' => 'Penyaluran merata kepada keluarga dhuafa di daerah 3T lengkap dengan dokumentasi bukti distribusi untuk pekurban.'],
-        ],
-        'hadiah-guru-ngaji-honorer' => [
-            ['date' => '10 MAR 2026', 'title' => 'Pendataan Guru Ngaji & Honorer Pelosok', 'desc' => 'Verifikasi profil pengajar TPQ, madrasah, dan guru honorer yang mengabdi di daerah minim akses.'],
-            ['date' => '24 APR 2026', 'title' => 'Penyiapan Paket Hadiah & Santunan Apresiasi', 'desc' => 'Pengadaan paket sembako berkualitas, perlengkapan ibadah, dan insentif pengabdian bagi para guru.'],
-            ['date' => '16 MEI 2026', 'title' => 'Penyaluran & Silaturahmi ke Lokasi Mengajar', 'desc' => 'Kunjungan tim relawan menyerahkan hadiah langsung ke titik pengabdian guru ngaji dan madrasah mitra.'],
-            ['date' => '05 JUN 2026', 'title' => 'Evaluasi Kebutuhan & Pembinaan Lanjutan', 'desc' => 'Pemetaan dukungan sarana ajar untuk menjaga semangat para pendidik generasi Qurani tetap menyala.'],
-        ],
-        'sedekah-al-quran' => [
-            ['date' => '08 MAR 2026', 'title' => 'Pemetaan Musholla & Rumah Mengaji Prioritas', 'desc' => 'Inventarisasi lokasi pesantren, TPQ, dan musholla pelosok yang kekurangan mushaf layak baca.'],
-            ['date' => '19 APR 2026', 'title' => 'Pengadaan Mushaf Standar Kemenag & Tajwid', 'desc' => 'Penyiapan ribuan eksemplar Al-Qur\'an berkualitas cetak jelas dan nyaman digunakan para santri.'],
-            ['date' => '14 MEI 2026', 'title' => 'Ekspedisi & Penyaluran Mushaf ke Daerah', 'desc' => 'Pengiriman dan penyerahan langsung mushaf baru kepada santri serta pembina rumah mengaji binaan.'],
-            ['date' => '04 JUN 2026', 'title' => 'Monitoring Pemanfaatan & Program Tahfidz', 'desc' => 'Pendampingan kelas tahsin dan hafalan Al-Qur\'an agar setiap mushaf terus dibaca dan diamalkan.'],
-        ],
-    ];
-    $subtlItems = $timelineItems ?? ($subtlMap[$subtlKey] ?? [
-        [
-            'date'  => '12 MAR 2026',
-            'title' => 'Survei & Pendataan Penerima Manfaat',
-            'desc'  => 'Pemetaan lapangan serta verifikasi kebutuhan agar pelaksanaan ' . $subtlTitle . ' tepat sasaran.',
-        ],
-        [
-            'date'  => '25 APR 2026',
-            'title' => 'Pelaksanaan & Penyaluran Kegiatan Utama',
-            'desc'  => 'Implementasi program ' . $subtlTitle . ' di lapangan bersama relawan dan mitra lokal.',
-        ],
-        [
-            'date'  => '18 MEI 2026',
-            'title' => 'Pendampingan & Pemantauan Berkala',
-            'desc'  => 'Monitoring rutin untuk memastikan seluruh penerima manfaat merasakan dampak optimal.',
-        ],
-        [
-            'date'  => '09 JUN 2026',
-            'title' => 'Evaluasi & Laporan Transparansi',
-            'desc'  => 'Penyusunan dokumentasi dan laporan capaian ' . $subtlTitle . ' untuk para donatur serta mitra.',
-        ],
-    ]);
+    $subtlItems = $timelineItems ?? [];
+
+    /* Ambil timeline sub-program langsung dari database (tanpa array dummy) */
+    if (empty($subtlItems)) {
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('program_timelines')
+                && \Illuminate\Support\Facades\Schema::hasColumn('program_timelines', 'program_dokumentasi_id')
+                && \Illuminate\Support\Facades\Schema::hasTable('program_dokumentasi')) {
+                $tlDoc = \App\Models\ProgramDokumentasi::where('judul_kegiatan', $subtlTitle)
+                    ->orWhere('link_detail', 'like', '%/' . $subtlKey)
+                    ->first();
+
+                if ($tlDoc) {
+                    $subtlItems = \App\Models\ProgramTimeline::where('program_dokumentasi_id', $tlDoc->id)
+                        ->where('status', 'A')
+                        ->orderBy('urutan')
+                        ->orderBy('id')
+                        ->get()
+                        ->map(function ($t) {
+                            return [
+                                'date'  => $t->date_label ?: trim(($t->metric ?? '') . ' ' . ($t->unit ?? '')),
+                                'title' => $t->title,
+                                'desc'  => $t->desc,
+                            ];
+                        })
+                        ->all();
+                }
+            }
+        } catch (\Throwable $e) {
+            $subtlItems = [];
+        }
+    }
 @endphp
+@if(!empty($subtlItems))
 <style>
     .subtl-section {
         position: relative;
@@ -245,3 +230,4 @@
         </div>
     </div>
 </section>
+@endif

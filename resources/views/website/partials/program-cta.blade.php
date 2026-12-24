@@ -2,26 +2,73 @@
     $ctaTitleVal = $ctaTitle ?? 'Graha Dhuafa Indonesia';
     $ctaBgUrl = $ctaBg ?? asset('website/assets/images/backgrounds/page-header-bg-3.jpeg');
     $ctaContact = App\Helper::displayContact();
-    $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? '')) ?: '(022) 8730 4000';
+    $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? ''));
     $ctaEmail = trim((string) ($ctaContact['inst_email'] ?? ''));
-    $ctaTelHref = 'tel:' . preg_replace('/\s+/', '', $ctaTelp);
-    $ctaIgHandle = '@grahadhuafaid';
-    $ctaIgUrl = 'https://instagram.com/grahadhuafaid';
+    $ctaTelHref = $ctaTelp ? ('tel:' . preg_replace('/\s+/', '', $ctaTelp)) : '#';
 
-    $dummyPicMap = [
-        'Wakaf & Hibah' => ['name' => 'PJ Wakaf & Hibah', 'phone' => '0812-3456-7891'],
-        'Peace Qurban'  => ['name' => 'PJ Peace Qurban',  'phone' => '0812-3456-7892'],
-        'Guru Ngaji'    => ['name' => 'PJ Guru Ngaji',    'phone' => '0812-3456-7893'],
-    ];
-    $picFallback = $dummyPicMap[$ctaTitleVal] ?? ['name' => 'PJ ' . $ctaTitleVal, 'phone' => '0812-3456-7890'];
-    $ctaPicName = $picName ?? $picFallback['name'];
-    $ctaPicPhone = $picPhone ?? $picFallback['phone'];
-    $picWaDigits = preg_replace('/\D+/', '', $ctaPicPhone);
+    /* Ambil handle Instagram default dari tabel Social Media (DB) */
+    $ctaIgHandle = '';
+    $ctaIgUrl = '#';
+    $ctaSocials = App\Helper::displaySocialMedia();
+    if ($ctaSocials) {
+        foreach ($ctaSocials as $sm) {
+            if (stripos((string) ($sm->classname ?? ''), 'instagram') !== false || stripos((string) ($sm->url ?? ''), 'instagram.com') !== false) {
+                $ctaIgUrl = trim((string) $sm->url) ?: '#';
+                $igPath = trim((string) parse_url($ctaIgUrl, PHP_URL_PATH), '/');
+                $ctaIgHandle = $igPath !== '' ? ('@' . explode('/', $igPath)[0]) : '';
+                break;
+            }
+        }
+    }
+
+    /* Ambil kontak PJ & override IG dari DB (program_dokumentasi -> program_implementasi) */
+    $ctaSlug = \Illuminate\Support\Str::slug($ctaTitleVal);
+    $dbDoc = null;
+    $dbImpl = null;
+    try {
+        if (\Illuminate\Support\Facades\Schema::hasTable('program_dokumentasi')) {
+            $dbDoc = \App\Models\ProgramDokumentasi::where('judul_kegiatan', $ctaTitleVal)
+                ->orWhere('link_detail', 'like', '%/' . $ctaSlug)
+                ->first();
+        }
+        if (\Illuminate\Support\Facades\Schema::hasTable('program_implementasi')) {
+            $implId = $dbDoc ? $dbDoc->program_implementasi_id : null;
+            $dbImpl = $implId
+                ? \App\Models\ProgramImplementasi::find($implId)
+                : \App\Models\ProgramImplementasi::where('slug', $ctaSlug)
+                    ->orWhere('nama_program', $ctaTitleVal)
+                    ->first();
+        }
+    } catch (\Throwable $e) {
+        // Biarkan fallback ke kontak utama bila migrasi belum dijalankan
+    }
+
+    if ($dbImpl && !empty($dbImpl->instagram_handle)) {
+        $rawIg = ltrim(trim((string) $dbImpl->instagram_handle), '@');
+        $ctaIgHandle = '@' . $rawIg;
+        $ctaIgUrl = 'https://instagram.com/' . $rawIg;
+    }
+
+    $dbPicName = ($dbDoc && !empty($dbDoc->pic_name)) ? $dbDoc->pic_name : ($dbImpl->pic_name ?? '');
+    $dbPicPhone = ($dbDoc && !empty($dbDoc->pic_phone)) ? $dbDoc->pic_phone : ($dbImpl->pic_phone ?? '');
+
+    $ctaShowPic = isset($showPic) ? (bool) $showPic : !request()->is('/');
+    $rawPicName = trim((string) ($picName ?? $dbPicName));
+    if ($rawPicName === '') {
+        $ctaPicName = 'PJ ' . $ctaTitleVal;
+    } elseif (preg_match('/^pj\b/i', $rawPicName)) {
+        $ctaPicName = $rawPicName;
+    } else {
+        $ctaPicName = 'PJ ' . $ctaTitleVal . ' · ' . $rawPicName;
+    }
+    $ctaPicPhone = $picPhone ?? $dbPicPhone;
+    $picWaDigits = preg_replace('/\D+/', '', (string) $ctaPicPhone);
     if (strpos($picWaDigits, '0') === 0) {
         $picWaDigits = '62' . substr($picWaDigits, 1);
     }
+    $hasPicButton = $ctaShowPic && trim((string) $ctaPicPhone) !== '' && $picWaDigits !== '';
     $picWaText = rawurlencode('Halo ' . $ctaPicName . ', saya ingin bertanya terkait Program ' . $ctaTitleVal . ' Graha Dhuafa Indonesia.');
-    $ctaPicWaUrl = $picWaDigits ? ('https://wa.me/' . $picWaDigits . '?text=' . $picWaText) : '#';
+    $ctaPicWaUrl = $hasPicButton ? ('https://wa.me/' . $picWaDigits . '?text=' . $picWaText) : '#';
     $ctaMailUrl = $ctaEmail ? ('mailto:' . $ctaEmail . '?subject=' . rawurlencode('Kolaborasi Program ' . $ctaTitleVal)) : '#';
 @endphp
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&display=swap">
@@ -336,8 +383,9 @@
                     </span>
                 </a>
 
+                @if($hasPicButton)
                 <a href="{{ $ctaPicWaUrl }}"
-                   @if($ctaPicWaUrl !== '#') target="_blank" rel="noopener" @endif
+                   target="_blank" rel="noopener"
                    class="program-cta__btn program-cta__btn--secondary">
                     <iconify-icon icon="ic:baseline-whatsapp" class="program-cta__btn-icon" aria-hidden="true"></iconify-icon>
                     <span class="program-cta__btn-meta">
@@ -345,6 +393,7 @@
                         <span class="program-cta__btn-label">{{ $ctaPicPhone }}</span>
                     </span>
                 </a>
+                @endif
             </div>
 
             <div class="program-cta__contacts">

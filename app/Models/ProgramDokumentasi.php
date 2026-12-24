@@ -20,6 +20,8 @@ class ProgramDokumentasi extends Model
         'tujuan',
         'sasaran',
         'ashnaf',
+        'pic_name',
+        'pic_phone',
         'link_detail',
         'youtube_url',
         'deskripsi_video',

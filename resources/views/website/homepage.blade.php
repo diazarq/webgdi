@@ -35,6 +35,7 @@
         position: relative;
         padding-top: 0; /* Menempel langsung di bawah navbar hijau */
         background: #071a12;
+        overflow: hidden;
     }
 
     .gdi-hero .gdi-hero__swiper,
@@ -54,87 +55,84 @@
     .gdi-hero__slide {
         position: relative;
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        justify-content: center;
         overflow: hidden;
-        min-height: 80vh;
+        min-height: clamp(680px, 100vh, 920px);
         background-color: #071a12;
     }
 
     .gdi-hero__slide .container {
         position: relative;
         z-index: 5;
-        padding-top: 130px;
-        padding-bottom: 110px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 1;
+        padding-top: 140px;
+        padding-bottom: 84px;
     }
 
-    /* Foto hero: ken-burns zoom saat slide aktif */
+    /* Foto hero: cinematic settle (fokus tajam dari slight zoom & blur) */
     .gdi-hero__image {
         position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
+        inset: 0;
         width: 100%;
         height: 100%;
         z-index: 1;
         background-repeat: no-repeat;
         background-size: cover;
-        background-position: center right;
-        transform: scale(1.03);
-        transition: transform 7000ms ease;
+        background-position: center;
+        transform: scale(1.12);
+        filter: brightness(0.86) blur(2px);
+        transition: transform 1800ms cubic-bezier(0.22, 1, 0.36, 1), filter 1200ms ease;
+        will-change: transform, filter;
     }
 
     .gdi-hero .swiper-slide-active .gdi-hero__image {
-        transform: scale(1.14);
+        transform: scale(1.02);
+        filter: brightness(0.95) blur(0);
     }
 
-    /* Overlay tipis: gelap di kiri untuk teks, kanan tetap terang seperti referensi */
+    /* Overlay halus + efek vignette tipis */
     .gdi-hero__overlay {
         position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
+        inset: 0;
         z-index: 2;
         background:
-            linear-gradient(90deg, rgba(8, 12, 10, 0.82) 0%, rgba(8, 12, 10, 0.58) 32%, rgba(8, 12, 10, 0.18) 58%, rgba(8, 12, 10, 0) 84%),
-            linear-gradient(180deg, rgba(8, 12, 10, 0.3) 0%, rgba(8, 12, 10, 0) 38%, rgba(8, 12, 10, 0.42) 100%);
+            radial-gradient(ellipse at 56% 46%, rgba(6, 12, 9, 0.04) 26%, rgba(6, 12, 9, 0.58) 100%),
+            linear-gradient(95deg, rgba(8, 15, 11, 0.78) 0%, rgba(8, 15, 11, 0.50) 44%, rgba(8, 15, 11, 0.14) 76%, rgba(8, 15, 11, 0.08) 100%),
+            linear-gradient(180deg, rgba(8, 15, 11, 0.28) 0%, rgba(8, 15, 11, 0) 32%, rgba(8, 15, 11, 0.56) 100%);
+        pointer-events: none;
+    }
+
+    /* Soft dark crossfade di dasar hero menuju #050d09 (menyambung mulus ke Selayang Pandang) */
+    .gdi-hero::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 150px;
+        z-index: 4;
+        background: linear-gradient(180deg, rgba(5, 13, 9, 0) 0%, rgba(5, 13, 9, 0.72) 60%, #050d09 100%);
         pointer-events: none;
     }
 
     .gdi-hero__content {
         position: relative;
-        max-width: 760px;
+        max-width: 680px;
     }
 
-    /* Tagline kuning di atas judul (persis referensi) */
-    .gdi-hero__sub {
-        margin: 0 0 18px;
-        color: #f2c115;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        opacity: 0;
-        transform: translateY(18px);
-        transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .gdi-hero .swiper-slide-active .gdi-hero__sub {
-        opacity: 1;
-        transform: none;
-        transition-delay: 150ms;
-    }
-
-    /* Judul: reveal per kata */
+    /* Judul: kinetic blur-to-sharp reveal per kata */
     .gdi-hero__title {
-        margin: 0 0 20px;
-        font-size: clamp(38px, 5.6vw, 78px);
-        line-height: 1.05;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: #fff;
-        text-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+        margin: 0 0 22px;
+        font-size: clamp(36px, 4.6vw, 62px);
+        line-height: 1.08;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+        text-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     }
 
     .gdi-hero__word {
@@ -147,151 +145,239 @@
 
     .gdi-hero__word > span {
         display: inline-block;
-        transform: translateY(115%) rotate(4deg);
+        transform: translate3d(-12px, 38px, 0) scale(0.95);
+        filter: blur(8px);
         opacity: 0;
-        transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+        transition:
+            transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+            filter 0.62s ease,
+            opacity 0.55s ease;
+        will-change: transform, filter, opacity;
     }
 
     .gdi-hero .swiper-slide-active .gdi-hero__word > span {
-        transform: translateY(0) rotate(0);
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
         opacity: 1;
-        transition-delay: calc(0.3s + var(--wi, 0) * 60ms);
+        transition-delay: calc(0.14s + var(--wi, 0) * 55ms);
     }
 
-    /* Deskripsi singkat */
+    /* Deskripsi rata kiri bersih tanpa garis aksen */
     .gdi-hero__desc {
-        max-width: 480px;
+        max-width: 510px;
         margin: 0 0 34px;
-        color: rgba(255, 255, 255, 0.78);
-        font-size: 15px;
-        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.90);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.65;
         opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.8s ease, transform 0.8s ease;
+        transform: translate3d(0, 18px, 0);
+        transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .gdi-hero .swiper-slide-active .gdi-hero__desc {
         opacity: 1;
-        transform: none;
-        transition-delay: 0.75s;
+        transform: translate3d(0, 0, 0);
+        transition-delay: 0.44s;
     }
 
-    /* Tombol aksi */
+    /* Tombol aksi pill yang lebih besar + efek hover shine & transisi warna */
     .gdi-hero__cta {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 16px;
+        gap: 14px;
         opacity: 0;
-        transform: translateY(26px);
-        transition: opacity 0.8s ease, transform 0.8s ease;
+        transform: translate3d(0, 22px, 0) scale(0.97);
+        transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .gdi-hero .swiper-slide-active .gdi-hero__cta {
         opacity: 1;
-        transform: none;
-        transition-delay: 0.9s;
+        transform: translate3d(0, 0, 0) scale(1);
+        transition-delay: 0.60s;
     }
 
-    /* Tombol kuning kotak + panah diagonal ↗ seperti referensi */
     .gdi-hero__btn {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
         display: inline-flex;
         align-items: center;
-        gap: 12px;
-        border-radius: 4px;
-        background-color: #f2c115;
-        color: #101512;
-        font-size: 14px;
-        font-weight: 800;
-        padding: 17px 32px;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 999px;
+        padding: 16px 34px;
+        font-size: 15.5px;
+        font-weight: 600;
+        letter-spacing: 0.015em;
+        line-height: 1.2;
+        text-decoration: none;
+        border: 1.5px solid transparent;
+        cursor: pointer;
+        transition:
+            background-color 0.35s ease,
+            border-color 0.35s ease,
+            color 0.35s ease,
+            box-shadow 0.35s ease,
+            transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .gdi-hero__btn:hover {
-        background-color: #ff6600;
-        color: white;
+    /* Kilau cahaya (shine sweep) saat hover */
+    .gdi-hero__btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 70%;
+        height: 100%;
+        background: linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.34) 50%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        transform: skewX(-20deg);
+        transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+        z-index: 1;
     }
 
-    .gdi-hero__btn i {
-        font-size: 14px;
-        transform: rotate(-45deg);
-        transition: transform 0.35s ease;
+    .gdi-hero__btn:hover::before {
+        left: 145%;
     }
 
-    .gdi-hero__btn:hover i {
-        transform: rotate(-45deg) translateX(3px);
+    /* Tombol utama: Hijau GDI → Hover Oranye GDI + glow */
+    .gdi-hero__btn--primary {
+        background-color: #1a8b4c;
+        color: #ffffff;
+        box-shadow: 0 10px 24px rgba(26, 139, 76, 0.36);
     }
 
-    /* Panah navigasi kotak gelap di sisi kanan (seperti referensi) */
-    .gdi-hero__nav {
+    .gdi-hero__btn--primary:hover {
+        background-color: #ff6b35;
+        border-color: #ff8c5a;
+        color: #ffffff;
+        box-shadow: 0 14px 30px rgba(255, 107, 53, 0.45);
+        transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Tombol kedua: Outline putih bersih → Hover Oranye GDI (#fe7f4c) */
+    .gdi-hero__btn--glass {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.85);
+        color: #ffffff;
+        box-shadow: none;
+    }
+
+    .gdi-hero__btn--glass:hover {
+        background: #fe7f4c;
+        border-color: #fe7f4c;
+        color: #ffffff;
+        box-shadow: 0 12px 26px rgba(254, 127, 76, 0.38);
+        transform: translateY(-2px) scale(1.02);
+    }
+
+    /* Segmented vertical progress bar di sisi kanan hero */
+    .gdi-hero__progress {
         position: absolute;
         top: 50%;
-        right: 40px;
+        right: 36px;
         z-index: 20;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
         transform: translateY(-50%);
-    }
-
-    .gdi-hero__arrow {
-        width: 50px;
-        height: 50px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        border: none;
-        border-radius: 2px;
-        background: rgba(45, 50, 47, 0.92);
-        color: #fff;
-        font-size: 16px;
-        cursor: pointer;
-        transition: all 0.35s ease;
-    }
-
-    .gdi-hero__arrow:hover {
-        background: #f2c115;
-        color: #101512;
     }
 
     .gdi-hero__pagination {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 8px;
-        margin-top: 6px;
+        gap: 10px;
+        margin: 0;
     }
 
     .gdi-hero__pagination .swiper-pagination-bullet {
-        width: 7px;
-        height: 7px;
+        position: relative;
+        width: 3px;
+        height: 36px;
         margin: 0 !important;
-        background: rgba(255, 255, 255, 0.5);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.28);
         opacity: 1;
-        transition: all 0.35s ease;
+        overflow: hidden;
+        cursor: pointer;
+        transition: height 0.35s ease, background-color 0.3s ease;
+    }
+
+    .gdi-hero__pagination .swiper-pagination-bullet:hover {
+        background: rgba(255, 255, 255, 0.48);
+    }
+
+    .gdi-hero__pagination .swiper-pagination-bullet::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(180deg, #4ade80 0%, #1a8b4c 100%);
+        transform: scaleY(0);
+        transform-origin: top center;
     }
 
     .gdi-hero__pagination .swiper-pagination-bullet-active {
-        height: 22px;
-        border-radius: 999px;
-        background: #f2c115;
-        box-shadow: 0 0 0 3px rgba(242, 193, 21, 0.2);
+        height: 52px;
+        background: rgba(255, 255, 255, 0.34);
+    }
+
+    .gdi-hero__pagination .swiper-pagination-bullet-active::before {
+        animation: gdiProgressY 6000ms linear forwards;
+    }
+
+    @keyframes gdiProgressY {
+        from {
+            transform: scaleY(0);
+        }
+        to {
+            transform: scaleY(1);
+        }
+    }
+
+    @keyframes gdiProgressX {
+        from {
+            transform: scaleX(0);
+        }
+        to {
+            transform: scaleX(1);
+        }
+    }
+
+    /* Hormati preferensi reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+        .gdi-hero__image,
+        .gdi-hero__word > span,
+        .gdi-hero__desc,
+        .gdi-hero__cta,
+        .gdi-hero__pagination .swiper-pagination-bullet-active::before {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+            filter: none !important;
+            opacity: 1 !important;
+        }
     }
 
     /* Responsif */
     @media (max-width: 991px) {
         .gdi-hero__slide {
-            min-height: 0;
+            min-height: clamp(500px, calc(100vh - 110px), 700px);
         }
 
         .gdi-hero__slide .container {
-            padding-top: 140px;
-            padding-bottom: 120px;
+            padding-top: 72px;
+            padding-bottom: 72px;
+            padding-right: 48px;
         }
 
-        .gdi-hero__nav {
-            right: 16px;
+        .gdi-hero__progress {
+            right: 18px;
         }
     }
 
@@ -300,35 +386,306 @@
             padding-top: 0;
         }
 
+        .gdi-hero__slide {
+            min-height: clamp(580px, 88svh, 760px);
+        }
+
         .gdi-hero__slide .container {
-            padding-top: 110px;
-            padding-bottom: 100px;
+            padding-top: 64px;
+            padding-bottom: 84px;
+            padding-right: 15px;
         }
 
         .gdi-hero__overlay {
             background:
-                linear-gradient(90deg, rgba(8, 12, 10, 0.85) 0%, rgba(8, 12, 10, 0.6) 55%, rgba(8, 12, 10, 0.25) 100%),
-                linear-gradient(180deg, rgba(8, 12, 10, 0.35) 0%, rgba(8, 12, 10, 0.1) 40%, rgba(8, 12, 10, 0.5) 100%);
-        }
-
-        .gdi-hero__nav {
-            right: 12px;
-        }
-
-        .gdi-hero__arrow {
-            width: 40px;
-            height: 40px;
-            font-size: 13px;
+                radial-gradient(ellipse at 50% 45%, rgba(6, 12, 9, 0.08) 20%, rgba(6, 12, 9, 0.68) 100%),
+                linear-gradient(90deg, rgba(8, 15, 11, 0.82) 0%, rgba(8, 15, 11, 0.58) 65%, rgba(8, 15, 11, 0.28) 100%),
+                linear-gradient(180deg, rgba(8, 15, 11, 0.30) 0%, rgba(8, 15, 11, 0.1) 38%, rgba(8, 15, 11, 0.68) 100%);
         }
 
         .gdi-hero__desc {
-            font-size: 15px;
+            font-size: 14.5px;
+            margin-bottom: 24px;
+        }
+
+        .gdi-hero__btn {
+            padding: 14px 26px;
+            font-size: 14.5px;
+        }
+
+        /* Di mobile berubah jadi horizontal di bawah tengah */
+        .gdi-hero__progress {
+            top: auto;
+            bottom: 22px;
+            right: auto;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .gdi-hero__pagination {
+            flex-direction: row;
+            gap: 8px;
+        }
+
+        .gdi-hero__pagination .swiper-pagination-bullet {
+            width: 28px;
+            height: 3px;
+            transition: width 0.35s ease, background-color 0.3s ease;
+        }
+
+        .gdi-hero__pagination .swiper-pagination-bullet::before {
+            background: linear-gradient(90deg, #4ade80 0%, #1a8b4c 100%);
+            transform: scaleX(0);
+            transform-origin: left center;
+        }
+
+        .gdi-hero__pagination .swiper-pagination-bullet-active {
+            width: 44px;
+            height: 3px;
+        }
+
+        .gdi-hero__pagination .swiper-pagination-bullet-active::before {
+            animation: gdiProgressX 6000ms linear forwards;
         }
     }
 
     .ready-one {
         padding: 64px 0;
-        background-color: #ffffff;
+    }
+
+    .ready-one__inner {
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .ready-one__inner::before {
+        display: none;
+    }
+
+    /* ============================================================
+       GDI Selayang Pandang — Editorial Script Overlay + Vignette
+       ============================================================ */
+    .gdi-about {
+        position: relative;
+        overflow: hidden;
+        min-height: 620px;
+        padding: 120px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #091510;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    /* Vignette tipis: sisi kiri foto tetap terang/jelas, sisi kanan lebih gelap untuk teks */
+    .gdi-about::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+            radial-gradient(ellipse at 28% 50%, rgba(7, 16, 12, 0.08) 0%, rgba(5, 12, 9, 0.45) 55%, rgba(3, 8, 6, 0.85) 100%),
+            linear-gradient(90deg, rgba(5, 12, 9, 0.12) 0%, rgba(5, 12, 9, 0.35) 40%, rgba(5, 12, 9, 0.78) 72%, rgba(3, 8, 6, 0.88) 100%);
+        pointer-events: none;
+    }
+
+    /* Soft dark crossfade di atas Selayang Pandang dari #050d09 (tanpa garis potong) */
+    .gdi-about::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 150px;
+        z-index: 1;
+        background: linear-gradient(180deg, #050d09 0%, rgba(5, 13, 9, 0.72) 40%, rgba(5, 13, 9, 0) 100%);
+        pointer-events: none;
+    }
+
+    .gdi-about .container {
+        position: relative;
+        z-index: 2;
+    }
+
+    .gdi-about__stage {
+        position: relative;
+        max-width: 600px;
+        margin: 0 0 0 auto;
+        padding: 58px 24px 66px;
+        text-align: right;
+    }
+
+    /* Tulisan script besar di belakang teks (z-index: 1) & digeser ke luar sudut */
+    .gdi-about__script {
+        position: absolute;
+        font-family: 'Handflair', cursive;
+        font-size: clamp(72px, 9vw, 126px);
+        font-weight: 400;
+        line-height: 0.9;
+        color: #fe7f4c;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+        text-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+        opacity: 0;
+        filter: blur(6px);
+        transition:
+            opacity 0.95s ease,
+            filter 0.95s ease,
+            transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform, opacity, filter;
+    }
+
+    .gdi-about__script--top {
+        top: -54px;
+        left: -64px;
+        transform: rotate(-12deg) translate3d(-72px, -18px, 0) scale(0.92);
+    }
+
+    .gdi-about__script--bottom {
+        bottom: -64px;
+        right: -12px;
+        transform: rotate(0deg) translate3d(72px, 18px, 0) scale(0.92);
+        transition-delay: 0.22s;
+    }
+
+    .gdi-about.is-visible .gdi-about__script--top {
+        opacity: 0.92;
+        filter: blur(0);
+        transform: rotate(-7deg) translate3d(0, 0, 0) scale(1);
+    }
+
+    .gdi-about.is-visible .gdi-about__script--bottom {
+        opacity: 0.92;
+        filter: blur(0);
+        transform: rotate(-5deg) translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Subjudul kecil kapital di kanan atas (selalu di depan script) */
+    .gdi-about__kicker {
+        position: relative;
+        z-index: 3;
+        margin: 0 0 24px;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        filter: blur(4px);
+        transform: translate3d(28px, 0, 0);
+        transition:
+            opacity 0.75s ease 0.14s,
+            filter 0.75s ease 0.14s,
+            letter-spacing 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+            transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+        will-change: transform, opacity, filter, letter-spacing;
+    }
+
+    /* Paragraf cerita: putih tegas & selalu di depan script */
+    .gdi-about__story {
+        position: relative;
+        z-index: 3;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.9;
+        color: #ffffff;
+        text-align: right;
+        text-align-last: right;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.50);
+        opacity: 0;
+        filter: blur(6px);
+        transform: translate3d(0, 28px, 0);
+        transition:
+            opacity 0.85s ease 0.28s,
+            filter 0.85s ease 0.28s,
+            transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
+        will-change: transform, opacity, filter;
+    }
+
+    .gdi-about.is-visible .gdi-about__kicker {
+        opacity: 1;
+        filter: blur(0);
+        letter-spacing: 0.18em;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .gdi-about.is-visible .gdi-about__story {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .gdi-about__script,
+        .gdi-about__kicker,
+        .gdi-about__story {
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+        }
+    }
+
+    @media (max-width: 991px) {
+        .gdi-about {
+            min-height: 520px;
+            padding: 96px 0;
+        }
+
+        .gdi-about__stage {
+            max-width: 560px;
+            padding: 40px 12px 48px;
+        }
+
+        .gdi-about__script--top {
+            top: -18px;
+            left: -16px;
+        }
+
+        .gdi-about__script--bottom {
+            bottom: -30px;
+            right: -12px;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .gdi-about {
+            min-height: 460px;
+            padding: 80px 0;
+        }
+
+        .gdi-about__stage {
+            padding: 36px 4px 44px;
+        }
+
+        .gdi-about__script {
+            font-size: 68px;
+        }
+
+        .gdi-about__script--top {
+            top: -14px;
+            left: 0;
+        }
+
+        .gdi-about__script--bottom {
+            bottom: -24px;
+            right: 0;
+        }
+
+        .gdi-about__kicker {
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .gdi-about__story {
+            font-size: 15px;
+            line-height: 1.78;
+        }
     }
 </style>
 @endsection
@@ -379,10 +736,6 @@
 
                     <div class="container">
                         <div class="gdi-hero__content">
-                            @if(trim(strip_tags($dt->subtitle ?? '')) !== '')
-                            <p class="gdi-hero__sub">{{ $dt->subtitle }}</p>
-                            @endif
-
                             <h2 class="gdi-hero__title">
                                 @foreach($words as $i => $word)
                                     <span class="gdi-hero__word" style="--wi: {{ $i }}"><span>{{ $word }}</span></span>
@@ -395,21 +748,21 @@
                                 $isVolSlide = \Illuminate\Support\Str::contains(strtolower($dt->title ?? ''), ['volunteer', 'relawan']);
                             @endphp
 
-                            <div class="gdi-hero__cta d-flex gap-3 flex-wrap align-items-center">
+                            <div class="gdi-hero__cta">
                                 @if($isVolSlide)
-                                    <a href="{{ route('portal.volunteer.register') }}" class="thm-btn gdi-hero__btn" style="background: linear-gradient(135deg, #0f7638 0%, #15803d 100%) !important; border-color: #0f7638 !important; box-shadow: 0 4px 15px rgba(15, 118, 56, 0.4); color: #ffffff !important;">
-                                        Daftar Relawan! <i class="fas fa-user-plus ms-1"></i>
+                                    <a href="{{ route('portal.volunteer.register') }}" class="gdi-hero__btn gdi-hero__btn--primary">
+                                        Daftar Relawan
                                     </a>
-                                    <a href="{{ route('portal.affiliate.register') }}" class="thm-btn gdi-hero__btn" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important; border-color: #d97706 !important; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35); color: #ffffff !important;">
-                                        Daftar Jadi Mitra <i class="fas fa-handshake ms-1"></i>
+                                    <a href="{{ route('portal.affiliate.register') }}" class="gdi-hero__btn gdi-hero__btn--glass">
+                                        Daftar Jadi Mitra
                                     </a>
                                 @else
-                                    <a href="{{ route('donasi.index') }}" class="thm-btn gdi-hero__btn gdi-hero__btn--donasi" style="background: linear-gradient(135deg, #FF6B35 0%, #ff8c42 100%) !important; border-color: #FF6B35 !important; box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);">
-                                        Donasi Sekarang! <i class="fas fa-heart ms-1"></i>
+                                    <a href="{{ route('donasi.index') }}" class="gdi-hero__btn gdi-hero__btn--primary">
+                                        Donasi Sekarang
                                     </a>
                                     @if($btn && count($btn))
-                                    <a href="{{ $btn[0]->url }}" class="thm-btn gdi-hero__btn">
-                                        {{ $btn[0]->text }} <i class="fas fa-arrow-right gdi-hero__btn-icon"></i>
+                                    <a href="{{ $btn[0]->url }}" class="gdi-hero__btn gdi-hero__btn--glass">
+                                        {{ $btn[0]->text }}
                                     </a>
                                     @endif
                                 @endif
@@ -420,14 +773,8 @@
             @endforeach
         </div>
 
-        <!-- Navigasi + pagination -->
-        <div class="gdi-hero__nav">
-            <button type="button" class="gdi-hero__arrow gdi-hero__prev" aria-label="Slide sebelumnya">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <button type="button" class="gdi-hero__arrow gdi-hero__next" aria-label="Slide berikutnya">
-                <i class="fas fa-chevron-right"></i>
-            </button>
+        <!-- Segmented vertical progress bar -->
+        <div class="gdi-hero__progress">
             <div class="gdi-hero__pagination"></div>
         </div>
     </div>
@@ -495,7 +842,6 @@
 
                     <div class="container">
                         <div class="gdi-hero__content">
-                            <p class="gdi-hero__sub">{{ $fd['subtitle'] }}</p>
                             <h2 class="gdi-hero__title">
                                 @foreach($words as $i => $word)
                                     <span class="gdi-hero__word" style="--wi: {{ $i }}"><span>{{ $word }}</span></span>
@@ -506,24 +852,24 @@
                             <div class="gdi-hero__desc">{{ $fd['desc'] }}</div>
                             @endif
 
-                            <div class="gdi-hero__cta d-flex gap-3 flex-wrap align-items-center">
+                            <div class="gdi-hero__cta">
                                 @if($isVolSlide)
-                                    <a href="{{ route('portal.volunteer.register') }}" class="thm-btn gdi-hero__btn" style="background: linear-gradient(135deg, #0f7638 0%, #15803d 100%) !important; border-color: #0f7638 !important; box-shadow: 0 4px 15px rgba(15, 118, 56, 0.4); color: #ffffff !important;">
-                                        Daftar Relawan! <i class="fas fa-user-plus ms-1"></i>
+                                    <a href="{{ route('portal.volunteer.register') }}" class="gdi-hero__btn gdi-hero__btn--primary">
+                                        Daftar Relawan
                                     </a>
-                                    <a href="{{ route('portal.affiliate.register') }}" class="thm-btn gdi-hero__btn" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important; border-color: #d97706 !important; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35); color: #ffffff !important;">
-                                        Daftar Jadi Mitra <i class="fas fa-handshake ms-1"></i>
+                                    <a href="{{ route('portal.affiliate.register') }}" class="gdi-hero__btn gdi-hero__btn--glass">
+                                        Daftar Jadi Mitra
                                     </a>
-                                    <a href="{{ route('donasi.index') }}" class="thm-btn gdi-hero__btn gdi-hero__btn--donasi" style="background: rgba(255, 255, 255, 0.2) !important; border: 1px solid rgba(255,255,255,0.4) !important; color: #ffffff !important;">
-                                        Donasi <i class="fas fa-heart ms-1"></i>
+                                    <a href="{{ route('donasi.index') }}" class="gdi-hero__btn gdi-hero__btn--glass">
+                                        Donasi
                                     </a>
                                 @else
-                                    <a href="{{ route('donasi.index') }}" class="thm-btn gdi-hero__btn gdi-hero__btn--donasi" style="background: linear-gradient(135deg, #FF6B35 0%, #ff8c42 100%) !important; border-color: #FF6B35 !important; box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);">
-                                        Donasi Sekarang! <i class="fas fa-heart ms-1"></i>
+                                    <a href="{{ route('donasi.index') }}" class="gdi-hero__btn gdi-hero__btn--primary">
+                                        Donasi Sekarang
                                     </a>
                                     @if(trim($fd['text']) !== '')
-                                    <a href="{{ url($fd['url']) }}" class="thm-btn gdi-hero__btn">
-                                        {{ $fd['text'] }} <i class="fas fa-arrow-right gdi-hero__btn-icon"></i>
+                                    <a href="{{ url($fd['url']) }}" class="gdi-hero__btn gdi-hero__btn--glass">
+                                        {{ $fd['text'] }}
                                     </a>
                                     @endif
                                 @endif
@@ -534,14 +880,8 @@
             @endforeach
         </div>
 
-        <!-- Navigasi + pagination (selalu tampil) -->
-        <div class="gdi-hero__nav">
-            <button type="button" class="gdi-hero__arrow gdi-hero__prev" aria-label="Slide sebelumnya">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <button type="button" class="gdi-hero__arrow gdi-hero__next" aria-label="Slide berikutnya">
-                <i class="fas fa-chevron-right"></i>
-            </button>
+        <!-- Segmented vertical progress bar (selalu tampil) -->
+        <div class="gdi-hero__progress">
             <div class="gdi-hero__pagination"></div>
         </div>
     </div>
@@ -754,10 +1094,8 @@
 
 
 
-@include('website.partials.slider-pilar')
-
 <section class="faq-one">
-    <div class="faq-one-bg" style="background-image: url('website/assets/images/backgrounds/faq-one-bg.png')"></div>
+    <div class="faq-one-bg" ></div>
     <div class="container">
         <div class="section-title text-center">
             <span class="section-title__tagline">Peta Sebaran</span>
@@ -865,7 +1203,7 @@
 @endphp
 <section class="ready-one">
     <div class="container">
-        <div class="ready-one__inner" <?= @$ads->image_upload ? 'style="background-image: url('. $image .'); background-size: cover"' : '' ?>>
+        <div class="ready-one__inner" <?= @$ads->image_upload ? 'style="background-image: url('. $image .'); background-size: cover; background-position: center;"' : '' ?>>
             <div class="ready-one-shape-1 float-bob-x">
                 <img src="{{ asset('website/assets/images/shapes/ready-one-shape-1.png') }}" alt="">
             </div>
@@ -895,6 +1233,7 @@
 @section('homeCta')
     @include('website.partials.program-cta', [
         'ctaTitle' => 'Graha Dhuafa Indonesia',
+        'showPic'  => false,
     ])
 @endsection
 
@@ -953,54 +1292,57 @@
         }
     }
 @endphp
-<section class="about-one">
+@php
+    /* Ringkas deskripsi DB secara utuh per kalimat (tanpa terpotong '...') */
+    $rawChunks = preg_split('/<\/(p|blockquote|div)\s*>|<br\s*\/?>/i', (string) @$about->description);
+    $cleanBlocks = [];
+    foreach ($rawChunks as $chunk) {
+        $txt = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($chunk), ENT_QUOTES, 'UTF-8')));
+        if ($txt !== '') {
+            if (!preg_match('/[.!?]$/u', $txt)) {
+                $txt .= '.';
+            }
+            $cleanBlocks[] = $txt;
+        }
+    }
+    $aboutSummary = implode(' ', $cleanBlocks);
+@endphp
+<section class="gdi-about" id="gdiAboutSection" @if($imgAbout1) style="background-image: url('{{ asset($imgAbout1) }}');" @endif>
     <div class="container">
-        <div class="row">
-            <div class="col-xl-6">
-                <div class="about-one__left">
-                    <div class="about-one__img-box wow slideInLeft" data-wow-delay="100ms"
-                        data-wow-duration="2500ms">
-                        <div class="about-one__img-1">
-                            <img src="{{ asset($imgAbout1) }}" alt="" style="width: 100%; height: 500px; object-fit: cover">
-                        </div>
-                        <div class="about-one__img-2">
-                            <img src="{{ asset($imgAbout2) }}" alt="" style="width: 50%; float:right">
-                        </div>
-                        <!--
-                        <div class="about-one__experience">
-                            <div class="about-one__experience-inner">
-                                <h3>30</h3>
-                                <p>Years of <br> Experience</p>
-                            </div>
-                        </div>
-                        -->
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-6">
-                <div class="about-one__right">
-                    <div class="section-title text-left">
-                        <span class="section-title__tagline">Selayang Pandang</span>
-                        <h2 class="section-title__title">{{ @$about->title }}</h2>
-                    </div>
-                    <div class="about-one__text">
-                        {!! @$about->description !!}
-                    </div>
-                    <!--
-                    <div class="about-one__person">
-                        <div class="about-one__person-img">
-                            <img src="{{ asset('website/assets/images/resources/about-1-3.jpg') }}" alt="">
-                        </div>
-                        <div class="about-one__person-content">
-                            <p class="about-one__person-name">Kevin Martin</p>
-                            <p class="about-one__person-foundation">CEO Foundation</p>
-                        </div>
-                    </div>-->
-                </div>
-            </div>
+        <div class="gdi-about__stage">
+            <span class="gdi-about__script gdi-about__script--top" aria-hidden="true">Selayang</span>
+            <span class="gdi-about__script gdi-about__script--bottom" aria-hidden="true">Pandang</span>
+
+            @if(trim(strip_tags(@$about->title)) !== '')
+            <h2 class="gdi-about__kicker">{{ @$about->title }}</h2>
+            @endif
+
+            @if($aboutSummary !== '')
+            <p class="gdi-about__story">{{ $aboutSummary }}</p>
+            @endif
         </div>
     </div>
 </section>
+<script>
+    (function () {
+        const aboutSec = document.getElementById('gdiAboutSection');
+        if (!aboutSec) return;
+        if (!('IntersectionObserver' in window)) {
+            aboutSec.classList.add('is-visible');
+            return;
+        }
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    aboutSec.classList.add('is-visible');
+                } else {
+                    aboutSec.classList.remove('is-visible');
+                }
+            });
+        }, { threshold: 0.22 });
+        observer.observe(aboutSec);
+    })();
+</script>
 @endif
 
 <script>

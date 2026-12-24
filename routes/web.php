@@ -333,6 +333,8 @@ Route::group(['prefix'=>'admin', 'middleware'=>['auth']], function(){
     Route::post('/program/subprogram/{id}/info', [ProgramSubprogramController::class, 'saveInfo'])->name('admin.program.subprogram.info');
     Route::post('/program/subprogram/{id}/galeri', [ProgramSubprogramController::class, 'uploadGaleri'])->name('admin.program.subprogram.galeri.upload');
     Route::get('/program/subprogram/{id}/galeri/{galeriId}/delete', [ProgramSubprogramController::class, 'deleteGaleri'])->name('admin.program.subprogram.galeri.delete');
+    Route::post('/program/subprogram/{id}/timeline', [ProgramSubprogramController::class, 'storeTimeline'])->name('admin.program.subprogram.timeline.store');
+    Route::get('/program/subprogram/{id}/timeline/{timelineId}/delete', [ProgramSubprogramController::class, 'deleteTimeline'])->name('admin.program.subprogram.timeline.delete');
 
     Route::get('/program/rekapitulasi', [ProgramController::class, 'index_recap']);
     Route::get('/program/rekapitulasi/donatur', [ProgramController::class, 'index_recap_donatur']);

@@ -1,5 +1,5 @@
 <!-- Section Berita Journey -->
-<section class="latest-news py-4 bg-light" id="journey-lazgraha">
+<section class="latest-news py-4 bg-white" id="journey-lazgraha">
     <div class="container">
         <div class="section-title text-center mb-4">
             <span class="section-title__tagline text-uppercase" style="color: #FF6B35; font-weight: 600; letter-spacing: 1px;">Journey LAZ Graha</span>
@@ -90,7 +90,7 @@
 
 
 <!-- Section Berita Kedua -->
-<section class="latest-news py-4 bg-light" id="berita-baru-2">
+<section class="latest-news py-4 bg-white" id="berita-baru-2">
     <div class="container">
         <div class="section-title text-center mb-4">
             <span class="section-title__tagline text-uppercase" style="color: #FF6B35; font-weight: 600; letter-spacing: 1px;">Salam & KAJIAN</span>

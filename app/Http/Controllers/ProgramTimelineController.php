@@ -13,7 +13,8 @@ class ProgramTimelineController extends Controller
     {
         $programs = ProgramImplementasi::options();
         $programSlug = $req->filled('program') ? ProgramImplementasi::resolveSlug($req->get('program')) : '';
-        $groupedTimelines = ProgramTimeline::orderBy('urutan')
+        $groupedTimelines = ProgramTimeline::whereNull('program_dokumentasi_id')
+            ->orderBy('urutan')
             ->orderBy('id')
             ->get()
             ->groupBy('program');
@@ -30,7 +31,8 @@ class ProgramTimelineController extends Controller
     public function table(Request $req)
     {
         $programs = ProgramImplementasi::options();
-        $query = ProgramTimeline::orderBy('program')->orderBy('urutan')->orderBy('id');
+        $query = ProgramTimeline::whereNull('program_dokumentasi_id')
+            ->orderBy('program')->orderBy('urutan')->orderBy('id');
 
         if ($req->filled('program')) {
             $query->where('program', ProgramImplementasi::resolveSlug($req->program));

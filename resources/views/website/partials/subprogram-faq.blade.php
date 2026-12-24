@@ -15,7 +15,7 @@
         background: #ffffff;
         padding: 88px 24px 96px;
         font-family: 'Manrope', sans-serif;
-        color: #00875A;
+        color: #1c2a24;
     }
 
     .sub-faq__container {
@@ -39,7 +39,7 @@
         font-weight: 800;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: black;
+        color: #5e6e67;
     }
 
     .sub-faq__title {
@@ -49,7 +49,7 @@
         font-weight: 800;
         line-height: 1.18;
         letter-spacing: -0.025em;
-        color: black;
+        color: #1c2a24;
     }
 
     .sub-faq__grid {
@@ -77,17 +77,16 @@
         gap: 16px;
         padding: 18px 22px;
         border-radius: 14px;
-        border: 1.5px solid rgba(0, 135, 90, 0.24);
-        background: #ffffff;
+        border: none;
+        background: #f5f7f6;
         text-align: left;
         cursor: pointer;
         font-family: 'Manrope', sans-serif;
         font-size: 15.5px;
         font-weight: 700;
         line-height: 1.42;
-        color: black;
+        color: #1f2d27;
         transition:
-            border-color 0.25s ease,
             background 0.28s ease,
             color 0.25s ease,
             transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -96,17 +95,16 @@
 
     .sub-faq__trigger:hover,
     .sub-faq__trigger:focus-visible {
-        border-color: #00875A;
-        transform: translateY(-2px);
-        box-shadow: 0 12px 24px -14px rgba(0, 135, 90, 0.28);
+        background: #eaf0ed;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px -16px rgba(29, 77, 58, 0.22);
         outline: none;
     }
 
     .sub-faq__item.is-open .sub-faq__trigger {
-        background: #00875A;
-        border-color: #00875A;
-        color: #ffffff;
-        box-shadow: 0 16px 32px -14px rgba(0, 135, 90, 0.42);
+        background: #dfeee6;
+        color: #1d4d3a;
+        box-shadow: none;
     }
 
     .sub-faq__chev {
@@ -140,7 +138,7 @@
         font-size: 14.5px;
         line-height: 1.68;
         font-weight: 500;
-        color: rgba(0, 135, 90, 0.85);
+        color: #4c5e56;
         opacity: 0;
         transform: translateY(-6px);
         transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);

@@ -9,6 +9,7 @@ use App\Models\ProgramImplementasi;
 use App\Models\ProgramManfaat;
 use App\Models\ProgramStatistik;
 use App\Models\ProgramTestimoni;
+use App\Models\ProgramTimeline;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -63,14 +64,20 @@ class ProgramSubprogramController extends Controller
             ->groupBy('subprogram_slug')
             ->pluck('total', 'subprogram_slug');
 
-        $grouped = $docs->map(function (ProgramDokumentasi $doc) use ($galeriCounts, $faqCounts, $statCounts, $manfaatCounts, $testiCounts) {
+        $timelineCounts = ProgramTimeline::whereNotNull('program_dokumentasi_id')
+            ->selectRaw('program_dokumentasi_id, COUNT(*) as total')
+            ->groupBy('program_dokumentasi_id')
+            ->pluck('total', 'program_dokumentasi_id');
+
+        $grouped = $docs->map(function (ProgramDokumentasi $doc) use ($galeriCounts, $faqCounts, $statCounts, $manfaatCounts, $testiCounts, $timelineCounts) {
             $subSlug = $this->resolveSubSlug($doc);
-            $doc->sub_slug      = $subSlug;
-            $doc->galeri_count  = (int) ($galeriCounts[$doc->id] ?? 0);
-            $doc->faq_count     = (int) ($faqCounts[$doc->id] ?? 0);
-            $doc->stat_count    = (int) ($statCounts[$doc->id] ?? 0);
-            $doc->manfaat_count = (int) ($manfaatCounts[$doc->id] ?? 0);
-            $doc->testi_count   = (int) ($testiCounts[$subSlug] ?? 0);
+            $doc->sub_slug       = $subSlug;
+            $doc->galeri_count   = (int) ($galeriCounts[$doc->id] ?? 0);
+            $doc->faq_count      = (int) ($faqCounts[$doc->id] ?? 0);
+            $doc->stat_count     = (int) ($statCounts[$doc->id] ?? 0);
+            $doc->manfaat_count  = (int) ($manfaatCounts[$doc->id] ?? 0);
+            $doc->testi_count    = (int) ($testiCounts[$subSlug] ?? 0);
+            $doc->timeline_count = (int) ($timelineCounts[$doc->id] ?? 0);
             return $doc;
         })->groupBy(function (ProgramDokumentasi $doc) {
             return $doc->program ?: 'budaya';
@@ -99,7 +106,7 @@ class ProgramSubprogramController extends Controller
         $subSlug = $this->resolveSubSlug($doc);
 
         $activeTab = $req->get('tab', 'info');
-        if (!in_array($activeTab, ['info', 'galeri', 'testimoni', 'lainnya'], true)) {
+        if (!in_array($activeTab, ['info', 'galeri', 'testimoni', 'timeline', 'lainnya'], true)) {
             $activeTab = 'info';
         }
 
@@ -108,6 +115,9 @@ class ProgramSubprogramController extends Controller
 
         $testimonis = ProgramTestimoni::where('program', $programSlug)
             ->where('subprogram_slug', $subSlug)
+            ->orderBy('urutan')->orderBy('id')->get();
+
+        $timelines = ProgramTimeline::where('program_dokumentasi_id', $doc->id)
             ->orderBy('urutan')->orderBy('id')->get();
 
         $faqs = ProgramFaq::where('program_dokumentasi_id', $doc->id)
@@ -129,6 +139,7 @@ class ProgramSubprogramController extends Controller
             'activeTab'    => $activeTab,
             'galeri'       => $galeri,
             'testimonis'   => $testimonis,
+            'timelines'    => $timelines,
             'faqs'         => $faqs,
             'statistiks'   => $statistiks,
             'manfaats'     => $manfaats,
@@ -148,6 +159,8 @@ class ProgramSubprogramController extends Controller
             'tujuan'          => ['nullable', 'string'],
             'sasaran'         => ['nullable', 'string'],
             'ashnaf'          => ['nullable', 'string'],
+            'pic_name'        => ['nullable', 'string', 'max:120'],
+            'pic_phone'       => ['nullable', 'string', 'max:40'],
             'link_detail'     => ['nullable', 'string', 'max:255'],
             'youtube_url'     => ['nullable', 'string', 'max:255'],
             'deskripsi_video' => ['nullable', 'string'],
@@ -174,6 +187,8 @@ class ProgramSubprogramController extends Controller
             'tujuan'          => $req->filled('tujuan') ? trim($req->tujuan) : null,
             'sasaran'         => $req->filled('sasaran') ? trim($req->sasaran) : null,
             'ashnaf'          => $req->filled('ashnaf') ? trim($req->ashnaf) : null,
+            'pic_name'        => $req->filled('pic_name') ? trim($req->pic_name) : null,
+            'pic_phone'       => $req->filled('pic_phone') ? trim($req->pic_phone) : null,
             'link_detail'     => $req->filled('link_detail') ? trim($req->link_detail) : $doc->link_detail,
             'youtube_url'     => $req->filled('youtube_url') ? trim($req->youtube_url) : null,
             'deskripsi_video' => $req->filled('deskripsi_video') ? trim($req->deskripsi_video) : null,
@@ -243,5 +258,57 @@ class ProgramSubprogramController extends Controller
 
         return redirect('/admin/program/subprogram/' . $id . '/workspace?tab=galeri')
             ->with('success', 'Foto galeri berhasil dihapus.');
+    }
+
+    /**
+     * Simpan (tambah/ubah) item timeline khusus sub-program ini dari Tab Timeline.
+     */
+    public function storeTimeline(Request $req, $id)
+    {
+        $doc = ProgramDokumentasi::findOrFail($id);
+
+        $req->validate([
+            'date_label' => ['required', 'string', 'max:60'],
+            'title'      => ['required', 'string', 'max:255'],
+            'desc'       => ['required', 'string'],
+            'urutan'     => ['nullable', 'integer', 'min:0'],
+            'status'     => ['required', 'in:A,N'],
+        ]);
+
+        $dataInput = [
+            'program'                => $doc->program ?: 'budaya',
+            'program_dokumentasi_id' => $doc->id,
+            'date_label'             => strtoupper(trim($req->date_label)),
+            'metric'                 => strtoupper(trim($req->date_label)),
+            'unit'                   => '',
+            'title'                  => trim($req->title),
+            'desc'                   => trim($req->desc),
+            'urutan'                 => (int) $req->urutan,
+            'status'                 => $req->status,
+        ];
+
+        if ($req->filled('timeline_id')) {
+            ProgramTimeline::where('program_dokumentasi_id', $doc->id)
+                ->where('id', $req->timeline_id)
+                ->update($dataInput);
+            $msg = 'Timeline sub-program berhasil diperbarui.';
+        } else {
+            ProgramTimeline::create($dataInput);
+            $msg = 'Timeline sub-program berhasil ditambahkan.';
+        }
+
+        return redirect('/admin/program/subprogram/' . $doc->id . '/workspace?tab=timeline')
+            ->with('success', $msg);
+    }
+
+    /**
+     * Hapus 1 item timeline milik sub-program ini.
+     */
+    public function deleteTimeline($id, $timelineId)
+    {
+        ProgramTimeline::where('program_dokumentasi_id', $id)->findOrFail($timelineId)->delete();
+
+        return redirect('/admin/program/subprogram/' . $id . '/workspace?tab=timeline')
+            ->with('success', 'Item timeline berhasil dihapus.');
     }
 }

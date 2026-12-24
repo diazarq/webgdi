@@ -62,6 +62,13 @@
             </a>
         </li>
         <li class="nav-item" role="presentation">
+            <a class="nav-link {{ $activeTab === 'timeline' ? 'active fw-semibold' : '' }}"
+               href="/admin/program/subprogram/{{ $doc->id }}/workspace?tab=timeline">
+                <i class="bi-clock-history me-1"></i> Timeline
+                <span class="badge bg-warning bg-opacity-10 text-dark ms-1">{{ $timelines->count() }}</span>
+            </a>
+        </li>
+        <li class="nav-item" role="presentation">
             <a class="nav-link {{ $activeTab === 'lainnya' ? 'active fw-semibold' : '' }}"
                href="/admin/program/subprogram/{{ $doc->id }}/workspace?tab=lainnya">
                 <i class="bi-layers me-1"></i> FAQ, Statistik &amp; Manfaat
@@ -76,59 +83,110 @@
             @if($activeTab === 'info')
                 <form method="post" action="/admin/program/subprogram/{{ $doc->id }}/info" enctype="multipart/form-data">
                     @csrf
-                    <div class="row g-3">
-                        <div class="col-md-7">
-                            <label class="form-label fw-semibold">Judul Sub-Program <span class="text-danger">*</span></label>
-                            <input type="text" class="form-control" name="judul_kegiatan" required value="{{ old('judul_kegiatan', $doc->judul_kegiatan) }}">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="form-label fw-semibold">Badge Kategori</label>
-                            <input type="text" class="form-control" name="kategori_badge" value="{{ old('kategori_badge', $doc->kategori_badge) }}" placeholder="eg. Wakaf">
-                        </div>
-                        <div class="col-md-2">
-                            <label class="form-label fw-semibold">Urutan</label>
-                            <input type="number" class="form-control" name="urutan" min="0" value="{{ old('urutan', $doc->urutan ?? 0) }}">
-                        </div>
-
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">Link Detail (URL)</label>
-                            <input type="text" class="form-control" name="link_detail" value="{{ old('link_detail', $doc->link_detail) }}" placeholder="/wakaf-hibah">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">URL Video YouTube</label>
-                            <input type="text" class="form-control" name="youtube_url" value="{{ old('youtube_url', $doc->youtube_url) }}" placeholder="https://youtube.com/watch?v=...">
-                        </div>
-
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold">Tujuan</label>
-                            <textarea class="form-control" name="tujuan" rows="3">{{ old('tujuan', $doc->tujuan) }}</textarea>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold">Sasaran</label>
-                            <textarea class="form-control" name="sasaran" rows="3">{{ old('sasaran', $doc->sasaran) }}</textarea>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label fw-semibold">Ashnaf</label>
-                            <textarea class="form-control" name="ashnaf" rows="3">{{ old('ashnaf', $doc->ashnaf) }}</textarea>
-                        </div>
-
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">Deskripsi Video (Opsional)</label>
-                            <textarea class="form-control" name="deskripsi_video" rows="3">{{ old('deskripsi_video', $doc->deskripsi_video) }}</textarea>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-semibold">Gambar Cover</label>
-                            @if($doc->gambar_url && file_exists(public_path($doc->gambar_url)))
-                                <div class="mb-2">
-                                    <img src="{{ asset($doc->gambar_url) }}" alt="" style="max-height:100px;border-radius:8px;">
+                    <div class="row g-4">
+                        {{-- Kolom Kiri: Konten Utama --}}
+                        <div class="col-lg-8 d-flex flex-column gap-4">
+                            {{-- 1. Informasi Dasar --}}
+                            <div class="border rounded-3 p-3 p-md-4 bg-white">
+                                <h6 class="fw-bold mb-1">Informasi Dasar</h6>
+                                <p class="text-muted small mb-3">Judul, kategori, dan tautan halaman detail sub-program.</p>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label small fw-semibold">Judul Sub-Program <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="judul_kegiatan" required value="{{ old('judul_kegiatan', $doc->judul_kegiatan) }}">
+                                    </div>
+                                    <div class="col-md-5">
+                                        <label class="form-label small fw-semibold">Badge Kategori</label>
+                                        <input type="text" class="form-control" name="kategori_badge" value="{{ old('kategori_badge', $doc->kategori_badge) }}" placeholder="eg. Wakaf">
+                                    </div>
+                                    <div class="col-md-7">
+                                        <label class="form-label small fw-semibold">Link Detail (URL)</label>
+                                        <input type="text" class="form-control" name="link_detail" value="{{ old('link_detail', $doc->link_detail) }}" placeholder="/wakaf-hibah">
+                                    </div>
                                 </div>
-                            @endif
-                            <input type="file" class="form-control" name="gambar" accept="image/png,image/jpeg,image/webp,image/gif">
+                            </div>
+
+                            {{-- 2. Tujuan, Sasaran & Ashnaf --}}
+                            <div class="border rounded-3 p-3 p-md-4 bg-white">
+                                <h6 class="fw-bold mb-1">Tujuan, Sasaran &amp; Ashnaf</h6>
+                                <p class="text-muted small mb-3">Ringkasan inti pelaksanaan dan penerima manfaat sub-program.</p>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label small fw-semibold">Tujuan</label>
+                                        <textarea class="form-control" name="tujuan" rows="3" placeholder="Tuliskan tujuan sub-program...">{{ old('tujuan', $doc->tujuan) }}</textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Sasaran</label>
+                                        <textarea class="form-control" name="sasaran" rows="3" placeholder="Siapa sasaran penerima manfaat...">{{ old('sasaran', $doc->sasaran) }}</textarea>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Ashnaf</label>
+                                        <textarea class="form-control" name="ashnaf" rows="3" placeholder="eg. Fakir, Miskin, Fisabilillah">{{ old('ashnaf', $doc->ashnaf) }}</textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {{-- 3. Video YouTube --}}
+                            <div class="border rounded-3 p-3 p-md-4 bg-white">
+                                <h6 class="fw-bold mb-1">Video YouTube <span class="text-muted fw-normal small">(Opsional)</span></h6>
+                                <p class="text-muted small mb-3">Tambahkan video dokumentasi bila tersedia.</p>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label small fw-semibold">URL Video YouTube</label>
+                                        <input type="text" class="form-control" name="youtube_url" value="{{ old('youtube_url', $doc->youtube_url) }}" placeholder="https://youtube.com/watch?v=...">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-semibold">Deskripsi Video</label>
+                                        <textarea class="form-control" name="deskripsi_video" rows="2" placeholder="Keterangan singkat tentang video...">{{ old('deskripsi_video', $doc->deskripsi_video) }}</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Kolom Kanan: Sidebar Media, Urutan & PJ --}}
+                        <div class="col-lg-4 d-flex flex-column gap-4">
+                            {{-- 4. Gambar Cover --}}
+                            <div class="border rounded-3 p-3 p-md-4 bg-light bg-opacity-50">
+                                <h6 class="fw-bold mb-2">Gambar Cover</h6>
+                                <div class="rounded-2 overflow-hidden border bg-white mb-3 text-center" style="min-height: 140px; display: flex; align-items: center; justify-content: center;">
+                                    @if($doc->gambar_url && file_exists(public_path($doc->gambar_url)))
+                                        <img src="{{ asset($doc->gambar_url) }}" alt="{{ $doc->judul_kegiatan }}" style="width: 100%; max-height: 200px; object-fit: cover;">
+                                    @else
+                                        <span class="text-muted small py-4"><i class="bi-image d-block fs-3 mb-1"></i>Belum ada gambar</span>
+                                    @endif
+                                </div>
+                                <input type="file" class="form-control form-control-sm" name="gambar" accept="image/png,image/jpeg,image/webp,image/gif">
+                                <div class="form-text">Rasio 3:2 disarankan, maks 4MB.</div>
+                            </div>
+
+                            {{-- 5. Pengaturan Tampil --}}
+                            <div class="border rounded-3 p-3 p-md-4 bg-light bg-opacity-50">
+                                <h6 class="fw-bold mb-2">Pengaturan Tampil</h6>
+                                <label class="form-label small fw-semibold">Urutan</label>
+                                <input type="number" class="form-control" name="urutan" min="0" value="{{ old('urutan', $doc->urutan ?? 0) }}">
+                                <div class="form-text">Angka lebih kecil tampil lebih dulu.</div>
+                            </div>
+
+                            {{-- 6. Penanggung Jawab (CTA) --}}
+                            <div class="border rounded-3 p-3 p-md-4 bg-light bg-opacity-50">
+                                <h6 class="fw-bold mb-1">Penanggung Jawab (CTA)</h6>
+                                <p class="text-muted small mb-3">Kosongkan untuk ikut PJ pilar induk.</p>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Nama PJ</label>
+                                    <input type="text" class="form-control" name="pic_name" value="{{ old('pic_name', $doc->pic_name) }}" placeholder="eg. Ustadz Ahmad">
+                                </div>
+                                <div>
+                                    <label class="form-label small fw-semibold">No. WhatsApp PJ</label>
+                                    <input type="text" class="form-control" name="pic_phone" value="{{ old('pic_phone', $doc->pic_phone) }}" placeholder="eg. 0812-xxxx-xxxx">
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <hr class="my-4">
-                    <button type="submit" class="btn btn-success"><i class="bi-save"></i> Simpan Info Sub-Program</button>
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="/admin/program/subprogram" class="btn btn-outline-secondary">Batal</a>
+                        <button type="submit" class="btn btn-success px-4"><i class="bi-save me-1"></i> Simpan Info Sub-Program</button>
+                    </div>
                 </form>
             @endif
 
@@ -256,7 +314,90 @@
                 @endif
             @endif
 
-            {{-- TAB 4: FAQ, STATISTIK & MANFAAT --}}
+            {{-- TAB 4: TIMELINE SUB-PROGRAM --}}
+            @if($activeTab === 'timeline')
+                <form method="post" action="/admin/program/subprogram/{{ $doc->id }}/timeline" class="border rounded p-3 mb-4 bg-light">
+                    @csrf
+                    <h6 class="fw-bold mb-3">Tambah Item Timeline</h6>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold">Tanggal / Label Waktu <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" name="date_label" required placeholder="eg. 05 MAR 2026">
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small fw-semibold">Judul Tahapan <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control form-control-sm" name="title" required placeholder="eg. Survei &amp; Verifikasi Lokasi">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small fw-semibold">Urutan</label>
+                            <input type="number" class="form-control form-control-sm" name="urutan" min="0" value="{{ $timelines->count() + 1 }}">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small fw-semibold">Status</label>
+                            <select class="form-select form-select-sm" name="status">
+                                <option value="A">Aktif</option>
+                                <option value="N">Nonaktif</option>
+                            </select>
+                        </div>
+                        <div class="col-md-10">
+                            <label class="form-label small fw-semibold">Deskripsi <span class="text-danger">*</span></label>
+                            <textarea class="form-control form-control-sm" name="desc" rows="2" required placeholder="Penjelasan singkat tahapan kegiatan..."></textarea>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-sm btn-success w-100"><i class="bi-plus-lg"></i> Tambah</button>
+                        </div>
+                    </div>
+                </form>
+
+                @if($timelines->count())
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 60px;">Urut</th>
+                                    <th style="width: 150px;">Tanggal</th>
+                                    <th>Judul &amp; Deskripsi</th>
+                                    <th style="width: 90px;">Status</th>
+                                    <th class="text-end" style="width: 80px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($timelines as $tl)
+                                    <tr>
+                                        <td>{{ $tl->urutan }}</td>
+                                        <td><span class="badge bg-success bg-opacity-10 text-success">{{ $tl->date_label ?: $tl->metric }}</span></td>
+                                        <td>
+                                            <div class="fw-semibold">{{ $tl->title }}</div>
+                                            <small class="text-muted">{{ $tl->desc }}</small>
+                                        </td>
+                                        <td>
+                                            @if($tl->status === 'A')
+                                                <span class="badge bg-success">Aktif</span>
+                                            @else
+                                                <span class="badge bg-secondary">Nonaktif</span>
+                                            @endif
+                                        </td>
+                                        <td class="text-end">
+                                            <a href="/admin/program/subprogram/{{ $doc->id }}/timeline/{{ $tl->id }}/delete"
+                                               class="btn btn-sm btn-outline-danger"
+                                               onclick="return confirm('Hapus item timeline ini?')">
+                                                <i class="bi-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @else
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi-clock-history fs-2 d-block mb-2"></i>
+                        Belum ada timeline untuk <strong>{{ $doc->judul_kegiatan }}</strong>.
+                    </div>
+                @endif
+            @endif
+
+            {{-- TAB 5: FAQ, STATISTIK & MANFAAT --}}
             @if($activeTab === 'lainnya')
                 <div class="row g-3">
                     <div class="col-md-4">

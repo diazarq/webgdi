@@ -132,6 +132,16 @@
                         <label class="form-label" for="deskripsi_video">Deskripsi Video</label>
                         <textarea class="form-control" id="deskripsi_video" name="deskripsi_video" rows="3" placeholder="Keterangan singkat tentang video YouTube...">{{ old('deskripsi_video', @$detail->deskripsi_video) }}</textarea>
                     </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="pic_name">Nama PJ Sub-Program (Opsional)</label>
+                        <input type="text" class="form-control" id="pic_name" name="pic_name" value="{{ old('pic_name', @$detail->pic_name) }}" placeholder="Kosongkan untuk ikut PJ pilar induk">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="pic_phone">No. WhatsApp PJ (Opsional)</label>
+                        <input type="text" class="form-control" id="pic_phone" name="pic_phone" value="{{ old('pic_phone', @$detail->pic_phone) }}" placeholder="eg. 0812-xxxx-xxxx">
+                    </div>
                 </div>
 
                 {{-- Tombol aksi sejajar di bawah form --}}

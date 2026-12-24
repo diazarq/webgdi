@@ -106,6 +106,42 @@
                     </div>
                 </div>
 
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label">Cover Slider Homepage</label>
+                    <div class="col-sm-9">
+                        <input type="file" class="form-control" name="cover_image" accept="image/png,image/jpeg,image/jpg,image/webp"/>
+                        @if(@$detail->cover_image)
+                            <small class="text-success d-block mt-1"><i class="bi-check-circle"></i> Cover slider saat ini: <code>{{ $detail->cover_image }}</code></small>
+                        @else
+                            <small class="text-muted d-block mt-1">Opsional. Dipakai di slider pilar homepage jika tersedia.</small>
+                        @endif
+                    </div>
+                </div>
+
+                <hr class="my-4"/>
+                <h6 class="text-muted mb-3">Kontak PJ &amp; Media Sosial Program (CTA)</h6>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label">Nama PJ</label>
+                    <div class="col-sm-9">
+                        <input type="text" class="form-control" name="pic_name" value="{{ old('pic_name', @$detail->pic_name) }}" placeholder="eg. Ustadz Ahmad / PJ Program Budaya">
+                    </div>
+                </div>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label">No. WhatsApp PJ</label>
+                    <div class="col-sm-9">
+                        <input type="text" class="form-control" name="pic_phone" value="{{ old('pic_phone', @$detail->pic_phone) }}" placeholder="eg. 0812-xxxx-xxxx">
+                    </div>
+                </div>
+
+                <div class="mb-3 row">
+                    <label class="col-sm-3 col-form-label">Instagram Program</label>
+                    <div class="col-sm-9">
+                        <input type="text" class="form-control" name="instagram_handle" value="{{ old('instagram_handle', @$detail->instagram_handle) }}" placeholder="eg. @grahadhuafaid (opsional, default dari Pengaturan Sosmed)">
+                    </div>
+                </div>
+
                 <hr/>
                 <button type="submit" class="btn btn-success"><i class="bi-save"></i> Simpan</button>
             </form>

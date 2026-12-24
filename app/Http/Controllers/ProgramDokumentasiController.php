@@ -145,6 +145,8 @@ class ProgramDokumentasiController extends Controller
             'tujuan'         => ['nullable', 'string'],
             'sasaran'        => ['nullable', 'string'],
             'ashnaf'         => ['nullable', 'string'],
+            'pic_name'       => ['nullable', 'string', 'max:120'],
+            'pic_phone'      => ['nullable', 'string', 'max:40'],
             'gambar_url'     => [($req->id ? 'nullable' : 'required'), 'image', 'mimes:jpg,png,jpeg,gif,svg,webp', 'max:4096'],
         ]);
 
@@ -159,6 +161,8 @@ class ProgramDokumentasiController extends Controller
             'tujuan'         => $req->tujuan ? trim($req->tujuan) : null,
             'sasaran'        => $req->sasaran ? trim($req->sasaran) : null,
             'ashnaf'         => $req->ashnaf ? trim($req->ashnaf) : null,
+            'pic_name'       => $req->filled('pic_name') ? trim($req->pic_name) : null,
+            'pic_phone'      => $req->filled('pic_phone') ? trim($req->pic_phone) : null,
             'urutan'         => $req->id ? (int) $req->urutan : (int) ((ProgramDokumentasi::max('urutan') ?? 0) + 1),
         ];
 

@@ -2073,17 +2073,17 @@
     .faq-folder__tab {
         width: 86px;
         height: 14px;
-        background: rgba(51, 177, 95, 1);
-        border: 1.5px solid rgba(28, 128, 63, 1);
-        border-bottom: none;
+        background: #dceee5;
+        border: none;
         border-radius: 10px 10px 0 0;
-        margin-left: 1px;
+        margin-left: 0;
+        margin-bottom: -1px;
     }
 
     .faq-folder__shell {
         position: relative;
-        background: rgba(44, 160, 84, 1);
-        border: 1.5px solid rgba(28, 128, 63, 1);
+        background: #c7dfd2;
+        border: none;
         border-radius: 0 14px 14px 14px;
         padding: 10px 0 0;
     }
@@ -2108,11 +2108,11 @@
 
     .faq-folder__paper {
         background: #ffffff;
-        border: 1.5px solid rgba(28, 128, 63, 1);
-        border-bottom: none;
+        border: none;
         border-radius: 10px 10px 0 0;
         min-height: 12px;
         overflow: hidden;
+        box-shadow: 0 -4px 12px rgba(29, 77, 58, 0.06);
     }
 
     .faq-folder__answer {
@@ -2120,7 +2120,7 @@
         font-family: 'Manrope', sans-serif;
         font-size: 16px;
         line-height: 1.65;
-        color: #0b2b1e;
+        color: #3d5248;
         font-weight: 500;
     }
 
@@ -2133,28 +2133,27 @@
         justify-content: space-between;
         gap: 16px;
         padding: 20px 24px;
-        background: rgba(51, 177, 95, 1);
+        background: #dceee5;
         border: none;
-        border-top: 1.5px solid rgba(28, 128, 63, 1);
-        border-radius: 12px;
+        border-radius: 14px;
         font-family: 'Manrope', sans-serif;
         font-size: 15.5px;
         font-weight: 700;
-        color: #ffffff;
+        color: #1d4d3a;
         text-align: left;
         cursor: pointer;
         transition: background 0.22s ease;
     }
 
     .faq-folder__front:hover {
-        background: rgba(64, 192, 108, 1);
+        background: #cfe6da;
     }
 
     .faq-folder__plus {
         flex-shrink: 0;
         font-size: 20px;
         line-height: 1;
-        color: #ffffff;
+        color: #1d4d3a;
         transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -2515,33 +2514,6 @@
 
 <!-- ====== Timeline Kegiatan Program ====== -->
 @php
-    $timelineSlug = strtolower((string) ($pilar['slug'] ?? 'default'));
-    $timelineDummyMap = [
-        'budaya' => [
-            ['metric' => '1.200+', 'unit' => 'PELAJAR & SANTRI', 'title' => 'Beasiswa & Perlengkapan Sekolah', 'desc' => 'Beasiswa pendidikan dan perlengkapan sekolah telah tersalurkan ke puluhan madrasah serta sekolah mitra di Bandung Raya dan sekitarnya.'],
-            ['metric' => '45+',    'unit' => 'MAJELIS & TPQ',    'title' => 'Pembinaan Literasi Qurani', 'desc' => 'Ratusan mushaf Al-Qur\'an baru dan pembinaan literasi Qurani berjalan rutin bersama guru ngaji serta relawan pengajar.'],
-            ['metric' => '300+',   'unit' => 'GURU NGAJI',       'title' => 'Apresiasi Pendidik Pelosok', 'desc' => 'Dukungan santunan dan paket sembako rutin menguatkan semangat para pengajar Al-Qur\'an di wilayah terpencil.'],
-            ['metric' => 'NYATA',  'unit' => 'BERKELANJUTAN',    'title' => 'Generasi Unggul & Berkarakter', 'desc' => 'Peningkatan prestasi belajar serta kemandirian santri binaan menjadi bukti nyata dampak keberlanjutan Program Budaya.'],
-        ],
-        'cinta' => [
-            ['metric' => '3.500+', 'unit' => 'PAKET PANGAN',     'title' => 'Keluarga Prasejahtera Terbantu', 'desc' => 'Keluarga prasejahtera, lansia, dan janda dhuafa di berbagai titik prioritas telah menerima dukungan pangan pokok secara langsung.'],
-            ['metric' => '1.800+', 'unit' => 'WARGA TERLAYANI',  'title' => 'Layanan Kesehatan & Gizi Gratis', 'desc' => 'Pemeriksaan medis, konsultasi dokter, dan pemenuhan gizi anak berhasil menjangkau warga rentan di desa binaan.'],
-            ['metric' => '18',     'unit' => 'TITIK BENCANA',    'title' => 'Aksi Cepat Tanggap Bencana', 'desc' => 'Tim relawan sigap menyalurkan logistik darurat dan dapur umum bagi penyintas bencana di Jawa Barat dan sekitarnya.'],
-            ['metric' => 'LUAS',   'unit' => 'HINGGA PELOSOK',   'title' => 'Kepedulian yang Menguatkan', 'desc' => 'Jejaring kebaikan Cinta terus menghadirkan senyum harapan bagi anak yatim dan masyarakat yang membutuhkan.'],
-        ],
-        'senyum' => [
-            ['metric' => '250+',   'unit' => 'USAHA MIKRO',      'title' => 'Pelaku Usaha Dhuafa Terbina', 'desc' => 'Pedagang kecil dan pengrajin dhuafa telah mendapatkan pendampingan awal serta pemetaan penguatan usaha keluarga.'],
-            ['metric' => '85%',    'unit' => 'TERAMPIL KELOLA',  'title' => 'Manajemen Keuangan Tertata', 'desc' => 'Pelatihan manajemen keuangan dan pemasaran membuat usaha mitra lebih tertata dan siap berkembang.'],
-            ['metric' => '180+',   'unit' => 'MODAL PRODUKTIF',  'title' => 'Kapasitas Usaha Meningkat', 'desc' => 'Kapasitas produksi dan omzet harian keluarga binaan meningkat signifikan setelah menerima dukungan sarana usaha.'],
-            ['metric' => 'MANDIRI','unit' => 'MENUJU MUZAKKI',   'title' => 'Kemandirian Ekonomi Keluarga', 'desc' => 'Semakin banyak keluarga binaan yang mandiri secara ekonomi dan mulai ikut berbagi manfaat bagi sesama.'],
-        ],
-        'default' => [
-            ['metric' => 'TEPAT',  'unit' => 'SASARAN',          'title' => 'Pemetaan Wilayah & Penerima Manfaat', 'desc' => 'Ratusan titik prioritas berhasil terdata agar setiap amanah donatur tersalurkan tepat sasaran.'],
-            ['metric' => 'RIBUAN', 'unit' => 'TERJANGKAU',       'title' => 'Penyaluran Manfaat Langsung', 'desc' => 'Implementasi program di lapangan menghadirkan bantuan nyata bagi masyarakat dhuafa di berbagai daerah.'],
-            ['metric' => 'TUMBUH', 'unit' => 'BERKELANJUTAN',    'title' => 'Penguatan Komunitas Lokal', 'desc' => 'Pendampingan berkala bersama mitra lokal menjaga manfaat program tetap tumbuh dalam jangka panjang.'],
-            ['metric' => 'AMANAH', 'unit' => 'TRANSPARAN',       'title' => 'Dampak Nyata & Terukur', 'desc' => 'Capaian program terdokumentasi rapi sebagai wujud akuntabilitas kepada seluruh sahabat kebaikan.'],
-        ],
-    ];
     $timelineItems = [];
     if (!empty($timelines) && $timelines->count()) {
         $timelineItems = $timelines->map(function ($t) {
@@ -2553,23 +2525,16 @@
                 'photo_url' => ($t->photo_url && file_exists(public_path($t->photo_url))) ? asset($t->photo_url) : null,
             ];
         })->all();
-    } else {
-        $timelineItems = $timelineDummyMap[$timelineSlug] ?? $timelineDummyMap['default'];
     }
     $timelineRealPhotos = collect($dokItems ?? [])->pluck('src')->filter()->values()->all();
-    if (empty($timelineRealPhotos)) {
-        $timelineRealPhotos = [
-            asset('website/assets/images/backgrounds/page-header-bg-3.jpeg'),
-            asset('website/assets/images/backgrounds/page-header-bg-2.jpg'),
-            asset('website/assets/images/backgrounds/banner2.jpeg'),
-            asset('website/assets/images/backgrounds/page-header-bg.jpg'),
-        ];
-    }
-    foreach ($timelineItems as $tIdx => $tVal) {
-        $timelineItems[$tIdx]['img'] = !empty($tVal['photo_url']) ? $tVal['photo_url'] : $timelineRealPhotos[$tIdx % count($timelineRealPhotos)];
+    if (!empty($timelineRealPhotos)) {
+        foreach ($timelineItems as $tIdx => $tVal) {
+            $timelineItems[$tIdx]['img'] = !empty($tVal['photo_url']) ? $tVal['photo_url'] : $timelineRealPhotos[$tIdx % count($timelineRealPhotos)];
+        }
     }
     $timelineTotal = count($timelineItems);
 @endphp
+@if(!empty($timelineItems))
 <section class="program-timeline-section" id="timeline">
     <div class="ptl-pin" id="timelinePin">
         <div class="ptl-container">
@@ -2647,6 +2612,7 @@
         </div>
     </div>
 </section>
+@endif
 
 <!-- ====== Kisah Penerima Manfaat (Expanding Focus Row) ====== -->
 @if(!empty($testimoniList))
@@ -2796,20 +2762,58 @@
 <!-- ====== CTA Kolaborasi ====== -->
 @php
     $ctaContact = App\Helper::displayContact();
-    $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? '')) ?: '(022) 8730 4000';
+    $ctaTelp = trim((string) ($ctaContact['inst_telp'] ?? ''));
     $ctaEmail = trim((string) ($ctaContact['inst_email'] ?? ''));
-    $ctaTelHref = 'tel:' . preg_replace('/\s+/', '', $ctaTelp);
-    $ctaIgHandle = '@grahadhuafaorg';
-    $ctaIgUrl = 'https://instagram.com/grahadhuafaorg';
+    $ctaTelHref = $ctaTelp ? ('tel:' . preg_replace('/\s+/', '', $ctaTelp)) : '#';
     $ctaTitleVal = trim((string) ($pilar['title'] ?? 'Program'));
-    $ctaPicName = 'PJ ' . $ctaTitleVal;
-    $ctaPicPhone = '0812-3456-7890';
-    $picWaDigits = preg_replace('/\D+/', '', $ctaPicPhone);
+    $ctaSlug = strtolower((string) ($pilar['slug'] ?? ''));
+
+    $ctaIgHandle = '';
+    $ctaIgUrl = '#';
+    $ctaSocials = App\Helper::displaySocialMedia();
+    if ($ctaSocials) {
+        foreach ($ctaSocials as $sm) {
+            if (stripos((string) ($sm->classname ?? ''), 'instagram') !== false || stripos((string) ($sm->url ?? ''), 'instagram.com') !== false) {
+                $ctaIgUrl = trim((string) $sm->url) ?: '#';
+                $igPath = trim((string) parse_url($ctaIgUrl, PHP_URL_PATH), '/');
+                $ctaIgHandle = $igPath !== '' ? ('@' . explode('/', $igPath)[0]) : '';
+                break;
+            }
+        }
+    }
+
+    $ctaImpl = null;
+    try {
+        if (\Illuminate\Support\Facades\Schema::hasTable('program_implementasi') && $ctaSlug !== '') {
+            $ctaImpl = \App\Models\ProgramImplementasi::where('slug', $ctaSlug)
+                ->orWhere('nama_program', $ctaTitleVal)
+                ->first();
+        }
+    } catch (\Throwable $e) {
+    }
+
+    if ($ctaImpl && !empty($ctaImpl->instagram_handle)) {
+        $rawIg = ltrim(trim((string) $ctaImpl->instagram_handle), '@');
+        $ctaIgHandle = '@' . $rawIg;
+        $ctaIgUrl = 'https://instagram.com/' . $rawIg;
+    }
+
+    $rawPicName = ($ctaImpl && !empty($ctaImpl->pic_name)) ? trim((string) $ctaImpl->pic_name) : '';
+    if ($rawPicName === '') {
+        $ctaPicName = 'PJ ' . $ctaTitleVal;
+    } elseif (preg_match('/^pj\b/i', $rawPicName)) {
+        $ctaPicName = $rawPicName;
+    } else {
+        $ctaPicName = 'PJ ' . $ctaTitleVal . ' · ' . $rawPicName;
+    }
+    $ctaPicPhone = ($ctaImpl && !empty($ctaImpl->pic_phone)) ? $ctaImpl->pic_phone : '';
+    $picWaDigits = preg_replace('/\D+/', '', (string) $ctaPicPhone);
     if (substr($picWaDigits, 0, 1) === '0') {
         $picWaDigits = '62' . substr($picWaDigits, 1);
     }
+    $hasPicButton = trim((string) $ctaPicPhone) !== '' && $picWaDigits !== '';
     $picWaText = rawurlencode('Halo ' . $ctaPicName . ', saya ingin bertanya terkait Program ' . $ctaTitleVal . ' Graha Dhuafa Indonesia.');
-    $ctaPicWaUrl = $picWaDigits ? ('https://wa.me/' . $picWaDigits . '?text=' . $picWaText) : '#';
+    $ctaPicWaUrl = $hasPicButton ? ('https://wa.me/' . $picWaDigits . '?text=' . $picWaText) : '#';
     $ctaMailUrl = $ctaEmail ? ('mailto:' . $ctaEmail . '?subject=' . rawurlencode('Kolaborasi Program ' . $ctaTitleVal)) : '#';
     $ctaBgUrl = !empty($dokItems[0]['src']) ? $dokItems[0]['src'] : asset('website/assets/images/backgrounds/page-header-bg-3.jpeg');
 @endphp
@@ -2844,8 +2848,9 @@
                     </span>
                 </a>
 
+                @if($hasPicButton)
                 <a href="{{ $ctaPicWaUrl }}"
-                   @if($ctaPicWaUrl !== '#') target="_blank" rel="noopener" @endif
+                   target="_blank" rel="noopener"
                    class="program-cta__btn program-cta__btn--secondary">
                     <iconify-icon icon="ic:baseline-whatsapp" class="program-cta__btn-icon" aria-hidden="true"></iconify-icon>
                     <span class="program-cta__btn-meta">
@@ -2853,6 +2858,7 @@
                         <span class="program-cta__btn-label">{{ $ctaPicPhone }}</span>
                     </span>
                 </a>
+                @endif
             </div>
 
             <div class="program-cta__contacts">

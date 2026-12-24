@@ -13,6 +13,8 @@ class ProgramTimeline extends Model
 
     protected $fillable = [
         'program',
+        'program_dokumentasi_id',
+        'date_label',
         'metric',
         'unit',
         'title',
@@ -21,4 +23,9 @@ class ProgramTimeline extends Model
         'urutan',
         'status',
     ];
+
+    public function dokumentasi()
+    {
+        return $this->belongsTo(ProgramDokumentasi::class, 'program_dokumentasi_id');
+    }
 }

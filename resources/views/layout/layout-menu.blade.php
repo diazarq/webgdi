@@ -6,6 +6,9 @@
 
     @if($menu)
         @foreach($menu as $dt)
+            @if(strtolower(trim($dt['title'] ?? '')) === 'beranda')
+                @continue
+            @endif
             @php
                 $menuActive = 'menu'.$dt['id'];
             @endphp

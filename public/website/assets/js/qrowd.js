@@ -435,10 +435,10 @@
         $(this).addClass("current");
       }
     });
-    // if no file name return
-    if ("" == FileName) {
-      selector.find("li").eq(0).addClass("current");
-    }
+    // Dinonaktifkan agar menu pertama (Program) tidak ikut ter-highlight di homepage
+    // if ("" == FileName) {
+    //   selector.find("li").eq(0).addClass("current");
+    // }
   }
 
   if ($(".main-menu__list").length) {

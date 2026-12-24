@@ -140,8 +140,12 @@ class ProgramImplementasiController extends Controller
         $req->validate([
             'nama_program'     => ['required', 'string', 'max:255'],
             'url_program'      => ['nullable', 'string', 'max:255'],
+            'pic_name'         => ['nullable', 'string', 'max:120'],
+            'pic_phone'        => ['nullable', 'string', 'max:40'],
+            'instagram_handle' => ['nullable', 'string', 'max:80'],
             'status'           => ['nullable', 'in:A,N'],
             'logo_image'       => ['nullable', 'image', 'mimes:jpg,png,jpeg,gif,svg,webp', 'max:2048'],
+            'cover_image'      => ['nullable', 'image', 'mimes:jpg,png,jpeg,webp', 'max:4096'],
             'badge_text'       => ['nullable', 'string', 'max:100'],
             'tagline'          => ['nullable', 'string', 'max:255'],
             'description'      => ['nullable', 'string'],
@@ -152,9 +156,12 @@ class ProgramImplementasiController extends Controller
         $status = $req->status ?: 'A';
 
         $dataInput = [
-            'nama_program' => trim($req->nama_program),
-            'url_program'  => $req->url_program ? trim($req->url_program) : null,
-            'status'       => $status,
+            'nama_program'     => trim($req->nama_program),
+            'url_program'      => $req->url_program ? trim($req->url_program) : null,
+            'pic_name'         => $req->filled('pic_name') ? trim($req->pic_name) : null,
+            'pic_phone'        => $req->filled('pic_phone') ? trim($req->pic_phone) : null,
+            'instagram_handle' => $req->filled('instagram_handle') ? trim($req->instagram_handle) : null,
+            'status'           => $status,
         ];
 
         /* upload logo */
@@ -163,6 +170,14 @@ class ProgramImplementasiController extends Controller
             $filename = time() . '_' . preg_replace('/[^A-Za-z0-9\-\._]/', '', $file->getClientOriginalName());
             $file->move(public_path('images/program-implementasi'), $filename);
             $dataInput['logo_image'] = 'images/program-implementasi/' . $filename;
+        }
+
+        /* upload cover slider homepage */
+        if ($req->file('cover_image')) {
+            $cFile     = $req->file('cover_image');
+            $cFilename = time() . '_cover_' . preg_replace('/[^A-Za-z0-9\-\._]/', '', $cFile->getClientOriginalName());
+            $cFile->move(public_path('images/program-implementasi'), $cFilename);
+            $dataInput['cover_image'] = 'images/program-implementasi/' . $cFilename;
         }
 
         if ($req->id) {
